@@ -1,0 +1,66 @@
+/**
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+/**
+ * The mark of an expression. `Yiisoft\Db\Expression\ExpressionInterface` is an empty interface the PHP tests with
+ * `instanceof`; an interface does not exist at run time here, so an expression carries this key. It is a registered
+ * symbol: the same one from the ES module and from the CommonJS build of the package.
+ */
+export const EXPRESSION: unique symbol = Symbol.for('@blackcube/query.expression');
+
+/**
+ * What is built into the SQL instead of being bound or quoted as a value: a raw expression, a condition, a query used
+ * as a sub-query (`Yiisoft\Db\Expression\ExpressionInterface`).
+ *
+ *     class Now implements IExpression {
+ *         readonly [EXPRESSION] = true;
+ *     }
+ */
+export interface IExpression {
+    readonly [EXPRESSION]: true;
+}
+
+/**
+ * The parameters of a SQL: by name (`{ ':id': 12 }`, `{ id: 12 }`) or in a list for the `?` placeholders — the
+ * `ParamsType` of `ConnectionInterface.php`.
+ */
+export type IParams = Record<string, unknown> | unknown[];
+
+/**
+ * A condition in hash format: `{ title: 'x', active: true }` — every column equals its value, a list or a sub-query
+ * as a value makes an `IN`.
+ */
+export type IHashCondition = { [column: string]: unknown };
+
+/**
+ * A condition in operator format: `['like', 'title', 'x']`, `['or', { id: 1 }, { id: 2 }]`,
+ * `['not', { active: true }]` — the operator first, its operands after.
+ */
+export type IOperatorCondition = [operator: string, ...operands: unknown[]];
+
+/**
+ * What `where()`, `andWhere()`, `having()` and the `on` of a join take, in the format of Yii: a hash, an operator, a
+ * SQL string with its parameters, an expression.
+ */
+export type ICondition = IHashCondition | IOperatorCondition | IExpression | string;
+
+/**
+ * How to reach the MySQL or MariaDB server — the `Dsn` and the `Driver` of `yiisoft/db-mysql`, and the table prefix of
+ * the connection.
+ */
+export interface IConnectionOptions {
+    /** `127.0.0.1` when absent. */
+    host?: string;
+    /** `3306` when absent. */
+    port?: number;
+    databaseName: string;
+    username: string;
+    password: string;
+    /** `utf8mb4` when absent. */
+    charset?: string;
+    /** What `%` stands for in `{{%table}}`, empty when absent. */
+    tablePrefix?: string;
+}
