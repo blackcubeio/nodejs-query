@@ -48,19 +48,17 @@ export type IOperatorCondition = [operator: string, ...operands: unknown[]];
 export type ICondition = IHashCondition | IOperatorCondition | IExpression | string;
 
 /**
- * How to reach the MySQL or MariaDB server — the `Dsn` and the `Driver` of `yiisoft/db-mysql`, and the table prefix of
- * the connection.
+ * How to reach the MySQL or MariaDB server, and the table prefix of the connection.
+ *
+ *     { url: 'mysql://login:password@127.0.0.1:3306/blackcube', tablePrefix: 'bc_' }
  */
 export interface IConnectionOptions {
-    /** `127.0.0.1` when absent. */
-    host?: string;
-    /** `3306` when absent. */
-    port?: number;
-    databaseName: string;
-    username: string;
-    password: string;
-    /** `utf8mb4` when absent. */
-    charset?: string;
+    /**
+     * `mysql://login:password@host:port/databaseName`. A login or a password with reserved characters is
+     * percent-encoded. The options of the driver go in the query string (`?charset=utf8mb4_general_ci`); the charset
+     * is utf8mb4 when absent.
+     */
+    url: string;
     /** What `%` stands for in `{{%table}}`, empty when absent. */
     tablePrefix?: string;
 }
