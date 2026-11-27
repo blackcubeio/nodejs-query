@@ -62,3 +62,11 @@ export interface IConnectionOptions {
     /** What `%` stands for in `{{%table}}`, empty when absent. */
     tablePrefix?: string;
 }
+
+/**
+ * The parts of a table name: `db.user` → `{ schemaName: 'db', name: 'user' }`.
+ */
+export interface ITableNameParts {
+    schemaName?: string;
+    name: string;
+}

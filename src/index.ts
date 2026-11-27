@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { isExpression } from './is-expression';
 export {
     JoinType,
     LikeConjunction,
@@ -23,4 +24,6 @@ export {
     type IHashCondition,
     type IOperatorCondition,
     type IParams,
+    type ITableNameParts,
 } from './query.interfaces';
+export { Quoter } from './quoter';
