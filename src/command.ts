@@ -6,6 +6,7 @@
 
 import { isPhpInteger } from '@blackcube/php-js-toolkit';
 import type { Connection } from './connection';
+import { DataReader } from './data-reader';
 import type { IBatchRow, IColumnValues } from './dml-query-builder';
 import { Param } from './expression';
 import { isQuery } from './is-query';
@@ -181,6 +182,21 @@ export class Command {
         }
 
         return result;
+    }
+
+    /**
+     * The rows of the statement, to read one after the other. The statement is the one the command holds now; it
+     * is run when the reading starts.
+     *
+     *     for await (const row of command.query()) { … }
+     */
+    query(): DataReader {
+        const command = new Command(this.db);
+
+        command.sql = this.sql;
+        command.params = { ...this.params };
+
+        return new DataReader(async () => (await command.queryInternal()).rows);
     }
 
     /**
