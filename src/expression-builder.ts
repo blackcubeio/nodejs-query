@@ -7,7 +7,7 @@
 import { phpJsonEncode } from '@blackcube/php-js-toolkit';
 import { appendList, isBound } from './bound-params';
 import { Param } from './expression';
-import type { ArrayValue, Expression, JsonValue } from './expression';
+import type { ArrayValue, ColumnName, Expression, JsonValue } from './expression';
 import { isExpression } from './is-expression';
 import type { QueryBuilder } from './query-builder';
 import { DataType } from './query.enums';
@@ -241,5 +241,21 @@ export class JsonValueBuilder implements IExpressionBuilder {
         const last = value.charAt(value.length - 1);
 
         return value.length > 1 && ((first === '{' && last === '}') || (first === '[' && last === ']'));
+    }
+}
+
+/**
+ * Writes a `ColumnName` into a SQL: the name, quoted — the port of
+ * `Yiisoft\Db\Expression\Value\Builder\ColumnNameBuilder`.
+ */
+export class ColumnNameBuilder implements IExpressionBuilder {
+    private readonly queryBuilder: QueryBuilder;
+
+    constructor(queryBuilder: QueryBuilder) {
+        this.queryBuilder = queryBuilder;
+    }
+
+    build(expression: IExpression): string {
+        return this.queryBuilder.getQuoter().quoteColumnName((expression as ColumnName).name);
     }
 }

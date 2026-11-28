@@ -79,3 +79,14 @@ export class JsonValue implements IExpression {
     ) {
     }
 }
+
+/**
+ * The name of a column, quoted where it is written — the port of `Yiisoft\Db\Expression\Value\ColumnName`. It is
+ * what a string becomes as the value of the hash condition of a join: `{ 'p.userId': 'u.id' }`.
+ */
+export class ColumnName implements IExpression {
+    readonly [EXPRESSION] = true;
+
+    constructor(readonly name: string) {
+    }
+}
