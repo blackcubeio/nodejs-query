@@ -5,6 +5,60 @@
  */
 
 export {
+    AbstractBetween,
+    Between,
+    NotBetween,
+} from './conditions/between';
+export { BetweenBuilder } from './conditions/builders/between-builder';
+export { CompareBuilder } from './conditions/builders/compare-builder';
+export { ExistsBuilder } from './conditions/builders/exists-builder';
+export { InBuilder } from './conditions/builders/in-builder';
+export { JsonOverlapsBuilder } from './conditions/builders/json-overlaps-builder';
+export { LikeBuilder } from './conditions/builders/like-builder';
+export { LogicalBuilder } from './conditions/builders/logical-builder';
+export { NotBuilder } from './conditions/builders/not-builder';
+export { SimpleBuilder } from './conditions/builders/simple-builder';
+export {
+    AbstractCompare,
+    Equals,
+    GreaterThan,
+    GreaterThanOrEqual,
+    LessThan,
+    LessThanOrEqual,
+    NotEquals,
+} from './conditions/compare';
+export {
+    AbstractExists,
+    Exists,
+    NotExists,
+} from './conditions/exists';
+export {
+    AbstractIn,
+    In,
+    NotIn,
+    type IInColumn,
+} from './conditions/in';
+export {
+    AbstractLike,
+    Like,
+    NotLike,
+} from './conditions/like';
+export {
+    AndX,
+    OrX,
+    type ILogicalOperand,
+} from './conditions/logical';
+export {
+    Not,
+    type INegated,
+} from './conditions/not';
+export {
+    AbstractOverlaps,
+    ArrayOverlaps,
+    JsonOverlaps,
+} from './conditions/overlaps';
+export { Simple } from './conditions/simple';
+export {
     ArrayValue,
     Expression,
     JsonValue,
@@ -17,6 +71,7 @@ export {
     ParamBuilder,
 } from './expression-builder';
 export { isExpression } from './is-expression';
+export { isQuery } from './is-query';
 export { QueryBuilder } from './query-builder';
 export {
     DataType,
@@ -32,17 +87,21 @@ export {
 } from './query.errors';
 export {
     EXPRESSION,
+    QUERY,
     type IBoundParams,
     type ICondition,
+    type IConditionConstructor,
     type IConnectionOptions,
     type IExpression,
     type IExpressionBuilder,
     type IExpressionBuilderConstructor,
     type IExpressionConstructor,
     type IHashCondition,
+    type ILikeOptions,
     type IOperatorCondition,
     type IParams,
     type IPlaceholder,
+    type IQuery,
     type ITableNameParts,
 } from './query.interfaces';
 export { Quoter } from './quoter';

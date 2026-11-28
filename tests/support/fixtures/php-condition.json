@@ -1,0 +1,5348 @@
+{
+    "queries": {
+        "ids": {
+            "sql": "(SELECT `id` FROM `user`)",
+            "params": []
+        },
+        "named": {
+            "sql": "(SELECT `id` FROM `user` WHERE `status` = :qp0)",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    "conditions": [
+        {
+            "condition": null,
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": "",
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": "0",
+            "output": {
+                "sql": "0",
+                "params": []
+            }
+        },
+        {
+            "condition": [],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": "a = 1",
+            "output": {
+                "sql": "a = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": "[[a]] = 1",
+            "output": {
+                "sql": "[[a]] = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": " ",
+            "output": {
+                "sql": " ",
+                "params": []
+            }
+        },
+        {
+            "condition": "a",
+            "output": {
+                "sql": "a",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "$expression": [
+                    "a = :x",
+                    {
+                        ":x": "v"
+                    }
+                ]
+            },
+            "output": {
+                "sql": "a = :x",
+                "params": {
+                    ":x": "v"
+                }
+            }
+        },
+        {
+            "condition": {
+                "$expression": [
+                    "a = 1",
+                    []
+                ]
+            },
+            "output": {
+                "sql": "a = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": 1
+            },
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": "x"
+            },
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": null
+            },
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": true
+            },
+            "output": {
+                "sql": "`a` = TRUE",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": false
+            },
+            "output": {
+                "sql": "`a` = FALSE",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": 1.5
+            },
+            "output": {
+                "sql": "`a` = 1.5",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": 0
+            },
+            "output": {
+                "sql": "`a` = 0",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": ""
+            },
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": 0.3333333333333333
+            },
+            "output": {
+                "sql": "`a` = 0.33333333333333",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": 1,
+                "b": "x"
+            },
+            "output": {
+                "sql": "(`a` = 1) AND (`b` = :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": 1,
+                "b": null,
+                "c": [
+                    1,
+                    2
+                ]
+            },
+            "output": {
+                "sql": "(`a` = 1) AND (`b` IS NULL) AND (`c` IN (1, 2))",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": "x",
+                "b": "y",
+                "c": "z"
+            },
+            "output": {
+                "sql": "(`a` = :qp0) AND (`b` = :qp1) AND (`c` = :qp2)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    },
+                    ":qp2": {
+                        "$param": [
+                            "z",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    1,
+                    2,
+                    3
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (1, 2, 3)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    "x",
+                    "y"
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (:qp0, :qp1)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    1
+                ]
+            },
+            "output": {
+                "sql": "`a`=1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    "x"
+                ]
+            },
+            "output": {
+                "sql": "`a`=:qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": []
+            },
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    null
+                ]
+            },
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    1,
+                    null
+                ]
+            },
+            "output": {
+                "sql": "`a`=1 OR `a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    null,
+                    null
+                ]
+            },
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    1,
+                    2,
+                    null
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (1, 2) OR `a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    null,
+                    "x"
+                ]
+            },
+            "output": {
+                "sql": "`a`=:qp0 OR `a` IS NULL",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    true,
+                    false
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (TRUE, FALSE)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    1.5,
+                    "x"
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (1.5, :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "t.a": 1
+            },
+            "output": {
+                "sql": "`t`.`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "{{%t}}.[[a]]": 1
+            },
+            "output": {
+                "sql": "{{%t}}.[[a]] = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "{{t}}.[[a]]": "x"
+            },
+            "output": {
+                "sql": "{{t}}.[[a]] = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "LOWER(a)": "x"
+            },
+            "output": {
+                "sql": "LOWER(a) = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a b": 1
+            },
+            "output": {
+                "sql": "`a b` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            },
+            "output": {
+                "sql": "`a` = NOW()",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            },
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "$param": [
+                        5,
+                        1
+                    ]
+                }
+            },
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            5,
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "$query": "ids"
+                }
+            },
+            "output": {
+                "sql": "`a` IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "$query": "named"
+                }
+            },
+            "output": {
+                "sql": "`a` IN (SELECT `id` FROM `user` WHERE `status` = :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    },
+                    2
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (NOW(), 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    [
+                        1,
+                        2
+                    ]
+                ]
+            },
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    {
+                        "a": 5
+                    },
+                    {
+                        "a": 6
+                    }
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (5, 6)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    {
+                        "b": 5
+                    }
+                ]
+            },
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": [
+                    {
+                        "a": 5
+                    },
+                    7,
+                    {
+                        "a": null
+                    }
+                ]
+            },
+            "output": {
+                "sql": "`a` IN (5, 7)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "x": 1
+                }
+            },
+            "output": {
+                "sql": "`a`=1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": {
+                    "x": 1,
+                    "y": "z"
+                }
+            },
+            "output": {
+                "sql": "`a` IN (1, :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "z",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": []
+            },
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": 1,
+                "b": []
+            },
+            "output": {
+                "sql": "(`a` = 1) AND (0=1)",
+                "params": []
+            }
+        },
+        {
+            "condition": {
+                "a": 1,
+                "b": []
+            },
+            "output": {
+                "sql": "(`a` = 1) AND (0=1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                1
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                null
+            ],
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "!=",
+                "a",
+                1
+            ],
+            "output": {
+                "sql": "`a` <> 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "!=",
+                "a",
+                null
+            ],
+            "output": {
+                "sql": "`a` IS NOT NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "<>",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` <> :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "<>",
+                "a",
+                null
+            ],
+            "output": {
+                "sql": "`a` IS NOT NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                ">",
+                "a",
+                1
+            ],
+            "output": {
+                "sql": "`a` > 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                ">=",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` >= :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "<",
+                "a",
+                1.5
+            ],
+            "output": {
+                "sql": "`a` < 1.5",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "<=",
+                "a",
+                {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a` <= NOW()",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                ">",
+                "a",
+                null
+            ],
+            "output": {
+                "sql": "`a` > NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "<=",
+                "a",
+                null
+            ],
+            "output": {
+                "sql": "`a` <= NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "=",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                "x"
+            ],
+            "output": {
+                "sql": "LOWER([[a]]) = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "=",
+                {
+                    "$expression": [
+                        "a + :n",
+                        {
+                            ":n": 2
+                        }
+                    ]
+                },
+                3
+            ],
+            "output": {
+                "sql": "a + :n = 3",
+                "params": {
+                    ":n": 2
+                }
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[1,2]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                {
+                    "x": 1
+                }
+            ],
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "{\"x\":1}",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                true
+            ],
+            "output": {
+                "sql": "`a` = TRUE",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "t.a",
+                1
+            ],
+            "output": {
+                "sql": "`t`.`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a",
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "`a` = (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "="
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '=' requires first operand as column."
+            }
+        },
+        {
+            "condition": [
+                "=",
+                "a"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '=' requires second operand as value."
+            }
+        },
+        {
+            "condition": [
+                "=",
+                1,
+                2
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '=' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "=",
+                null,
+                2
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '=' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                ">",
+                [
+                    "a"
+                ],
+                2
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '>' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "IN",
+                "a",
+                [
+                    "x",
+                    "y"
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (:qp0, :qp1)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "In",
+                "a",
+                [
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a`=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                "a",
+                [
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a`<>1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "NOT IN",
+                "a",
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` NOT IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                "a",
+                [
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a` IS NOT NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    1,
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a`=1 OR `a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                "a",
+                [
+                    1,
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a`<>1 AND `a` IS NOT NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                "a",
+                [
+                    1,
+                    2,
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a` NOT IN (1, 2) AND `a` IS NOT NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    1,
+                    2,
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2) OR `a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a"
+                ],
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a"
+                ],
+                [
+                    {
+                        "a": 1
+                    },
+                    {
+                        "a": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a",
+                    "b"
+                ],
+                [
+                    {
+                        "a": 1,
+                        "b": 2
+                    },
+                    {
+                        "a": 3,
+                        "b": 4
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(`a`, `b`) IN ((1, 2), (3, 4))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                [
+                    "a",
+                    "b"
+                ],
+                [
+                    {
+                        "a": 1,
+                        "b": "x"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(`a`, `b`) NOT IN ((1, :qp0))",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a",
+                    "b"
+                ],
+                [
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(`a`, `b`) IN ((1, NULL))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a",
+                    "b"
+                ],
+                [
+                    {
+                        "a": 1,
+                        "b": null
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(`a`, `b`) IN ((1, NULL))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a",
+                    "b"
+                ],
+                []
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                [
+                    "a",
+                    "b"
+                ],
+                []
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [],
+                [
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                [],
+                [
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [],
+                []
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "t.a",
+                    "LOWER(b)"
+                ],
+                [
+                    {
+                        "t.a": 1,
+                        "LOWER(b)": "x"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(`t`.`a`, LOWER(b)) IN ((1, :qp0))",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "`a` IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not in",
+                "a",
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "`a` NOT IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                {
+                    "$query": "named"
+                }
+            ],
+            "output": {
+                "sql": "`a` IN (SELECT `id` FROM `user` WHERE `status` = :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a",
+                    "b"
+                ],
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "(`a`, `b`) IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    "a"
+                ],
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "(`a`) IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "LOWER(a)",
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    {
+                        "$expression": [
+                            "LOWER([[a]])",
+                            []
+                        ]
+                    },
+                    "b"
+                ],
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "(LOWER([[a]]), `b`) IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                [
+                    "x",
+                    "y"
+                ]
+            ],
+            "output": {
+                "sql": "LOWER([[a]]) IN (:qp0, :qp1)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                [
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "LOWER([[a]])=:qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    {
+                        "$expression": [
+                            "LOWER([[a]])",
+                            []
+                        ]
+                    }
+                ],
+                [
+                    "x",
+                    "y"
+                ]
+            ],
+            "output": {
+                "sql": "LOWER([[a]]) IN (:qp0, :qp1)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    {
+                        "$expression": [
+                            "LOWER([[a]])",
+                            []
+                        ]
+                    },
+                    "b"
+                ],
+                [
+                    {
+                        "LOWER([[a]])": "x",
+                        "b": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(LOWER([[a]]), `b`) IN ((:qp0, 1))",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                {
+                    "$expression": [
+                        "a + :n",
+                        {
+                            ":n": 2
+                        }
+                    ]
+                },
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a + :n` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    [
+                        1
+                    ],
+                    [
+                        2
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    {
+                        "a": 1
+                    },
+                    {
+                        "a": 2
+                    },
+                    {
+                        "a": null
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                {
+                    "x": 1,
+                    "y": 2
+                }
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                {
+                    "x": 1
+                }
+            ],
+            "output": {
+                "sql": "`a`=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    },
+                    {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (NOW(), :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    "",
+                    0,
+                    false
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (:qp0, 0, FALSE)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "in"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                null
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                5
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires values to be iterable or QueryInterface."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires values to be iterable or QueryInterface."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                5,
+                [
+                    1
+                ]
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires column to be string, ExpressionInterface or iterable."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                [
+                    5
+                ],
+                [
+                    1
+                ]
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires column to be string, ExpressionInterface or iterable."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                null,
+                [
+                    1
+                ]
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'IN' requires values to be iterable or QueryInterface."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "LIKE",
+                "a",
+                "x y"
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "50%_\\"
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%50\\%\\_\\\\%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                ""
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not like",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` NOT LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                [
+                    "x",
+                    "y"
+                ]
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0 AND `a` LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not like",
+                "a",
+                [
+                    "x",
+                    "y"
+                ]
+            ],
+            "output": {
+                "sql": "`a` NOT LIKE :qp0 AND `a` NOT LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not like",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                [
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                12
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%12%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                0
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%0%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                [
+                    1,
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0 AND `a` LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%1%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                {
+                    "$expression": [
+                        "CONCAT('%', b)",
+                        []
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE CONCAT('%', b)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                [
+                    {
+                        "$expression": [
+                            ":v",
+                            {
+                                ":v": "x"
+                            }
+                        ]
+                    },
+                    "y"
+                ]
+            ],
+            "output": {
+                "sql": "`a` LIKE :v AND `a` LIKE :qp1",
+                "params": {
+                    ":v": "x",
+                    ":qp1": {
+                        "$param": [
+                            "%y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                "x"
+            ],
+            "output": {
+                "sql": "LOWER([[a]]) LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "t.a",
+                "x"
+            ],
+            "output": {
+                "sql": "`t`.`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                {
+                    "x": "p",
+                    "y": "q"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0 AND `a` LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%p%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%q%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "mode": "starts-with"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "mode": "ends-with"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "%x_",
+                {
+                    "mode": "custom"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "\\%x\\_",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "mode": "contains"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                12,
+                {
+                    "mode": "custom"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "12",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "50%",
+                {
+                    "escape": false
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%50%%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "50%",
+                {
+                    "escape": true
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%50\\%%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "50%",
+                {
+                    "escape": false,
+                    "mode": "starts-with"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "50%%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "caseSensitive": true
+                }
+            ],
+            "output": {
+                "sql": "BINARY `a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "caseSensitive": false
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not like",
+                "a",
+                "x",
+                {
+                    "caseSensitive": true
+                }
+            ],
+            "output": {
+                "sql": "BINARY `a` NOT LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                "x",
+                {
+                    "caseSensitive": true
+                }
+            ],
+            "output": {
+                "sql": "BINARY LOWER([[a]]) LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                [
+                    "x",
+                    "y"
+                ],
+                {
+                    "conjunction": "OR"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0 OR `a` LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                [
+                    "x",
+                    "y"
+                ],
+                {
+                    "conjunction": "AND"
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0 AND `a` LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not like",
+                "a",
+                [
+                    "x",
+                    "y"
+                ],
+                {
+                    "conjunction": "OR",
+                    "mode": "ends-with",
+                    "caseSensitive": true,
+                    "escape": false
+                }
+            ],
+            "output": {
+                "sql": "BINARY `a` NOT LIKE :qp0 OR BINARY `a` NOT LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                []
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "escape": 0
+                }
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "caseSensitive": 1
+                }
+            ],
+            "output": {
+                "sql": "BINARY `a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "mode": "nowhere"
+                }
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator \"LIKE\" requires \"mode\" to be an instance of Yiisoft\\Db\\QueryBuilder\\Condition\\LikeMode. Got string."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "conjunction": "XOR"
+                }
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator \"LIKE\" requires \"conjunction\" to be an instance of Yiisoft\\Db\\QueryBuilder\\Condition\\LikeConjunction. Got string."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x",
+                {
+                    "mode": 5
+                }
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator \"LIKE\" requires \"mode\" to be an instance of Yiisoft\\Db\\QueryBuilder\\Condition\\LikeMode. Got int."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "like"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                null
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                1.5
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires value to be string, int, iterable or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                true
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires value to be string, int, iterable or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                5,
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "like",
+                [
+                    "a"
+                ],
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'LIKE' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                1,
+                10
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": 1,
+                    ":qp1": 10
+                }
+            }
+        },
+        {
+            "condition": [
+                "BETWEEN",
+                "a",
+                "x",
+                "y"
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": "x",
+                    ":qp1": "y"
+                }
+            }
+        },
+        {
+            "condition": [
+                "not between",
+                "a",
+                1,
+                10
+            ],
+            "output": {
+                "sql": "`a` NOT BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": 1,
+                    ":qp1": 10
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                1.5,
+                "y"
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": 1.5,
+                    ":qp1": "y"
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                },
+                {
+                    "$expression": [
+                        "NOW() + :d",
+                        {
+                            ":d": 1
+                        }
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a` BETWEEN NOW() AND NOW() + :d",
+                "params": {
+                    ":d": 1
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                "a",
+                "b"
+            ],
+            "output": {
+                "sql": "LOWER([[a]]) BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": "a",
+                    ":qp1": "b"
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                true,
+                false
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": true,
+                    ":qp1": false
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                [
+                    1
+                ],
+                [
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": [
+                        1
+                    ],
+                    ":qp1": [
+                        2
+                    ]
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                {
+                    "$param": [
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :pv0 AND :pv1",
+                "params": {
+                    ":pv0": {
+                        "$param": [
+                            1,
+                            1
+                        ]
+                    },
+                    ":pv1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                1
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'BETWEEN' requires three operands."
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                1,
+                null
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'BETWEEN' requires three operands."
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                null,
+                1
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'BETWEEN' requires three operands."
+            }
+        },
+        {
+            "condition": [
+                "between"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'BETWEEN' requires three operands."
+            }
+        },
+        {
+            "condition": [
+                "between",
+                5,
+                1,
+                2
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'BETWEEN' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "exists",
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "EXISTS (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not exists",
+                {
+                    "$query": "ids"
+                }
+            ],
+            "output": {
+                "sql": "NOT EXISTS (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "EXISTS",
+                {
+                    "$query": "named"
+                }
+            ],
+            "output": {
+                "sql": "EXISTS (SELECT `id` FROM `user` WHERE `status` = :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "exists",
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Sub-query for EXISTS operator must be a Query object."
+            }
+        },
+        {
+            "condition": [
+                "exists"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Sub-query for EXISTS operator must be a Query object."
+            }
+        },
+        {
+            "condition": [
+                "exists",
+                {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Sub-query for EXISTS operator must be a Query object."
+            }
+        },
+        {
+            "condition": [
+                "exists",
+                null
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Sub-query for EXISTS operator must be a Query object."
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": 1
+                },
+                {
+                    "b": 2
+                }
+            ],
+            "output": {
+                "sql": "(`a` = 1) AND (`b` = 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                {
+                    "a": 1
+                },
+                {
+                    "b": 2
+                }
+            ],
+            "output": {
+                "sql": "(`a` = 1) OR (`b` = 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "AND",
+                {
+                    "a": 1
+                },
+                {
+                    "b": "x"
+                },
+                {
+                    "c": null
+                }
+            ],
+            "output": {
+                "sql": "(`a` = 1) AND (`b` = :qp0) AND (`c` IS NULL)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and"
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or"
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                [],
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                [],
+                []
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                "",
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                "a=1",
+                "b=2"
+            ],
+            "output": {
+                "sql": "(a=1) AND (b=2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                "a=1",
+                "[[b]]=2"
+            ],
+            "output": {
+                "sql": "(a=1) OR ([[b]]=2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": 1
+                },
+                [
+                    "or",
+                    {
+                        "b": 2
+                    },
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(`a` = 1) AND ((`b` = 2) OR (`c` = 3))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                [
+                    "and",
+                    {
+                        "a": 1
+                    },
+                    {
+                        "b": "x"
+                    }
+                ],
+                [
+                    "not",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "((`a` = 1) AND (`b` = :qp0)) OR (`c` <> 3)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                1,
+                true,
+                false,
+                1.5
+            ],
+            "output": {
+                "sql": "(1) AND (1) AND () AND (1.5)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                0
+            ],
+            "output": {
+                "sql": "0",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                "0"
+            ],
+            "output": {
+                "sql": "0",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                "0",
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "(0) AND (`a` = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                false,
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "() OR (`a` = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                true
+            ],
+            "output": {
+                "sql": "1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                1.5
+            ],
+            "output": {
+                "sql": "1.5",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                1.0e+25,
+                0.3333333333333333
+            ],
+            "output": {
+                "sql": "(1.0E+25) AND (0.33333333333333)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "$expression": [
+                        "a = :x",
+                        {
+                            ":x": "v"
+                        }
+                    ]
+                },
+                {
+                    "b": "w"
+                }
+            ],
+            "output": {
+                "sql": "(a = :x) AND (`b` = :qp1)",
+                "params": {
+                    ":x": "v",
+                    ":qp1": {
+                        "$param": [
+                            "w",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": "v"
+                },
+                {
+                    "$expression": [
+                        "b = :qp0",
+                        {
+                            ":qp0": "w"
+                        }
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "(`a` = :qp0) AND (b = :qp0_0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "v",
+                            2
+                        ]
+                    },
+                    ":qp0_0": "w"
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": []
+                },
+                {
+                    "b": 1
+                }
+            ],
+            "output": {
+                "sql": "(0=1) AND (`b` = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                {
+                    "a": []
+                },
+                {
+                    "b": 1
+                }
+            ],
+            "output": {
+                "sql": "(0=1) OR (`b` = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                [
+                    "not in",
+                    "a",
+                    []
+                ],
+                {
+                    "b": 1
+                }
+            ],
+            "output": {
+                "sql": "`b` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                [
+                    "and",
+                    [
+                        "and",
+                        {
+                            "a": 1
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "or",
+                [
+                    "or",
+                    {
+                        "a": 1
+                    },
+                    {
+                        "b": 2
+                    }
+                ],
+                [
+                    "or",
+                    {
+                        "c": 3
+                    },
+                    {
+                        "d": 4
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "((`a` = 1) OR (`b` = 2)) OR ((`c` = 3) OR (`d` = 4))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": 1,
+                    "b": 2
+                },
+                {
+                    "c": 3
+                }
+            ],
+            "output": {
+                "sql": "((`a` = 1) AND (`b` = 2)) AND (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "and",
+                null,
+                {
+                    "a": 1
+                }
+            ],
+            "error": {
+                "class": "TypeError",
+                "message": "Yiisoft\\Db\\QueryBuilder\\Condition\\AndX::__construct(): Argument #1 must be of type Yiisoft\\Db\\Expression\\ExpressionInterface|array|string|int|float|bool, null given, called in /Users/pgaultier/Dev/blackcube/cms/dcore/vendor/yiisoft/db/src/QueryBuilder/Condition/AndX.php on line 31"
+            }
+        },
+        {
+            "condition": [
+                "or",
+                {
+                    "a": 1
+                },
+                null
+            ],
+            "error": {
+                "class": "TypeError",
+                "message": "Yiisoft\\Db\\QueryBuilder\\Condition\\OrX::__construct(): Argument #2 must be of type Yiisoft\\Db\\Expression\\ExpressionInterface|array|string|int|float|bool, null given, called in /Users/pgaultier/Dev/blackcube/cms/dcore/vendor/yiisoft/db/src/QueryBuilder/Condition/OrX.php on line 31"
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "{{%t}}.[[a]]": "x"
+                },
+                [
+                    "or",
+                    [
+                        "like",
+                        "title",
+                        "y"
+                    ],
+                    [
+                        ">=",
+                        "n",
+                        3
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "({{%t}}.[[a]] = :qp0) AND ((`title` LIKE :qp1) OR (`n` >= 3))",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": 1
+                }
+            ],
+            "output": {
+                "sql": "`a` <> 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "NOT",
+                {
+                    "a": "x"
+                }
+            ],
+            "output": {
+                "sql": "`a` <> :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": null
+                }
+            ],
+            "output": {
+                "sql": "`a` IS NOT NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": [
+                        1,
+                        2
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a` NOT IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": []
+                }
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": [
+                        1
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "`a`<>1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": 1,
+                    "b": 2
+                }
+            ],
+            "output": {
+                "sql": "NOT ((`a` = 1) AND (`b` = 2))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "=",
+                    "a",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a` <> 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "!=",
+                    "a",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "<>",
+                    "a",
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    ">",
+                    "a",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a` <= 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    ">=",
+                    "a",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a` < 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "<",
+                    "a",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a` >= 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "<=",
+                    "a",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "`a` > 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "in",
+                    "a",
+                    [
+                        1,
+                        2
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "`a` NOT IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not in",
+                    "a",
+                    [
+                        1,
+                        2
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "`a` IN (1, 2)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not in",
+                    "a",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "0=1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "in",
+                    "a",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "between",
+                    "a",
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` NOT BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": 1,
+                    ":qp1": 2
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not between",
+                    "a",
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` BETWEEN :qp0 AND :qp1",
+                "params": {
+                    ":qp0": 1,
+                    ":qp1": 2
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "exists",
+                    {
+                        "$query": "ids"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "NOT EXISTS (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not exists",
+                    {
+                        "$query": "ids"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "EXISTS (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "like",
+                    "a",
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "`a` NOT LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not like",
+                    "a",
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "`a` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not like",
+                    "a",
+                    [
+                        "x",
+                        "y"
+                    ],
+                    {
+                        "mode": "starts-with",
+                        "conjunction": "OR",
+                        "caseSensitive": true,
+                        "escape": false
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "BINARY `a` LIKE :qp0 OR BINARY `a` LIKE :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x%",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "like",
+                    "a",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not",
+                    [
+                        "not",
+                        {
+                            "a": 1
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "`a` <> 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not",
+                    "a = 1"
+                ]
+            ],
+            "output": {
+                "sql": "a = 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "not",
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                "a = 1"
+            ],
+            "output": {
+                "sql": "NOT (a = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                ""
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                "0"
+            ],
+            "output": {
+                "sql": "NOT (0)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                null
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "$expression": [
+                        "a = 1",
+                        []
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "NOT (a = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "$expression": [
+                        "a = :x",
+                        {
+                            ":x": "v"
+                        }
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "NOT (a = :x)",
+                "params": {
+                    ":x": "v"
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "or",
+                    {
+                        "a": 1
+                    },
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "NOT ((`a` = 1) OR (`b` = 2))",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "and",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "NOT (`a` = 1)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "and"
+                ]
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "~",
+                    "a",
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "NOT (`a` ~ :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not",
+                []
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                []
+            ],
+            "output": {
+                "sql": "",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "not",
+                [
+                    "json overlaps",
+                    "a",
+                    [
+                        1
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "NOT (JSON_OVERLAPS(`a`, :qp0))",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[1]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "not"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'NOT' requires exactly one operand."
+            }
+        },
+        {
+            "condition": [
+                "not",
+                {
+                    "a": 1
+                },
+                {
+                    "b": 2
+                }
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'NOT' requires exactly one operand."
+            }
+        },
+        {
+            "condition": [
+                "not",
+                5
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'NOT' requires condition to be array, string, null or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "not",
+                true
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator 'NOT' requires condition to be array, string, null or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "~",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` ~ :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "regexp",
+                "a",
+                "^x"
+            ],
+            "output": {
+                "sql": "`a` REGEXP :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "^x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "is",
+                "a",
+                null
+            ],
+            "output": {
+                "sql": "`a` IS NULL",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "+",
+                "a",
+                1
+            ],
+            "output": {
+                "sql": "`a` + 1",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "~",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "LOWER([[a]]) ~ NOW()",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "sounds like",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a` SOUNDS LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "~",
+                "a",
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "`a` ~ :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[1,2]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "~",
+                "a",
+                true
+            ],
+            "output": {
+                "sql": "`a` ~ TRUE",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "~",
+                "t.a",
+                1.5
+            ],
+            "output": {
+                "sql": "`t`.`a` ~ 1.5",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "~",
+                "a"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '~' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "~"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '~' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "~",
+                5,
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '~' requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "~",
+                null,
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator '~' requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a`  :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                " ",
+                "a",
+                "x"
+            ],
+            "output": {
+                "sql": "`a`   :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                "a",
+                [
+                    1,
+                    2
+                ]
+            ],
+            "output": {
+                "sql": "JSON_OVERLAPS(`a`, :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[1,2]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "JSON OVERLAPS",
+                "a",
+                [
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "JSON_OVERLAPS(`a`, :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[\"x\"]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                "a",
+                {
+                    "x": 1
+                }
+            ],
+            "output": {
+                "sql": "JSON_OVERLAPS(`a`, :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "{\"x\":1}",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                "a",
+                {
+                    "$expression": [
+                        "b",
+                        []
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "JSON_OVERLAPS(`a`, b)",
+                "params": []
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                {
+                    "$expression": [
+                        "LOWER([[a]])",
+                        []
+                    ]
+                },
+                [
+                    "x"
+                ]
+            ],
+            "output": {
+                "sql": "JSON_OVERLAPS(LOWER([[a]]), :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[\"x\"]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                "a",
+                []
+            ],
+            "output": {
+                "sql": "JSON_OVERLAPS(`a`, :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "[]",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                "a"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator \"JSON OVERLAPS\" requires two operands."
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                "a",
+                "x"
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator \"JSON OVERLAPS\" requires values to be iterable or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "json overlaps",
+                5,
+                [
+                    1
+                ]
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Operator \"JSON OVERLAPS\" requires column to be string or ExpressionInterface."
+            }
+        },
+        {
+            "condition": [
+                "array overlaps",
+                "a",
+                [
+                    1,
+                    2
+                ]
+            ],
+            "error": {
+                "class": "Yiisoft\\Db\\Exception\\NotSupportedException",
+                "message": "Expression of class Yiisoft\\Db\\QueryBuilder\\Condition\\ArrayOverlaps can not be built in Yiisoft\\Db\\Mysql\\DQLQueryBuilder"
+            }
+        },
+        {
+            "condition": [
+                null,
+                "a",
+                1
+            ],
+            "error": {
+                "class": "InvalidArgumentException",
+                "message": "Condition array must have string keys."
+            }
+        },
+        {
+            "condition": [
+                5,
+                "a",
+                1
+            ],
+            "output": {
+                "sql": "`a` 5 1",
+                "params": []
+            }
+        },
+        {
+            "condition": "a = :a",
+            "params": {
+                ":a": 1
+            },
+            "output": {
+                "sql": "a = :a",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "condition": "a = :a AND b = :b",
+            "params": {
+                ":a": "x",
+                ":b": null
+            },
+            "output": {
+                "sql": "a = :a AND b = :b",
+                "params": {
+                    ":a": "x",
+                    ":b": null
+                }
+            }
+        },
+        {
+            "condition": "a = :a",
+            "params": {
+                ":a": {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            },
+            "output": {
+                "sql": "a = NOW()",
+                "params": []
+            }
+        },
+        {
+            "condition": "a = :a AND b = :b",
+            "params": {
+                ":a": {
+                    "$expression": [
+                        "LOWER(:n)",
+                        {
+                            ":n": "x"
+                        }
+                    ]
+                },
+                ":b": 2
+            },
+            "output": {
+                "sql": "a = LOWER(:n) AND b = :b",
+                "params": {
+                    ":b": 2,
+                    ":n": "x"
+                }
+            }
+        },
+        {
+            "condition": "a = :a",
+            "params": {
+                "a": 1
+            },
+            "output": {
+                "sql": "a = :a",
+                "params": {
+                    "a": 1
+                }
+            }
+        },
+        {
+            "condition": "a = :a",
+            "params": {
+                ":a": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            },
+            "output": {
+                "sql": "a = :a",
+                "params": {
+                    ":a": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": "a = ? AND b = ?",
+            "params": [
+                1,
+                "x"
+            ],
+            "output": {
+                "sql": "a = ? AND b = ?",
+                "params": [
+                    1,
+                    "x"
+                ]
+            }
+        },
+        {
+            "condition": "a = ?",
+            "params": [
+                {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            ],
+            "output": {
+                "sql": "a = ?",
+                "params": [
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "condition": "a = 1",
+            "params": {
+                ":qp0": "taken"
+            },
+            "output": {
+                "sql": "a = 1",
+                "params": {
+                    ":qp0": "taken"
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": "x"
+            },
+            "params": {
+                ":qp0": "taken"
+            },
+            "output": {
+                "sql": "`a` = :qp1",
+                "params": {
+                    ":qp0": "taken",
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": "x"
+            },
+            "params": {
+                ":qp1": "taken"
+            },
+            "output": {
+                "sql": "`a` = :qp1_0",
+                "params": {
+                    ":qp1": "taken",
+                    ":qp1_0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": "x",
+                "b": "y"
+            },
+            "params": {
+                ":qp1": "taken",
+                ":z": 1
+            },
+            "output": {
+                "sql": "(`a` = :qp2) AND (`b` = :qp3)",
+                "params": {
+                    ":qp1": "taken",
+                    ":z": 1,
+                    ":qp2": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp3": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "in",
+                "a",
+                [
+                    "x",
+                    "y"
+                ]
+            ],
+            "params": {
+                ":qp0": "taken"
+            },
+            "output": {
+                "sql": "`a` IN (:qp1, :qp2)",
+                "params": {
+                    ":qp0": "taken",
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp2": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "between",
+                "a",
+                1,
+                2
+            ],
+            "params": {
+                ":qp0": "taken",
+                ":qp1": "taken"
+            },
+            "output": {
+                "sql": "`a` BETWEEN :qp2 AND :qp3",
+                "params": {
+                    ":qp0": "taken",
+                    ":qp1": "taken",
+                    ":qp2": 1,
+                    ":qp3": 2
+                }
+            }
+        },
+        {
+            "condition": [
+                "like",
+                "a",
+                "x"
+            ],
+            "params": {
+                ":qp0": null
+            },
+            "output": {
+                "sql": "`a` LIKE :qp1",
+                "params": {
+                    ":qp0": null,
+                    ":qp1": {
+                        "$param": [
+                            "%x%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                "a = :a",
+                {
+                    "b": "x"
+                }
+            ],
+            "params": {
+                ":a": 1
+            },
+            "output": {
+                "sql": "(a = :a) AND (`b` = :qp1)",
+                "params": {
+                    ":a": 1,
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "b": "x"
+                },
+                "a = :a"
+            ],
+            "params": {
+                ":a": {
+                    "$expression": [
+                        "NOW()",
+                        []
+                    ]
+                }
+            },
+            "output": {
+                "sql": "(`b` = :qp1) AND (a = :a)",
+                "params": {
+                    ":a": {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": {
+                "$expression": [
+                    "a = :qp0",
+                    {
+                        ":qp0": "v"
+                    }
+                ]
+            },
+            "params": {
+                ":qp0": "taken"
+            },
+            "output": {
+                "sql": "a = :qp0_0",
+                "params": {
+                    ":qp0": "taken",
+                    ":qp0_0": "v"
+                }
+            }
+        },
+        {
+            "condition": [
+                "exists",
+                {
+                    "$query": "named"
+                }
+            ],
+            "params": {
+                ":qp0": "taken"
+            },
+            "output": {
+                "sql": "EXISTS (SELECT `id` FROM `user` WHERE `status` = :qp1)",
+                "params": {
+                    ":qp0": "taken",
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": [
+                "and",
+                {
+                    "a": "x"
+                },
+                [
+                    "in",
+                    "b",
+                    {
+                        "$query": "named"
+                    }
+                ],
+                {
+                    "c": "y"
+                }
+            ],
+            "output": {
+                "sql": "(`a` = :qp0) AND (`b` IN (SELECT `id` FROM `user` WHERE `status` = :qp1)) AND (`c` = :qp2)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp2": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "condition": null,
+            "params": {
+                ":a": 1
+            },
+            "output": {
+                "sql": "",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "condition": "0",
+            "params": {
+                ":a": 1
+            },
+            "output": {
+                "sql": "0",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "condition": {
+                "a": 1
+            },
+            "params": [
+                1,
+                2
+            ],
+            "output": {
+                "sql": "`a` = 1",
+                "params": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "condition": {
+                "a": "x"
+            },
+            "params": [
+                "p",
+                "q"
+            ],
+            "output": {
+                "sql": "`a` = :qp2",
+                "params": {
+                    "0": "p",
+                    "1": "q",
+                    ":qp2": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}
