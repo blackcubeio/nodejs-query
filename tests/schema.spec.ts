@@ -217,6 +217,32 @@ dbDescribe('schema', () => {
         expect((await connection.getTableSchema(PAIRS))?.getColumnNames()).toEqual(['leftId', 'rightId', 'label']);
     });
 
+    it('gives the schema it keeps without asking the server, and reads it again once the cache duration is past', async () => {
+        const schema = connection.getSchema();
+
+        expect(schema.getCacheDuration()).toBe(3600);
+        expect(schema.getCachedTableSchema(PAIRS)).toBeNull();
+
+        const table = await schema.getTableSchema(PAIRS);
+
+        expect(schema.getCachedTableSchema(PAIRS)).toBe(table);
+        expect(schema.getCachedTableSchema(connection.getQuoter().getRawTableName(PAIRS))).toBe(table);
+
+        await connection.createCommand(`ALTER TABLE ${PAIRS} ADD [[note]] VARCHAR(8) NULL`).execute();
+        schema.setCacheDuration(0);
+
+        expect(schema.getCachedTableSchema(PAIRS)).toBe(table);
+        expect((await schema.getTableSchema(PAIRS))?.getColumnNames()).toEqual(['leftId', 'rightId', 'label', 'note']);
+        expect(schema.getCachedTableSchema(PAIRS)?.getColumnNames()).toEqual(['leftId', 'rightId', 'label', 'note']);
+
+        schema.setCacheDuration(null);
+        await connection.createCommand(`ALTER TABLE ${PAIRS} DROP [[note]]`).execute();
+
+        expect((await schema.getTableSchema(PAIRS))?.getColumnNames()).toEqual(['leftId', 'rightId', 'label', 'note']);
+
+        schema.setCacheDuration(3600);
+    });
+
     it('converts the values read from a table as the PHP does', async () => {
         const table = await connection.getTableSchema(TABLE) as TableSchema;
         const rows = await connection.createCommand(`SELECT * FROM ${TABLE} ORDER BY [[id]]`).queryAll();

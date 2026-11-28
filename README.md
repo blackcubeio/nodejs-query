@@ -155,7 +155,10 @@ const row = await connection.createCommand('SELECT * FROM {{%contents}} WHERE [[
 table.getColumn('dateCreate').phpTypecast(row.dateCreate);   // a Date
 ```
 
-A schema that was read is kept by the connection; `getTableSchema(name, true)` reads it again.
+A schema that was read is kept by the connection for an hour; `getTableSchema(name, true)` reads it again.
+`connection.getSchema().setCacheDuration(seconds)` changes the hour, `null` keeps a schema for good.
+`connection.getSchema().getCachedTableSchema(name)` gives the kept schema without asking the server, `null` when the
+table was never read.
 
 ## Types
 
