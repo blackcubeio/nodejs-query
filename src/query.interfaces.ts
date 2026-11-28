@@ -4,6 +4,8 @@
  * @link https://www.blackcube.io
  */
 
+import type { QueryBuilder } from './query-builder';
+
 /**
  * The mark of an expression. `Yiisoft\Db\Expression\ExpressionInterface` is an empty interface the PHP tests with
  * `instanceof`; an interface does not exist at run time here, so an expression carries this key. It is a registered
@@ -69,4 +71,40 @@ export interface IConnectionOptions {
 export interface ITableNameParts {
     schemaName?: string;
     name: string;
+}
+
+/**
+ * The parameters a SQL under construction has bound so far, by name — the `array &$params` the PHP passes from one
+ * builder to the next. Every builder adds its own to the same object. The values of a list are held under their
+ * index.
+ */
+export type IBoundParams = Record<string, unknown>;
+
+/**
+ * What writes an expression of one class into the SQL (`Yiisoft\Db\Expression\ExpressionBuilderInterface`).
+ */
+export interface IExpressionBuilder {
+    /**
+     * @param params the parameters bound so far, the ones of the expression are added to them
+     * @returns the SQL of the expression
+     */
+    build(expression: IExpression, params?: IBoundParams): string;
+}
+
+/**
+ * A class of expressions, the key of the builders registry.
+ */
+export type IExpressionConstructor = abstract new (...args: never[]) => IExpression;
+
+/**
+ * A class of builders, created with the query builder that asks for it.
+ */
+export type IExpressionBuilderConstructor = new (queryBuilder: QueryBuilder) => IExpressionBuilder;
+
+/**
+ * A `:name` found in a SQL, and where.
+ */
+export interface IPlaceholder {
+    placeholder: string;
+    position: number;
 }

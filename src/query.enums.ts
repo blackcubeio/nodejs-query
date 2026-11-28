@@ -39,3 +39,15 @@ export enum JoinType {
     LEFT = 'LEFT JOIN',
     RIGHT = 'RIGHT JOIN',
 }
+
+/**
+ * The type a parameter is bound with (`Yiisoft\Db\Constant\DataType`, same values).
+ */
+export enum DataType {
+    NULL = 0,
+    INTEGER = 1,
+    STRING = 2,
+    LOB = 3,
+    STMT = 4,
+    BOOLEAN = 5,
+}
