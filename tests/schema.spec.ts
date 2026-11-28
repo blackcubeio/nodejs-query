@@ -230,6 +230,12 @@ dbDescribe('schema', () => {
         expect(typeof typecast[2].bigUnsigned).toBe('string');
     });
 
+    it('reads a FLOAT as the server writes it, with a bound parameter too', async () => {
+        const weight = await connection.createCommand(`SELECT [[weight]] FROM ${TABLE} WHERE [[id]] = :id AND [[name]] = :name`, { ':id': 1, ':name': 'a' }).queryScalar();
+
+        expect(weight).toBe(Number(measured.typed[0].weight.v));
+    });
+
     it('leaves a date, a JSON and an integer beyond 2^53 as the server writes them, out of the schema', async () => {
         const [row] = await connection.createCommand(`SELECT [[dateCreate]], [[stamp]], [[day]], [[data]], [[big]], [[price]] FROM ${TABLE} ORDER BY [[id]]`).queryAll();
 

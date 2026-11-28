@@ -4,7 +4,6 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpTruthy, phpInteger, phpNumber } from '@blackcube/php-js-toolkit';
 import { createConnection } from 'mysql2/promise';
 import type { Connection as DriverConnection, FieldPacket, ResultSetHeader } from 'mysql2/promise';
 import { ColumnFactory } from './column-factory';
@@ -44,6 +43,11 @@ const DRIVER_OPTIONS = {
 };
 
 /**
+ * What the server refuses when the parameters bound do not match the placeholders of the SQL, in the words of PDO.
+ */
+const PARAMETERS_MISMATCH = 'Invalid parameter number: number of bound variables does not match number of tokens';
+
+/**
  * A connection to a MySQL or MariaDB server — the port of `Yiisoft\Db\Mysql\Connection`. It opens at its first
  * statement, gives the commands, the query builder, the quoter and the schema of the server, and holds the
  * transaction.
@@ -53,8 +57,9 @@ const DRIVER_OPTIONS = {
  *     await connection.close();
  *
  * It is one connection to the server, as the PDO of the PHP: its statements run one after the other, and a
- * transaction holds for all of them. What is proper to MySQL — the driver, the `?` of its statements — stays in this
- * class.
+ * transaction holds for all of them. A statement is sent as a text, its parameters written in the SQL by the package,
+ * as PDO does for the PHP: the server answers in text, and a `FLOAT` is read as it is written. The driver stays in
+ * this class.
  */
 export class Connection {
     private driver: DriverConnection | null = null;
@@ -262,18 +267,16 @@ export class Connection {
     }
 
     /**
-     * Send a statement to the server and give what it returns. The `:name` of the SQL become the `?` of MySQL, out
-     * of the quoted strings and of the comments, each one with the value bound under its name.
+     * Send a statement to the server and give what it returns. Every `:name` of the SQL, out of the quoted strings
+     * and of the comments, is replaced by the value bound under its name, written as a SQL literal.
      *
      * @param params the bound parameters, by name, or in a list for a SQL written with `?`
-     * @throws QueryError when a parameter is bound and the SQL does not hold its name
+     * @throws QueryError when the parameters bound do not match the placeholders of the SQL
      */
     async send(sql: string, params: Record<string, Param> = {}): Promise<IStatementResult> {
-        const [statement, values] = this.positional(sql, params);
+        const statement = this.interpolated(sql, params);
         const driver = await this.activeDriver();
-        const [result, fields] = values.length === 0
-            ? await driver.query(statement)
-            : await driver.execute(statement, values as never[]);
+        const [result, fields] = await driver.query(statement);
         const isRead = Array.isArray(result) === true;
         const header = isRead === true ? null : result as ResultSetHeader;
 
@@ -342,51 +345,24 @@ export class Connection {
     }
 
     /**
-     * A bound parameter as the driver takes it, by its type.
-     */
-    protected driverValue(param: Param): unknown {
-        const value = param.value;
-        let driverValue: unknown;
-
-        if (param.type === DataType.NULL || value === null || value === undefined) {
-            driverValue = null;
-        } else if (param.type === DataType.BOOLEAN) {
-            driverValue = isPhpTruthy(value);
-        } else if (param.type === DataType.INTEGER) {
-            const digits = phpInteger(value);
-
-            driverValue = Number.isSafeInteger(Number(digits)) === true ? Number(digits) : BigInt(digits);
-        } else if (value instanceof Uint8Array) {
-            driverValue = Buffer.from(value);
-        } else if (param.type === DataType.LOB) {
-            driverValue = Buffer.from(String(value));
-        } else if (typeof value === 'number') {
-            driverValue = phpNumber(value);
-        } else if (typeof value === 'boolean') {
-            driverValue = value === true ? '1' : '';
-        } else if (typeof value === 'string' || value instanceof Date) {
-            driverValue = value;
-        } else {
-            driverValue = String(value);
-        }
-
-        return driverValue;
-    }
-
-    /**
-     * A SQL as MySQL takes it, with the values of its `?` in their order.
+     * A SQL with its parameters written in the place of their placeholders, as the server takes it.
      *
-     * @throws QueryError when a parameter is bound and the SQL does not hold its name
+     * @throws QueryError when the parameters bound do not match the placeholders of the SQL
      */
-    protected positional(sql: string, params: Record<string, Param>): [sql: string, values: unknown[]] {
+    protected interpolated(sql: string, params: Record<string, Param>): string {
         const names = Object.keys(params);
-        const isList = names.every((name, index) => name === String(index));
-        const values: unknown[] = [];
+        const isList = names.length > 0 && names.every((name, index) => name === String(index));
         let statement = sql;
 
         if (isList === true) {
-            values.push(...names.map((name) => this.driverValue(params[name])));
-        } else {
+            const parts = sql.split('?');
+
+            if (parts.length - 1 !== names.length) {
+                throw new QueryError(PARAMETERS_MISMATCH);
+            }
+
+            statement = parts.map((part, index) => `${part}${index < names.length ? this.literal(params[String(index)]) : ''}`).join('');
+        } else if (names.length > 0) {
             const bound = new Map(names.map((name) => [name.charAt(0) === ':' ? name : `:${name}`, params[name]]));
             const used = new Set<string>();
             const parser = new SqlParser(sql);
@@ -398,10 +374,10 @@ export class Connection {
 
                 if (param !== undefined) {
                     const start = found.position + offset;
+                    const literal = this.literal(param);
 
-                    statement = `${statement.slice(0, start)}?${statement.slice(start + found.placeholder.length)}`;
-                    offset += 1 - found.placeholder.length;
-                    values.push(this.driverValue(param));
+                    statement = `${statement.slice(0, start)}${literal}${statement.slice(start + found.placeholder.length)}`;
+                    offset += literal.length - found.placeholder.length;
                     used.add(found.placeholder);
                 }
 
@@ -409,11 +385,21 @@ export class Connection {
             }
 
             if (used.size !== bound.size) {
-                throw new QueryError('Invalid parameter number: number of bound variables does not match number of tokens');
+                throw new QueryError(PARAMETERS_MISMATCH);
             }
         }
 
-        return [statement, values];
+        return statement;
+    }
+
+    /**
+     * A bound parameter written as a SQL literal, by its type — the literal of the raw SQL of a command. Bytes
+     * without a byte are an empty string.
+     */
+    protected literal(param: Param): string {
+        const isEmptyBinary = param.type === DataType.LOB && param.value instanceof Uint8Array && param.value.length === 0;
+
+        return isEmptyBinary === true ? '\'\'' : this.getQueryBuilder().prepareParam(param);
     }
 
     /**
