@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpTruthy, phpInteger, phpNumber } from '@blackcube/php-js-toolkit';
+import { isPhpIterable, isPhpTruthy, isPlainObject, phpInteger, phpNumber } from '@blackcube/php-js-toolkit';
 import { isBound } from './bound-params';
 import { Between, NotBetween } from './conditions/between';
 import { BetweenBuilder } from './conditions/builders/between-builder';
@@ -35,7 +35,6 @@ import { ArrayValue, Expression, JsonValue, Param } from './expression';
 import { ArrayValueBuilder, ExpressionBuilder, JsonValueBuilder, ParamBuilder } from './expression-builder';
 import { isExpression } from './is-expression';
 import { isQuery } from './is-query';
-import { isIterable, isPlainObject } from './iterable';
 import { DataType } from './query.enums';
 import { InvalidArgumentError, NotSupportedError } from './query.errors';
 import type {
@@ -205,7 +204,7 @@ export class QueryBuilder {
                 throw new InvalidArgumentError('Condition array must have string keys.');
             }
 
-            const conditions = Object.entries(condition).map(([column, value]) => (isIterable(value) === true || isQuery(value) === true
+            const conditions = Object.entries(condition).map(([column, value]) => (isPhpIterable(value) === true || isQuery(value) === true
                 ? new In(column, value)
                 : new Equals(column, value)));
 

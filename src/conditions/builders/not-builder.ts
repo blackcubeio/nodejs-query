@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
+import { isPlainObject } from '@blackcube/php-js-toolkit';
 import { isExpression } from '../../is-expression';
-import { isPlainObject } from '../../iterable';
 import type { QueryBuilder } from '../../query-builder';
 import type { IBoundParams, ICondition, IExpression, IExpressionBuilder } from '../../query.interfaces';
 import { Between, NotBetween } from '../between';

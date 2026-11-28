@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
+import { isPhpIterable } from '@blackcube/php-js-toolkit';
 import { isExpression } from '../is-expression';
-import { isIterable } from '../iterable';
 import { InvalidArgumentError } from '../query.errors';
 import { EXPRESSION } from '../query.interfaces';
 import type { IExpression } from '../query.interfaces';
@@ -42,7 +42,7 @@ export abstract class AbstractOverlaps implements IExpression {
         if (typeof column !== 'string' && isExpression(column) === false) {
             throw new InvalidArgumentError(`Operator "${operator}" requires column to be string or ExpressionInterface.`);
         }
-        if (isIterable(values) === false && isExpression(values) === false) {
+        if (isPhpIterable(values) === false && isExpression(values) === false) {
             throw new InvalidArgumentError(`Operator "${operator}" requires values to be iterable or ExpressionInterface.`);
         }
 

@@ -4,10 +4,9 @@
  * @link https://www.blackcube.io
  */
 
-import { phpNumber } from '@blackcube/php-js-toolkit';
+import { isPhpIterable, phpIterableValues, phpNumber } from '@blackcube/php-js-toolkit';
 import { Param } from '../../expression';
 import { isExpression } from '../../is-expression';
-import { isIterable, iterableValues } from '../../iterable';
 import type { QueryBuilder } from '../../query-builder';
 import { DataType, LikeConjunction, LikeMode } from '../../query.enums';
 import type { IBoundParams, IExpression, IExpressionBuilder } from '../../query.interfaces';
@@ -46,7 +45,7 @@ export class LikeBuilder implements IExpressionBuilder {
         let sql: string;
 
         if (condition.value !== null && condition.value !== undefined) {
-            values = isIterable(condition.value) === true ? iterableValues(condition.value) : [condition.value];
+            values = isPhpIterable(condition.value) === true ? phpIterableValues(condition.value) : [condition.value];
         }
 
         if (values.length === 0) {

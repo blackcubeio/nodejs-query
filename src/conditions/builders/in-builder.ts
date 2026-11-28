@@ -4,9 +4,9 @@
  * @link https://www.blackcube.io
  */
 
+import { isPlainObject, phpIterableValues } from '@blackcube/php-js-toolkit';
 import { isExpression } from '../../is-expression';
 import { isQuery } from '../../is-query';
-import { isPlainObject, iterableValues } from '../../iterable';
 import type { QueryBuilder } from '../../query-builder';
 import type { IBoundParams, IExpression, IExpressionBuilder, IQuery } from '../../query.interfaces';
 import { NotIn } from '../in';
@@ -44,7 +44,7 @@ export class InBuilder implements IExpressionBuilder {
         if (typeof condition.column === 'string' || isExpression(condition.column) === true) {
             column = condition.column as string | IExpression;
         } else {
-            column = iterableValues(condition.column) as Array<string | IExpression>;
+            column = phpIterableValues(condition.column) as Array<string | IExpression>;
         }
 
         if (Array.isArray(column) === true && (column as unknown[]).length === 0) {
@@ -75,7 +75,7 @@ export class InBuilder implements IExpressionBuilder {
      * The condition of one column among a list of values.
      */
     protected buildColumnInCondition(operator: string, column: string, values: unknown, params: IBoundParams): string {
-        const list = iterableValues(values);
+        const list = phpIterableValues(values);
         const rawValues = Array.isArray(values) === true || isPlainObject(values) === true ? list : this.rawValues(list);
         let nullCondition: string | null = null;
         let nullConditionOperator: string | null = null;
@@ -167,7 +167,7 @@ export class InBuilder implements IExpressionBuilder {
         const rows: string[] = [];
         let sql: string;
 
-        for (const value of iterableValues(values)) {
+        for (const value of phpIterableValues(values)) {
             const row = columns.map((column) => {
                 const name = isExpression(column) === true ? this.queryBuilder.buildExpression(column as IExpression) : column as string;
                 const item = typeof value === 'object' && value !== null ? (value as Record<string, unknown>)[name] : null;
@@ -218,7 +218,7 @@ export class InBuilder implements IExpressionBuilder {
 
         for (const value of values) {
             if (Array.isArray(value) === true || isPlainObject(value) === true) {
-                rawValues.push(...iterableValues(value));
+                rawValues.push(...phpIterableValues(value));
             } else {
                 rawValues.push(value);
             }

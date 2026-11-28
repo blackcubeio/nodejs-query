@@ -4,9 +4,9 @@
  * @link https://www.blackcube.io
  */
 
+import { isPhpIterable, phpIterableValues } from '@blackcube/php-js-toolkit';
 import { isExpression } from '../is-expression';
 import { isQuery } from '../is-query';
-import { isIterable, iterableValues } from '../iterable';
 import { InvalidArgumentError } from '../query.errors';
 import { EXPRESSION } from '../query.interfaces';
 import type { IExpression, IQuery } from '../query.interfaces';
@@ -54,8 +54,8 @@ export abstract class AbstractIn implements IExpression {
 
         if (typeof column === 'string' || isExpression(column) === true) {
             columns = column as string | IExpression;
-        } else if (isIterable(column) === true) {
-            const items = iterableValues(column);
+        } else if (isPhpIterable(column) === true) {
+            const items = phpIterableValues(column);
 
             if (items.some((item) => typeof item !== 'string' && isExpression(item) === false) === true) {
                 throw new InvalidArgumentError(`Operator '${operator}' requires column to be string, ExpressionInterface or iterable.`);
@@ -65,7 +65,7 @@ export abstract class AbstractIn implements IExpression {
             throw new InvalidArgumentError(`Operator '${operator}' requires column to be string, ExpressionInterface or iterable.`);
         }
 
-        if (isIterable(values) === false && isQuery(values) === false) {
+        if (isPhpIterable(values) === false && isQuery(values) === false) {
             throw new InvalidArgumentError(`Operator '${operator}' requires values to be iterable or QueryInterface.`);
         }
 

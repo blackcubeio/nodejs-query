@@ -4,9 +4,8 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpInteger, isPhpTruthy } from '@blackcube/php-js-toolkit';
+import { isPhpInteger, isPhpIterable, isPhpTruthy, isPlainObject } from '@blackcube/php-js-toolkit';
 import { isExpression } from '../is-expression';
-import { isIterable, isPlainObject } from '../iterable';
 import { LikeConjunction, LikeMode } from '../query.enums';
 import { InvalidArgumentError } from '../query.errors';
 import { EXPRESSION } from '../query.interfaces';
@@ -93,7 +92,7 @@ export abstract class AbstractLike implements IExpression {
         const isValue = typeof value === 'string'
             || typeof value === 'bigint'
             || (typeof value === 'number' && isPhpInteger(value) === true)
-            || isIterable(value) === true
+            || isPhpIterable(value) === true
             || isExpression(value) === true;
 
         if (isValue === false) {

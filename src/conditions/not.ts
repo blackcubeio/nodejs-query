@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
+import { isPlainObject } from '@blackcube/php-js-toolkit';
 import { isExpression } from '../is-expression';
-import { isPlainObject } from '../iterable';
 import { InvalidArgumentError } from '../query.errors';
 import { EXPRESSION } from '../query.interfaces';
 import type { IExpression } from '../query.interfaces';
