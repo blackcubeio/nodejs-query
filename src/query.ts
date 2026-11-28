@@ -9,7 +9,7 @@ import { BatchQueryResult } from './batch-query-result';
 import { appendList } from './bound-params';
 import type { Command } from './command';
 import type { Connection } from './connection';
-import type { DataReader } from './data-reader';
+import { DataReader } from './data-reader';
 import { keyedList } from './keyed-list';
 import type { IKeyedList } from './keyed-list';
 import type { QueryBuilder } from './query-builder';
@@ -185,7 +185,7 @@ export class Query implements IQuery {
         let rows: T[] | IKeyedList<T> = [];
 
         if (this.isExecutionEmulated === false) {
-            rows = this.index<T>(await this.createCommand().queryAll());
+            rows = await this.index<T>(await (await this.command()).queryAll());
         }
 
         return rows;
@@ -236,7 +236,7 @@ export class Query implements IQuery {
         let column: unknown[] | IKeyedList<unknown> = [];
 
         if (this.isExecutionEmulated === false && indexBy === null) {
-            column = await this.createCommand().queryColumn();
+            column = await (await this.command()).queryColumn();
         } else if (this.isExecutionEmulated === false && indexBy !== null) {
             if (typeof indexBy === 'string' && this.parts.select.size === 1) {
                 const [firstAlias] = this.getTablesUsedInFrom().keys();
@@ -245,7 +245,7 @@ export class Query implements IQuery {
                 this.merge(this.parts.select, new Map([[0, isQualified === true ? indexBy : `${firstAlias}.${indexBy}`]]));
             }
 
-            const rows = await this.createCommand().queryAll();
+            const rows = await (await this.command()).queryAll();
 
             if (rows.length > 0) {
                 const [valueName] = Object.keys(rows[0]);
@@ -301,11 +301,18 @@ export class Query implements IQuery {
      */
     each<T = IRow>(): DataReader<T> {
         const resultCallback = this.parts.resultCallback;
+        const reader = new DataReader(async () => await (await this.command()).queryAll());
 
-        return this.createCommand()
-            .query()
+        return reader
             .indexBy(this.parts.indexBy)
-            .resultCallback<T>(resultCallback === null ? null : (row: IRow) => resultCallback([row])[0] as T);
+            .resultCallback<T>(resultCallback === null ? null : async (row: IRow) => (await resultCallback([row]))[0] as T);
+    }
+
+    /**
+     * What the query awaits before it is built and run: nothing here. A query of models reads the schema of its table
+     * and the models its relation goes through.
+     */
+    async beforeExecution(): Promise<void> {
     }
 
     /**
@@ -324,7 +331,7 @@ export class Query implements IQuery {
         let exists = false;
 
         if (this.isExecutionEmulated === false) {
-            const command = this.createCommand();
+            const command = await this.command();
             const params = command.getParams();
 
             command.setSql(this.connection().getQueryBuilder().selectExists(command.getSql())).bindValues(params);
@@ -517,9 +524,9 @@ export class Query implements IQuery {
         let one: unknown = null;
 
         if (this.isExecutionEmulated === false) {
-            const row = await this.createCommand().queryOne();
+            const row = await (await this.command()).queryOne();
 
-            one = row === null || resultCallback === null ? row : resultCallback([row])[0];
+            one = row === null || resultCallback === null ? row : (await resultCallback([row]))[0];
         }
 
         return one as T | null;
@@ -590,7 +597,7 @@ export class Query implements IQuery {
         let scalar: unknown = null;
 
         if (this.isExecutionEmulated === false) {
-            scalar = await this.createCommand().queryScalar();
+            scalar = await (await this.command()).queryScalar();
         }
 
         return scalar;
@@ -688,6 +695,15 @@ export class Query implements IQuery {
     }
 
     /**
+     * The command that runs the query, once the query has what it awaits before it is built.
+     */
+    protected async command(): Promise<Command> {
+        await this.beforeExecution();
+
+        return this.createCommand();
+    }
+
+    /**
      * The connection of the query.
      *
      * @throws LogicError when the query has none
@@ -704,13 +720,13 @@ export class Query implements IQuery {
      * The rows as the query gives them: through the result callback, in a list, or by key when the query has an
      * index.
      */
-    protected index<T>(rows: IRow[]): T[] | IKeyedList<T> {
+    protected async index<T>(rows: IRow[]): Promise<T[] | IKeyedList<T>> {
         const { indexBy, resultCallback } = this.parts;
         let indexed: T[] | IKeyedList<T> = [];
 
         if (rows.length > 0) {
             const keys = indexBy === null ? [] : rows.map((row) => (typeof indexBy === 'string' ? row[indexBy] as string | number : indexBy(row)));
-            const results = (resultCallback === null ? rows : resultCallback(rows)) as T[];
+            const results = (resultCallback === null ? rows : await resultCallback(rows)) as T[];
 
             indexed = keys.length === 0 ? results : new Map(keys.map((key, position) => [key, results[position]]));
         }
@@ -841,8 +857,10 @@ export class Query implements IQuery {
             query.parts.orderBy = new Map();
             query.parts.limit = null;
             query.parts.offset = null;
-            scalar = await query.createCommand().queryScalar();
+            scalar = await (await query.command()).queryScalar();
         } else if (this.isExecutionEmulated === false) {
+            await this.beforeExecution();
+
             const db = this.connection();
             const [sql, params] = db.getQueryBuilder().build(new Query(db).select(selectExpression).from({ c: this }));
 

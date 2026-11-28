@@ -149,9 +149,10 @@ export type IIndexBy = string | ((row: IRow) => string | number);
 
 /**
  * What turns the rows of a query into what the query gives — the models of a query of models. It takes the rows it
- * is given together and gives as many results, in the same order.
+ * is given together and gives as many results, in the same order; it may give them in a promise, when it reads the
+ * database itself.
  */
-export type IResultCallback = (rows: IRow[]) => unknown[];
+export type IResultCallback = (rows: IRow[]) => unknown[] | Promise<unknown[]>;
 
 /**
  * What the server returns for a statement.
