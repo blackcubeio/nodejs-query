@@ -42,7 +42,7 @@ export class DataReader<T = IRow> implements AsyncIterable<T> {
         let position = 0;
 
         for (const row of await this.read()) {
-            yield [this.key(row, position), (this.callback === null ? row : this.callback(row)) as T];
+            yield [this.key(row, position), (this.callback === null ? row : await this.callback(row)) as T];
             position += 1;
         }
     }
@@ -57,9 +57,9 @@ export class DataReader<T = IRow> implements AsyncIterable<T> {
     }
 
     /**
-     * Set what turns each row into what the reader gives.
+     * Set what turns each row into what the reader gives, in a promise when it reads the database itself.
      */
-    resultCallback<R = T>(resultCallback: ((row: IRow) => R) | null): DataReader<R> {
+    resultCallback<R = T>(resultCallback: ((row: IRow) => R | Promise<R>) | null): DataReader<R> {
         this.callback = resultCallback;
 
         return this as unknown as DataReader<R>;

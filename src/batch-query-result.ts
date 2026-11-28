@@ -63,6 +63,8 @@ export class BatchQueryResult<T = IRow> implements AsyncIterable<T[] | IKeyedLis
 
     async *[Symbol.asyncIterator](): AsyncGenerator<T[] | IKeyedList<T>> {
         if (this.size > 0) {
+            await this.query.beforeExecution();
+
             const reader = this.query.createCommand().query().indexBy(this.index);
             let batch: Array<[string | number, IRow]> = [];
 
@@ -70,13 +72,13 @@ export class BatchQueryResult<T = IRow> implements AsyncIterable<T[] | IKeyedLis
                 batch.push(entry);
 
                 if (batch.length >= this.size) {
-                    yield this.fetched(batch);
+                    yield await this.fetched(batch);
                     batch = [];
                 }
             }
 
             if (batch.length > 0) {
-                yield this.fetched(batch);
+                yield await this.fetched(batch);
             }
         }
     }
@@ -84,9 +86,9 @@ export class BatchQueryResult<T = IRow> implements AsyncIterable<T[] | IKeyedLis
     /**
      * The rows of a batch as the batch gives them: through the result callback, in a list, or by key with an index.
      */
-    protected fetched(batch: Array<[string | number, IRow]>): T[] | IKeyedList<T> {
+    protected async fetched(batch: Array<[string | number, IRow]>): Promise<T[] | IKeyedList<T>> {
         const rows = batch.map(([, row]) => row);
-        const results = (this.callback === null ? rows : this.callback(rows)) as T[];
+        const results = (this.callback === null ? rows : await this.callback(rows)) as T[];
 
         return this.index === null ? results : new Map(batch.map(([key], position) => [key, results[position]]));
     }

@@ -233,6 +233,44 @@ dbDescribe('reading by a query', () => {
         expect(called).toEqual((output('batchCallback') as Array<Array<[number, unknown]>>).map((batch) => batch.map(([, row]) => row)));
         expect(sizes).toEqual(output('batchExact'));
     });
+
+    it('awaits what the query needs before it runs, and a result callback that gives a promise', async () => {
+        class WaitingQuery extends Query {
+            awaited = 0;
+
+            override async beforeExecution(): Promise<void> {
+                this.awaited += 1;
+            }
+        }
+
+        const later: IResultCallback = async (found: IRow[]) => await Promise.resolve(found.map((row) => `${String(row.name)}#${String(row.id)}`));
+        const query = new WaitingQuery(connection).from(TABLE).orderBy('id').resultCallback(later);
+        const all = await query.all<string>() as string[];
+        const each: string[] = [];
+        const batches: string[][] = [];
+
+        expect(all.length).toBeGreaterThan(0);
+        expect(await query.one<string>()).toBe(all[0]);
+
+        for await (const row of query.each<string>()) {
+            each.push(row);
+        }
+
+        for await (const batch of query.batch(2).resultCallback<string>(later)) {
+            batches.push(batch as string[]);
+        }
+
+        expect(each).toEqual(all);
+        expect(batches.flat()).toEqual(all);
+        expect(await query.exists()).toBe(true);
+        expect(query.awaited).toBe(5);
+        expect(await query.count()).toBe(all.length);
+
+        query.emulateExecution();
+
+        expect(await query.all()).toEqual([]);
+        expect(query.awaited).toBe(5);
+    });
 });
 
 /**
