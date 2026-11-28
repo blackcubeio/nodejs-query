@@ -19,7 +19,7 @@
         "dist"
     ],
     "dependencies": {
-        "@blackcube/php-js-toolkit": "^1.0.0-beta03",
+        "@blackcube/php-js-toolkit": "^1.0.0-beta04",
         "mysql2": "^3.24.6"
     },
     "devDependencies": {

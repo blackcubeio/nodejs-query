@@ -1,0 +1,579 @@
+{
+    "setup": [
+        "SET time_zone = '+03:00'",
+        "DROP TABLE IF EXISTS {{%nodeQueryWrites}}",
+        "DROP TABLE IF EXISTS {{%nodeQueryWritesPairs}}",
+        "CREATE TABLE {{%nodeQueryWrites}} ([[id]] INT NOT NULL AUTO_INCREMENT, [[tiny]] TINYINT NOT NULL DEFAULT 1, [[flag]] TINYINT(1) NOT NULL DEFAULT 0, [[small]] SMALLINT NULL, [[medium]] MEDIUMINT NULL, [[level]] INT UNSIGNED NULL DEFAULT 5, [[big]] BIGINT NULL, [[bigUnsigned]] BIGINT UNSIGNED NULL, [[price]] DECIMAL(10,2) NOT NULL DEFAULT 0.00, [[ratio]] DOUBLE NULL DEFAULT 1.5, [[weight]] FLOAT NULL, [[name]] VARCHAR(64) NOT NULL DEFAULT '' COMMENT 'The name', [[code]] CHAR(3) NULL DEFAULT 'abc', [[body]] TEXT NULL, [[status]] ENUM('draft','it''s','published') NOT NULL DEFAULT 'draft', [[data]] JSON NULL, [[payload]] BLOB NULL, [[hash]] VARBINARY(16) NULL, [[bits]] BIT(8) NULL, [[active]] BIT(1) NULL DEFAULT b'1', [[year]] YEAR NULL, [[dateCreate]] DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, [[dateUpdate]] DATETIME(3) NULL, [[stamp]] TIMESTAMP NULL DEFAULT NULL, [[day]] DATE NULL, [[hour]] TIME NULL, PRIMARY KEY ([[id]]), UNIQUE KEY [[nodeQueryWrites_name]] ([[name]]), UNIQUE KEY [[nodeQueryWrites_code_small]] ([[code]], [[small]]), KEY [[nodeQueryWrites_day]] ([[day]])) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+        "CREATE TABLE {{%nodeQueryWritesPairs}} ([[leftId]] INT NOT NULL, [[rightId]] INT NOT NULL, [[label]] VARCHAR(32) NULL, PRIMARY KEY ([[leftId]], [[rightId]])) ENGINE=InnoDB"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeQueryWrites}}",
+        "DROP TABLE IF EXISTS {{%nodeQueryWritesPairs}}"
+    ],
+    "groups": {
+        "insert": {
+            "row": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`, `price`, `ratio`, `flag`, `data`, `dateCreate`, `stamp`, `day`, `payload`, `status`, `big`, `bigUnsigned`, `code`, `small`) VALUES (:qp0, 12, :qp1, 1.5, 1, :qp2, :qp3, :qp4, :qp5, :qp6, :qp7, 9007199254740993, :qp8, :qp9, 3)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`, `price`, `ratio`, `flag`, `data`, `dateCreate`, `stamp`, `day`, `payload`, `status`, `big`, `bigUnsigned`, `code`, `small`) VALUES ('a', 12, '12.5', 1.5, 1, '{\\\"a\\\":1,\\\"b\\\":[1,2]}', '2026-11-28 10:20:30.123000', '2026-11-28 13:20:30.000000', '2026-11-28', 0x62696e, 'draft', 9007199254740993, '18446744073709551615', 'x', 3)",
+                "params": {
+                    ":qp0": "a",
+                    ":qp1": "12.5",
+                    ":qp2": "{\"a\":1,\"b\":[1,2]}",
+                    ":qp3": "2026-11-28 10:20:30.123000",
+                    ":qp4": "2026-11-28 13:20:30.000000",
+                    ":qp5": "2026-11-28",
+                    ":qp6": "bin",
+                    ":qp7": "draft",
+                    ":qp8": "18446744073709551615",
+                    ":qp9": "x"
+                },
+                "result": 1
+            },
+            "empty": {
+                "sql": "INSERT INTO `nodeQueryWrites` VALUES ()",
+                "rawSql": "INSERT INTO `nodeQueryWrites` VALUES ()",
+                "params": [],
+                "result": 1
+            },
+            "unknownColumn": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `nope`) VALUES (:qp0, :qp1)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `nope`) VALUES ('u', '1')",
+                "params": {
+                    ":qp0": "u",
+                    ":qp1": "1"
+                }
+            },
+            "qualified": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES (:qp0, 3)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES ('q', 3)",
+                "params": {
+                    ":qp0": "q"
+                },
+                "result": 1
+            },
+            "expression": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `dateCreate`, `level`) VALUES (:qp0, NOW(), :lvl + 1)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `dateCreate`, `level`) VALUES ('e', NOW(), 4 + 1)",
+                "params": {
+                    ":qp0": "e",
+                    ":lvl": 4
+                },
+                "result": 1
+            },
+            "query": {
+                "sql": "INSERT INTO `nodeQueryWritesPairs` (`leftId`, `rightId`, `label`) SELECT `id` AS `leftId`, `level` AS `rightId`, `name` AS `label` FROM `nodeQueryWrites` WHERE `name` = :qp0",
+                "rawSql": "INSERT INTO `nodeQueryWritesPairs` (`leftId`, `rightId`, `label`) SELECT `id` AS `leftId`, `level` AS `rightId`, `name` AS `label` FROM `nodeQueryWrites` WHERE `name` = 'a'",
+                "params": {
+                    ":qp0": "a"
+                },
+                "result": 1
+            },
+            "rowA": {
+                "rows": [
+                    {
+                        "name": "a",
+                        "level": "12",
+                        "price": "12.50",
+                        "ratio": "1.5",
+                        "flag": "1",
+                        "data": "{\"a\":1,\"b\":[1,2]}",
+                        "dateCreate": "2026-11-28 10:20:30",
+                        "dateUpdate": null,
+                        "stamp": "2026-11-28 13:20:30",
+                        "day": "2026-11-28",
+                        "payload": "62696E",
+                        "status": "draft",
+                        "big": "9007199254740993",
+                        "bigUnsigned": "18446744073709551615",
+                        "code": "x",
+                        "small": "3"
+                    }
+                ]
+            },
+            "names": {
+                "rows": [
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "level": "12",
+                        "flag": "1",
+                        "body": null
+                    },
+                    {
+                        "id": "2",
+                        "name": "",
+                        "level": "5",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "3",
+                        "name": "q",
+                        "level": "3",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "4",
+                        "name": "e",
+                        "level": "5",
+                        "flag": "0",
+                        "body": null
+                    }
+                ]
+            },
+            "pairs": {
+                "rows": [
+                    {
+                        "leftId": "1",
+                        "rightId": "12",
+                        "label": "a"
+                    }
+                ]
+            }
+        },
+        "insertBatch": {
+            "named": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES (:qp0, 1), (:qp1, 2)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES ('b1', 1), ('b2', 2)",
+                "params": {
+                    ":qp0": "b1",
+                    ":qp1": "b2"
+                },
+                "result": 2
+            },
+            "listed": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES (:qp0, 3), (:qp1, NULL)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES ('b3', 3), ('b4', NULL)",
+                "params": {
+                    ":qp0": "b3",
+                    ":qp1": "b4"
+                },
+                "result": 2
+            },
+            "empty": {
+                "sql": "",
+                "rawSql": "",
+                "params": [],
+                "result": 0
+            },
+            "missing": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES (:qp0, 5), (:qp1, )",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) VALUES ('b5', 5), ('b6', )",
+                "params": {
+                    ":qp0": "b5",
+                    ":qp1": "b6"
+                }
+            },
+            "names": {
+                "rows": [
+                    {
+                        "id": "1",
+                        "name": "b1",
+                        "level": "1",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "2",
+                        "name": "b2",
+                        "level": "2",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "3",
+                        "name": "b3",
+                        "level": "3",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "4",
+                        "name": "b4",
+                        "level": null,
+                        "flag": "0",
+                        "body": null
+                    }
+                ]
+            }
+        },
+        "update": {
+            "seed": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`, `price`, `ratio`, `flag`, `data`, `dateCreate`, `stamp`, `day`, `payload`, `status`, `big`, `bigUnsigned`, `code`, `small`) VALUES (:qp0, 12, :qp1, 1.5, 1, :qp2, :qp3, :qp4, :qp5, :qp6, :qp7, 9007199254740993, :qp8, :qp9, 3)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`, `price`, `ratio`, `flag`, `data`, `dateCreate`, `stamp`, `day`, `payload`, `status`, `big`, `bigUnsigned`, `code`, `small`) VALUES ('a', 12, '12.5', 1.5, 1, '{\\\"a\\\":1,\\\"b\\\":[1,2]}', '2026-11-28 10:20:30.123000', '2026-11-28 13:20:30.000000', '2026-11-28', 0x62696e, 'draft', 9007199254740993, '18446744073709551615', 'x', 3)",
+                "params": {
+                    ":qp0": "a",
+                    ":qp1": "12.5",
+                    ":qp2": "{\"a\":1,\"b\":[1,2]}",
+                    ":qp3": "2026-11-28 10:20:30.123000",
+                    ":qp4": "2026-11-28 13:20:30.000000",
+                    ":qp5": "2026-11-28",
+                    ":qp6": "bin",
+                    ":qp7": "draft",
+                    ":qp8": "18446744073709551615",
+                    ":qp9": "x"
+                },
+                "result": 1
+            },
+            "seedOthers": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `flag`) VALUES (:qp0, 1), (:qp1, 0)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `flag`) VALUES ('b1', 1), ('b2', 0)",
+                "params": {
+                    ":qp0": "b1",
+                    ":qp1": "b2"
+                },
+                "result": 2
+            },
+            "row": {
+                "sql": "UPDATE `nodeQueryWrites` SET `level`=20, `price`=:qp0, `data`=:qp1, `dateUpdate`=:qp2 WHERE `name` = :qp3",
+                "rawSql": "UPDATE `nodeQueryWrites` SET `level`=20, `price`='1.25', `data`='[1,2]', `dateUpdate`='2026-11-28 10:20:30.123' WHERE `name` = 'a'",
+                "params": {
+                    ":qp0": "1.25",
+                    ":qp1": "[1,2]",
+                    ":qp2": "2026-11-28 10:20:30.123",
+                    ":qp3": "a"
+                },
+                "result": 1
+            },
+            "all": {
+                "sql": "UPDATE `nodeQueryWrites` SET `flag`=0",
+                "rawSql": "UPDATE `nodeQueryWrites` SET `flag`=0",
+                "params": [],
+                "result": 2
+            },
+            "params": {
+                "sql": "UPDATE `nodeQueryWrites` SET `level`=7 WHERE `name` = :n",
+                "rawSql": "UPDATE `nodeQueryWrites` SET `level`=7 WHERE `name` = 'b1'",
+                "params": {
+                    ":n": "b1"
+                },
+                "result": 1
+            },
+            "from": {
+                "sql": "UPDATE `nodeQueryWrites`, `nodeQueryWritesPairs` `p` SET `nodeQueryWrites`.`level`=`p`.`leftId` WHERE `p`.`label` = `nodeQueryWrites`.`name`",
+                "rawSql": "UPDATE `nodeQueryWrites`, `nodeQueryWritesPairs` `p` SET `nodeQueryWrites`.`level`=`p`.`leftId` WHERE `p`.`label` = `nodeQueryWrites`.`name`",
+                "params": []
+            },
+            "rowA": {
+                "rows": [
+                    {
+                        "name": "a",
+                        "level": "20",
+                        "price": "1.25",
+                        "ratio": "1.5",
+                        "flag": "0",
+                        "data": "[1,2]",
+                        "dateCreate": "2026-11-28 10:20:30",
+                        "dateUpdate": "2026-11-28 10:20:30.123",
+                        "stamp": "2026-11-28 13:20:30",
+                        "day": "2026-11-28",
+                        "payload": "62696E",
+                        "status": "draft",
+                        "big": "9007199254740993",
+                        "bigUnsigned": "18446744073709551615",
+                        "code": "x",
+                        "small": "3"
+                    }
+                ]
+            },
+            "names": {
+                "rows": [
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "level": "20",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "2",
+                        "name": "b1",
+                        "level": "7",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "3",
+                        "name": "b2",
+                        "level": "5",
+                        "flag": "0",
+                        "body": null
+                    }
+                ]
+            }
+        },
+        "upsert": {
+            "insert": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 1 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) SELECT `name`, `level` FROM (SELECT 'up' AS `name`, 1 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`",
+                "params": {
+                    ":qp0": "up"
+                },
+                "result": 1
+            },
+            "update": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 2 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) SELECT `name`, `level` FROM (SELECT 'up' AS `name`, 2 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`",
+                "params": {
+                    ":qp0": "up"
+                },
+                "result": 2
+            },
+            "ignore": {
+                "sql": "INSERT IGNORE INTO `nodeQueryWrites` (`name`, `level`) VALUES (:qp0, 3)",
+                "rawSql": "INSERT IGNORE INTO `nodeQueryWrites` (`name`, `level`) VALUES ('up', 3)",
+                "params": {
+                    ":qp0": "up"
+                },
+                "result": 0
+            },
+            "columns": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 4 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=40, `body`=:qp1",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`name`, `level`) SELECT `name`, `level` FROM (SELECT 'up' AS `name`, 4 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=40, `body`='changed'",
+                "params": {
+                    ":qp0": "up",
+                    ":qp1": "changed"
+                },
+                "result": 2
+            },
+            "noUnique": {
+                "sql": "INSERT INTO `nodeQueryWrites` (`level`) VALUES (5)",
+                "rawSql": "INSERT INTO `nodeQueryWrites` (`level`) VALUES (5)",
+                "params": []
+            },
+            "pairs": {
+                "sql": "INSERT INTO `nodeQueryWritesPairs` (`leftId`, `rightId`, `label`) SELECT `leftId`, `rightId`, `label` FROM (SELECT 1 AS `leftId`, 2 AS `rightId`, :qp0 AS `label`) AS EXCLUDED ON DUPLICATE KEY UPDATE `label`=EXCLUDED.`label`",
+                "rawSql": "INSERT INTO `nodeQueryWritesPairs` (`leftId`, `rightId`, `label`) SELECT `leftId`, `rightId`, `label` FROM (SELECT 1 AS `leftId`, 2 AS `rightId`, 'x' AS `label`) AS EXCLUDED ON DUPLICATE KEY UPDATE `label`=EXCLUDED.`label`",
+                "params": {
+                    ":qp0": "x"
+                },
+                "result": 1
+            },
+            "pairsAgain": {
+                "sql": "INSERT INTO `nodeQueryWritesPairs` (`leftId`, `rightId`, `label`) SELECT `leftId`, `rightId`, `label` FROM (SELECT 1 AS `leftId`, 2 AS `rightId`, :qp0 AS `label`) AS EXCLUDED ON DUPLICATE KEY UPDATE `label`=EXCLUDED.`label`",
+                "rawSql": "INSERT INTO `nodeQueryWritesPairs` (`leftId`, `rightId`, `label`) SELECT `leftId`, `rightId`, `label` FROM (SELECT 1 AS `leftId`, 2 AS `rightId`, 'y' AS `label`) AS EXCLUDED ON DUPLICATE KEY UPDATE `label`=EXCLUDED.`label`",
+                "params": {
+                    ":qp0": "y"
+                },
+                "result": 2
+            },
+            "names": {
+                "rows": [
+                    {
+                        "id": "1",
+                        "name": "up",
+                        "level": "40",
+                        "flag": "0",
+                        "body": "changed"
+                    }
+                ]
+            },
+            "pairRows": {
+                "rows": [
+                    {
+                        "leftId": "1",
+                        "rightId": "2",
+                        "label": "y"
+                    }
+                ]
+            }
+        },
+        "upsertReturning": {
+            "new": {
+                "sql": "INSERT INTO {{%nodeQueryWrites}} (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 1 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`, `id`=LAST_INSERT_ID({{%nodeQueryWrites}}.`id`);SELECT `id`, `name`, `level`, `price`, `status` FROM {{%nodeQueryWrites}} WHERE `id` = LAST_INSERT_ID()",
+                "params": {
+                    ":qp0": {
+                        "value": "ret",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "id": "1",
+                    "name": "ret",
+                    "level": "1",
+                    "price": "0.00",
+                    "status": "draft"
+                }
+            },
+            "existing": {
+                "sql": "INSERT INTO {{%nodeQueryWrites}} (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 2 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`, `id`=LAST_INSERT_ID({{%nodeQueryWrites}}.`id`);SELECT `id`, `name`, `level`, `price`, `status` FROM {{%nodeQueryWrites}} WHERE `id` = LAST_INSERT_ID()",
+                "params": {
+                    ":qp0": {
+                        "value": "ret",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "id": "1",
+                    "name": "ret",
+                    "level": "2",
+                    "price": "0.00",
+                    "status": "draft"
+                }
+            },
+            "ignore": {
+                "sql": "INSERT INTO {{%nodeQueryWrites}} (`name`, `level`) VALUES (:qp0, 9) ON DUPLICATE KEY UPDATE `id`=LAST_INSERT_ID({{%nodeQueryWrites}}.`id`);SELECT `id`, `name`, `level`, `price`, `status` FROM {{%nodeQueryWrites}} WHERE `id` = LAST_INSERT_ID()",
+                "params": {
+                    ":qp0": {
+                        "value": "ret",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "id": "1",
+                    "name": "ret",
+                    "level": "2",
+                    "price": "0.00",
+                    "status": "draft"
+                }
+            },
+            "columns": {
+                "sql": "INSERT INTO {{%nodeQueryWrites}} (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 3 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `name`=:qp1, `level`=30, `id`=LAST_INSERT_ID({{%nodeQueryWrites}}.`id`);SELECT `id`, `name`, `level`, `price`, `status` FROM {{%nodeQueryWrites}} WHERE `id` = LAST_INSERT_ID()",
+                "params": {
+                    ":qp0": {
+                        "value": "ret",
+                        "type": 2
+                    },
+                    ":qp1": {
+                        "value": "ret",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "id": "1",
+                    "name": "ret",
+                    "level": "30",
+                    "price": "0.00",
+                    "status": "draft"
+                }
+            },
+            "id": {
+                "sql": "INSERT INTO {{%nodeQueryWrites}} (`name`, `level`) SELECT `name`, `level` FROM (SELECT :qp0 AS `name`, 4 AS `level`) AS EXCLUDED ON DUPLICATE KEY UPDATE `level`=EXCLUDED.`level`, `id`=LAST_INSERT_ID({{%nodeQueryWrites}}.`id`);SELECT LAST_INSERT_ID() AS `id`",
+                "params": {
+                    ":qp0": {
+                        "value": "ret",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "id": "1"
+                }
+            },
+            "none": {
+                "result": []
+            },
+            "pks": {
+                "result": {
+                    "id": "1"
+                }
+            },
+            "names": {
+                "rows": [
+                    {
+                        "id": "1",
+                        "name": "ret",
+                        "level": "6",
+                        "flag": "0",
+                        "body": null
+                    }
+                ]
+            }
+        },
+        "upsertReturningPairs": {
+            "all": {
+                "sql": "INSERT INTO {{%nodeQueryWritesPairs}} (`leftId`, `rightId`, `label`) SELECT `leftId`, `rightId`, `label` FROM (SELECT 5 AS `leftId`, 6 AS `rightId`, :qp0 AS `label`) AS EXCLUDED ON DUPLICATE KEY UPDATE `label`=EXCLUDED.`label`;SELECT `leftId`, `rightId`, `label` FROM {{%nodeQueryWritesPairs}} WHERE `leftId` = 5 AND `rightId` = 6",
+                "params": {
+                    ":qp0": {
+                        "value": "p",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "leftId": "5",
+                    "rightId": "6",
+                    "label": "p"
+                }
+            },
+            "keys": {
+                "sql": "INSERT INTO {{%nodeQueryWritesPairs}} (`leftId`, `rightId`, `label`) SELECT `leftId`, `rightId`, `label` FROM (SELECT 5 AS `leftId`, 6 AS `rightId`, :qp0 AS `label`) AS EXCLUDED ON DUPLICATE KEY UPDATE `label`=EXCLUDED.`label`;SELECT 5 AS `leftId`, 6 AS `rightId`",
+                "params": {
+                    ":qp0": {
+                        "value": "p2",
+                        "type": 2
+                    }
+                },
+                "result": {
+                    "leftId": "5",
+                    "rightId": "6"
+                }
+            },
+            "nullKey": {
+                "error": {
+                    "class": "Yiisoft\\Db\\Exception\\NotSupportedException",
+                    "message": "Yiisoft\\Db\\Mysql\\DMLQueryBuilder::upsertReturning() is not supported by MySQL when inserting `null` primary key or unique values."
+                }
+            },
+            "pks": {
+                "result": {
+                    "leftId": "5",
+                    "rightId": "6"
+                }
+            },
+            "pairRows": {
+                "rows": [
+                    {
+                        "leftId": "5",
+                        "rightId": "6",
+                        "label": "p3"
+                    }
+                ]
+            }
+        },
+        "insertReturningPks": {
+            "generated": {
+                "result": {
+                    "id": "1"
+                }
+            },
+            "generatedAgain": {
+                "result": {
+                    "id": "2"
+                }
+            },
+            "given": {
+                "result": {
+                    "leftId": 7,
+                    "rightId": 8
+                }
+            },
+            "names": {
+                "rows": [
+                    {
+                        "id": "1",
+                        "name": "pk1",
+                        "level": "5",
+                        "flag": "0",
+                        "body": null
+                    },
+                    {
+                        "id": "2",
+                        "name": "pk2",
+                        "level": "5",
+                        "flag": "0",
+                        "body": null
+                    }
+                ]
+            },
+            "pairRows": {
+                "rows": [
+                    {
+                        "leftId": "7",
+                        "rightId": "8",
+                        "label": null
+                    }
+                ]
+            }
+        }
+    }
+}

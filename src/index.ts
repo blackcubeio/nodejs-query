@@ -76,6 +76,11 @@ export {
 export { Simple } from './conditions/simple';
 export { Connection } from './connection';
 export {
+    DMLQueryBuilder,
+    type IBatchRow,
+    type IColumnValues,
+} from './dml-query-builder';
+export {
     ArrayValue,
     ColumnName,
     Expression,
