@@ -1,0 +1,604 @@
+{
+    "setup": [
+        "SET time_zone = '+03:00'",
+        "DROP TABLE IF EXISTS {{%nodeQueryReads}}",
+        "DROP TABLE IF EXISTS {{%nodeQueryReadsPairs}}",
+        "CREATE TABLE {{%nodeQueryReads}} ([[id]] INT NOT NULL AUTO_INCREMENT, [[tiny]] TINYINT NOT NULL DEFAULT 1, [[flag]] TINYINT(1) NOT NULL DEFAULT 0, [[small]] SMALLINT NULL, [[medium]] MEDIUMINT NULL, [[level]] INT UNSIGNED NULL DEFAULT 5, [[big]] BIGINT NULL, [[bigUnsigned]] BIGINT UNSIGNED NULL, [[price]] DECIMAL(10,2) NOT NULL DEFAULT 0.00, [[ratio]] DOUBLE NULL DEFAULT 1.5, [[weight]] FLOAT NULL, [[name]] VARCHAR(64) NOT NULL DEFAULT '' COMMENT 'The name', [[code]] CHAR(3) NULL DEFAULT 'abc', [[body]] TEXT NULL, [[status]] ENUM('draft','it''s','published') NOT NULL DEFAULT 'draft', [[data]] JSON NULL, [[payload]] BLOB NULL, [[hash]] VARBINARY(16) NULL, [[bits]] BIT(8) NULL, [[active]] BIT(1) NULL DEFAULT b'1', [[year]] YEAR NULL, [[dateCreate]] DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, [[dateUpdate]] DATETIME(3) NULL, [[stamp]] TIMESTAMP NULL DEFAULT NULL, [[day]] DATE NULL, [[hour]] TIME NULL, PRIMARY KEY ([[id]]), UNIQUE KEY [[nodeQueryReads_name]] ([[name]]), UNIQUE KEY [[nodeQueryReads_code_small]] ([[code]], [[small]]), KEY [[nodeQueryReads_day]] ([[day]])) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+        "CREATE TABLE {{%nodeQueryReadsPairs}} ([[leftId]] INT NOT NULL, [[rightId]] INT NOT NULL, [[label]] VARCHAR(32) NULL, PRIMARY KEY ([[leftId]], [[rightId]])) ENGINE=InnoDB",
+        "INSERT INTO {{%nodeQueryReads}} ([[tiny]], [[flag]], [[small]], [[medium]], [[level]], [[big]], [[bigUnsigned]], [[price]], [[ratio]], [[weight]], [[name]], [[code]], [[body]], [[status]], [[data]], [[payload]], [[hash]], [[bits]], [[active]], [[year]], [[dateCreate]], [[dateUpdate]], [[stamp]], [[day]], [[hour]]) VALUES (7, 1, -5, 70000, 4000000000, 9007199254740993, 18446744073709551615, 12.50, 0.1, 1.1, 'a', 'x', 'text', 'it''s', '{\"a\":1,\"b\":[1.5,\"x\"],\"c\":null,\"d\":{\"e\":true}}', 0x00FF41, 0x0102, b'00000101', b'1', 2026, '2026-11-28 10:20:30', '2026-11-28 10:20:30.123', '2026-11-28 10:20:30', '2026-11-28', '10:20:30')",
+        "INSERT INTO {{%nodeQueryReads}} ([[name]], [[dateCreate]]) VALUES ('b', '2026-07-01 00:00:00')",
+        "INSERT INTO {{%nodeQueryReads}} ([[name]], [[big]], [[bigUnsigned]], [[price]], [[ratio]], [[weight]], [[data]], [[active]], [[dateCreate]], [[stamp]]) VALUES ('c', -9223372036854775808, 5, -0.05, 1e20, 0.5, '[1,2,3]', b'0', '1999-12-31 23:59:59', '2026-07-01 12:00:00')",
+        "INSERT INTO {{%nodeQueryReads}} ([[name]], [[big]], [[ratio]], [[data]], [[dateCreate]]) VALUES ('d', 12, 1, '\"text\"', '2026-01-01 00:00:00')",
+        "INSERT INTO {{%nodeQueryReadsPairs}} ([[leftId]], [[rightId]], [[label]]) VALUES (1, 2, 'a')"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeQueryReads}}",
+        "DROP TABLE IF EXISTS {{%nodeQueryReadsPairs}}"
+    ],
+    "calls": {
+        "all": {
+            "output": [
+                {
+                    "id": "1",
+                    "name": "a",
+                    "tiny": "7"
+                },
+                {
+                    "id": "2",
+                    "name": "b",
+                    "tiny": "1"
+                },
+                {
+                    "id": "3",
+                    "name": "c",
+                    "tiny": "1"
+                },
+                {
+                    "id": "4",
+                    "name": "d",
+                    "tiny": "1"
+                }
+            ]
+        },
+        "allNone": {
+            "output": []
+        },
+        "allIndexed": {
+            "output": [
+                [
+                    "d",
+                    {
+                        "id": "4",
+                        "name": "d",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "c",
+                    {
+                        "id": "3",
+                        "name": "c",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "b",
+                    {
+                        "id": "2",
+                        "name": "b",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "a",
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "tiny": "7"
+                    }
+                ]
+            ]
+        },
+        "allIndexedById": {
+            "output": [
+                [
+                    4,
+                    {
+                        "id": "4",
+                        "name": "d",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    3,
+                    {
+                        "id": "3",
+                        "name": "c",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    2,
+                    {
+                        "id": "2",
+                        "name": "b",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    1,
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "tiny": "7"
+                    }
+                ]
+            ]
+        },
+        "allIndexedByFunction": {
+            "output": [
+                [
+                    "a-1",
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "tiny": "7"
+                    }
+                ],
+                [
+                    "b-2",
+                    {
+                        "id": "2",
+                        "name": "b",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "c-3",
+                    {
+                        "id": "3",
+                        "name": "c",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "d-4",
+                    {
+                        "id": "4",
+                        "name": "d",
+                        "tiny": "1"
+                    }
+                ]
+            ]
+        },
+        "allIndexedTwice": {
+            "output": [
+                [
+                    7,
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "tiny": "7"
+                    }
+                ],
+                [
+                    1,
+                    {
+                        "id": "4",
+                        "name": "d",
+                        "tiny": "1"
+                    }
+                ]
+            ]
+        },
+        "allCallback": {
+            "output": [
+                "a#1",
+                "b#2",
+                "c#3",
+                "d#4"
+            ]
+        },
+        "allIndexedCallback": {
+            "output": [
+                [
+                    "a",
+                    "a#1"
+                ],
+                [
+                    "b",
+                    "b#2"
+                ],
+                [
+                    "c",
+                    "c#3"
+                ],
+                [
+                    "d",
+                    "d#4"
+                ]
+            ]
+        },
+        "one": {
+            "output": {
+                "id": "3",
+                "name": "c",
+                "tiny": "1"
+            }
+        },
+        "oneNone": {
+            "output": null
+        },
+        "oneCallback": {
+            "error": {
+                "class": "TypeError",
+                "message": "Yiisoft\\Db\\Query\\Query::callResultCallbackOnOne(): Return value must be of type object|array, string returned"
+            }
+        },
+        "column": {
+            "output": [
+                "a",
+                "b",
+                "c",
+                "d"
+            ]
+        },
+        "columnNone": {
+            "output": []
+        },
+        "columnIndexed": {
+            "output": [
+                [
+                    4,
+                    "d"
+                ],
+                [
+                    3,
+                    "c"
+                ],
+                [
+                    2,
+                    "b"
+                ],
+                [
+                    1,
+                    "a"
+                ]
+            ]
+        },
+        "columnIndexedQualified": {
+            "output": [
+                [
+                    7,
+                    "a"
+                ],
+                [
+                    1,
+                    "d"
+                ]
+            ]
+        },
+        "columnIndexedSelected": {
+            "output": [
+                [
+                    7,
+                    "a"
+                ],
+                [
+                    1,
+                    "d"
+                ]
+            ]
+        },
+        "columnIndexedByFunction": {
+            "output": [
+                [
+                    "k1",
+                    "a"
+                ],
+                [
+                    "k2",
+                    "b"
+                ],
+                [
+                    "k3",
+                    "c"
+                ],
+                [
+                    "k4",
+                    "d"
+                ]
+            ]
+        },
+        "columnIndexedNone": {
+            "output": []
+        },
+        "scalar": {
+            "output": "c"
+        },
+        "scalarNull": {
+            "output": null
+        },
+        "scalarNone": {
+            "output": false
+        },
+        "exists": {
+            "output": true
+        },
+        "existsNone": {
+            "output": false
+        },
+        "count": {
+            "output": 4
+        },
+        "countColumn": {
+            "output": 1
+        },
+        "countWhere": {
+            "output": 3
+        },
+        "countLimited": {
+            "output": 4
+        },
+        "countGrouped": {
+            "output": 2
+        },
+        "countDistinct": {
+            "output": 2
+        },
+        "countHaving": {
+            "output": 1
+        },
+        "countUnion": {
+            "output": 2
+        },
+        "countNone": {
+            "output": 0
+        },
+        "sum": {
+            "output": "10"
+        },
+        "sumFloat": {
+            "output": "1e20"
+        },
+        "sumNone": {
+            "output": null
+        },
+        "average": {
+            "output": "2.5000"
+        },
+        "min": {
+            "output": "1"
+        },
+        "max": {
+            "output": "7"
+        },
+        "maxDecimal": {
+            "output": "12.50"
+        },
+        "maxText": {
+            "output": null
+        },
+        "sumGrouped": {
+            "output": "8"
+        },
+        "oneLabelled": {
+            "output": {
+                "label": "c#3"
+            }
+        },
+        "eachLabelled": {
+            "output": [
+                [
+                    "a",
+                    {
+                        "label": "a#1"
+                    }
+                ],
+                [
+                    "b",
+                    {
+                        "label": "b#2"
+                    }
+                ],
+                [
+                    "c",
+                    {
+                        "label": "c#3"
+                    }
+                ],
+                [
+                    "d",
+                    {
+                        "label": "d#4"
+                    }
+                ]
+            ]
+        },
+        "emulated": {
+            "output": {
+                "all": [],
+                "one": null,
+                "column": [],
+                "scalar": null,
+                "exists": false,
+                "count": 0,
+                "sum": null,
+                "average": null,
+                "min": null,
+                "max": null
+            }
+        },
+        "each": {
+            "output": [
+                [
+                    0,
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "tiny": "7"
+                    }
+                ],
+                [
+                    1,
+                    {
+                        "id": "2",
+                        "name": "b",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    2,
+                    {
+                        "id": "3",
+                        "name": "c",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    3,
+                    {
+                        "id": "4",
+                        "name": "d",
+                        "tiny": "1"
+                    }
+                ]
+            ]
+        },
+        "eachIndexed": {
+            "output": [
+                [
+                    "d",
+                    {
+                        "id": "4",
+                        "name": "d",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "c",
+                    {
+                        "id": "3",
+                        "name": "c",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "b",
+                    {
+                        "id": "2",
+                        "name": "b",
+                        "tiny": "1"
+                    }
+                ],
+                [
+                    "a",
+                    {
+                        "id": "1",
+                        "name": "a",
+                        "tiny": "7"
+                    }
+                ]
+            ]
+        },
+        "eachCallback": {
+            "error": {
+                "class": "TypeError",
+                "message": "Yiisoft\\Db\\Query\\Query::callResultCallbackOnOne(): Return value must be of type object|array, string returned"
+            }
+        },
+        "eachCount": {
+            "output": 4
+        },
+        "batch": {
+            "output": [
+                [
+                    [
+                        0,
+                        {
+                            "id": "1",
+                            "name": "a",
+                            "tiny": "7"
+                        }
+                    ],
+                    [
+                        1,
+                        {
+                            "id": "2",
+                            "name": "b",
+                            "tiny": "1"
+                        }
+                    ],
+                    [
+                        2,
+                        {
+                            "id": "3",
+                            "name": "c",
+                            "tiny": "1"
+                        }
+                    ]
+                ],
+                [
+                    [
+                        3,
+                        {
+                            "id": "4",
+                            "name": "d",
+                            "tiny": "1"
+                        }
+                    ]
+                ]
+            ]
+        },
+        "batchIndexed": {
+            "output": [
+                [
+                    [
+                        "a",
+                        {
+                            "id": "1",
+                            "name": "a",
+                            "tiny": "7"
+                        }
+                    ],
+                    [
+                        "b",
+                        {
+                            "id": "2",
+                            "name": "b",
+                            "tiny": "1"
+                        }
+                    ],
+                    [
+                        "c",
+                        {
+                            "id": "3",
+                            "name": "c",
+                            "tiny": "1"
+                        }
+                    ]
+                ],
+                [
+                    [
+                        "d",
+                        {
+                            "id": "4",
+                            "name": "d",
+                            "tiny": "1"
+                        }
+                    ]
+                ]
+            ]
+        },
+        "batchCallback": {
+            "output": [
+                [
+                    [
+                        0,
+                        "a#1"
+                    ],
+                    [
+                        1,
+                        "b#2"
+                    ],
+                    [
+                        2,
+                        "c#3"
+                    ]
+                ],
+                [
+                    [
+                        3,
+                        "d#4"
+                    ]
+                ]
+            ]
+        },
+        "batchExact": {
+            "output": [
+                2,
+                2
+            ]
+        }
+    }
+}

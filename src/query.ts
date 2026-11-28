@@ -4,15 +4,30 @@
  * @link https://www.blackcube.io
  */
 
-import { PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-js-toolkit';
+import { isPhpNumeric, isPhpTruthy, isPlainObject, PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-js-toolkit';
+import { BatchQueryResult } from './batch-query-result';
 import { appendList } from './bound-params';
+import type { Command } from './command';
+import type { Connection } from './connection';
+import type { DataReader } from './data-reader';
 import { keyedList } from './keyed-list';
 import type { IKeyedList } from './keyed-list';
 import type { QueryBuilder } from './query-builder';
 import { JoinType, SortDirection } from './query.enums';
 import { LogicError } from './query.errors';
 import { EXPRESSION, QUERY } from './query.interfaces';
-import type { IBoundParams, ICondition, IExpression, IJoin, IParams, IQuery, IUnion } from './query.interfaces';
+import type {
+    IBoundParams,
+    ICondition,
+    IExpression,
+    IIndexBy,
+    IJoin,
+    IParams,
+    IQuery,
+    IResultCallback,
+    IRow,
+    IUnion,
+} from './query.interfaces';
 
 /**
  * What separates the items of a list written in a string: `'id, name'`.
@@ -61,28 +76,32 @@ interface IQueryParts {
     offset: IExpression | number | null;
     unions: IUnion[];
     params: IBoundParams;
+    indexBy: IIndexBy | null;
+    resultCallback: IResultCallback | null;
 }
 
 /**
- * The parts of a `SELECT`, set one method after the other — the port of `Yiisoft\Db\Query\Query`. The query builder
- * writes its SQL; a query is also an expression, built as a sub-query where a table, a column or a condition takes
- * one.
+ * The parts of a `SELECT`, set one method after the other, and what reads its rows — the port of
+ * `Yiisoft\Db\Query\Query`. The query builder writes its SQL; a query is also an expression, built as a sub-query
+ * where a table, a column or a condition takes one.
  *
- *     new Query()
+ *     const rows = await new Query(connection)
  *         .select(['id', { total: 'COUNT(*)' }])
  *         .from({ c: '{{%contents}}' })
  *         .andWhere({ active: true })
  *         .orderBy({ left: SortDirection.ASC })
  *         .limit(10)
+ *         .all();
  *
- * Where the PHP keys an array by alias, a plain object is given: alone, or among the items of a list.
+ * Where the PHP keys an array by alias, a plain object is given: alone, or among the items of a list. Where the PHP
+ * gives an array keyed by an index (`indexBy()`), a `Map` is given, in the order of the rows.
  */
 export class Query implements IQuery {
     readonly [EXPRESSION] = true;
 
     readonly [QUERY] = true;
 
-    private readonly parts: IQueryParts = {
+    private parts: IQueryParts = {
         select: new Map(),
         selectOption: null,
         distinct: false,
@@ -96,9 +115,17 @@ export class Query implements IQuery {
         offset: null,
         unions: [],
         params: {},
+        indexBy: null,
+        resultCallback: null,
     };
 
     private isExecutionEmulated = false;
+
+    /**
+     * @param db the connection the query reads from; without one the query only builds a SQL
+     */
+    constructor(protected readonly db: Connection | null = null) {
+    }
 
     /**
      * Add sorts to the ones of the query. A column already sorted takes the new direction, in its place.
@@ -137,15 +164,6 @@ export class Query implements IQuery {
     }
 
     /**
-     * Add a condition to the `HAVING` one, with `AND`.
-     */
-    andHaving(condition: ICondition, params: IParams = {}): this {
-        this.parts.having = this.joined('and', this.parts.having, condition);
-
-        return this.addParams(params);
-    }
-
-    /**
      * Add columns to the selected ones. A column already selected, or an alias already taken, is replaced in its
      * place.
      */
@@ -160,6 +178,29 @@ export class Query implements IQuery {
     }
 
     /**
+     * Run the query and give all its rows: a list, or the rows by key when the query has an index. The result
+     * callback turns the rows into what the query gives.
+     */
+    async all<T = IRow>(): Promise<T[] | IKeyedList<T>> {
+        let rows: T[] | IKeyedList<T> = [];
+
+        if (this.isExecutionEmulated === false) {
+            rows = this.index<T>(await this.createCommand().queryAll());
+        }
+
+        return rows;
+    }
+
+    /**
+     * Add a condition to the `HAVING` one, with `AND`.
+     */
+    andHaving(condition: ICondition, params: IParams = {}): this {
+        this.parts.having = this.joined('and', this.parts.having, condition);
+
+        return this.addParams(params);
+    }
+
+    /**
      * Add a condition to the `WHERE` one, with `AND`: alone on a query without a condition, `['and', …]` otherwise —
      * one more operand when the condition is already an `and`.
      */
@@ -169,10 +210,102 @@ export class Query implements IQuery {
         return this.addParams(params);
     }
 
+    /**
+     * The average of a column or of a SQL over the rows of the query, as the server gives it; `null` when it is no
+     * number.
+     */
+    async average(sql: string): Promise<number | string | null> {
+        return this.numeric(await this.queryScalar(`AVG(${sql})`));
+    }
+
+    /**
+     * The rows of the query, read by batches.
+     *
+     *     for await (const rows of query.batch(100)) { … }
+     */
+    batch(batchSize = 100): BatchQueryResult {
+        return new BatchQueryResult(this).batchSize(batchSize);
+    }
+
+    /**
+     * Run the query and give the first column of its rows: a list, or the values by key when the query has an
+     * index. An index given by a column name adds the column to the selected ones when the query selects one column.
+     */
+    async column(): Promise<unknown[] | IKeyedList<unknown>> {
+        const indexBy = this.parts.indexBy;
+        let column: unknown[] | IKeyedList<unknown> = [];
+
+        if (this.isExecutionEmulated === false && indexBy === null) {
+            column = await this.createCommand().queryColumn();
+        } else if (this.isExecutionEmulated === false && indexBy !== null) {
+            if (typeof indexBy === 'string' && this.parts.select.size === 1) {
+                const [firstAlias] = this.getTablesUsedInFrom().keys();
+                const isQualified = indexBy.includes('.') === true || firstAlias === undefined;
+
+                this.merge(this.parts.select, new Map([[0, isQualified === true ? indexBy : `${firstAlias}.${indexBy}`]]));
+            }
+
+            const rows = await this.createCommand().queryAll();
+
+            if (rows.length > 0) {
+                const [valueName] = Object.keys(rows[0]);
+                const keyName = typeof indexBy === 'string' ? indexBy.slice(indexBy.indexOf('.') + 1) : '';
+
+                column = new Map(rows.map((row) => [typeof indexBy === 'string' ? row[keyName] as string | number : indexBy(row), row[valueName]]));
+            }
+        }
+
+        return column;
+    }
+
+    /**
+     * The number of rows of the query: a number, its digits in a string beyond 2^53.
+     *
+     * @param sql what is counted, every row when absent
+     */
+    async count(sql = '*'): Promise<number | string> {
+        const count = await this.queryScalar(`COUNT(${sql})`);
+        let counted: number | string = 0;
+
+        if (typeof count === 'number') {
+            counted = count;
+        } else if (typeof count === 'string' || typeof count === 'bigint') {
+            counted = Number.isSafeInteger(Number(count)) === true ? Number(count) : String(count);
+        }
+
+        return counted;
+    }
+
+    /**
+     * The command that runs the query: its SQL, built now, with its parameters.
+     *
+     * @throws LogicError when the query has no connection
+     */
+    createCommand(): Command {
+        const db = this.connection();
+        const [sql, params] = db.getQueryBuilder().build(this);
+
+        return db.createCommand(sql, params);
+    }
+
     distinct(value = true): this {
         this.parts.distinct = value;
 
         return this;
+    }
+
+    /**
+     * The rows of the query, read one after the other, each one through the result callback.
+     *
+     *     for await (const row of query.each()) { … }
+     */
+    each<T = IRow>(): DataReader<T> {
+        const resultCallback = this.parts.resultCallback;
+
+        return this.createCommand()
+            .query()
+            .indexBy(this.parts.indexBy)
+            .resultCallback<T>(resultCallback === null ? null : (row: IRow) => resultCallback([row])[0] as T);
     }
 
     /**
@@ -182,6 +315,23 @@ export class Query implements IQuery {
         this.isExecutionEmulated = value;
 
         return this;
+    }
+
+    /**
+     * Whether the query gives a row.
+     */
+    async exists(): Promise<boolean> {
+        let exists = false;
+
+        if (this.isExecutionEmulated === false) {
+            const command = this.createCommand();
+            const params = command.getParams();
+
+            command.setSql(this.connection().getQueryBuilder().selectExists(command.getSql())).bindValues(params);
+            exists = isPhpTruthy(await command.queryScalar());
+        }
+
+        return exists;
     }
 
     /**
@@ -210,6 +360,10 @@ export class Query implements IQuery {
         return this.parts.having;
     }
 
+    getIndexBy(): IIndexBy | null {
+        return this.parts.indexBy;
+    }
+
     getJoins(): IJoin[] {
         return this.parts.joins;
     }
@@ -233,12 +387,34 @@ export class Query implements IQuery {
         return this.parts.params;
     }
 
+    getResultCallback(): IResultCallback | null {
+        return this.parts.resultCallback;
+    }
+
     getSelect(): ISelect {
         return this.parts.select;
     }
 
     getSelectOption(): string | null {
         return this.parts.selectOption;
+    }
+
+    /**
+     * The tables of the `FROM` by alias, every name in the `{{ }}` notation.
+     *
+     * @throws LogicError when the query has no connection
+     */
+    getTablesUsedInFrom(): Map<string, string | IExpression> {
+        const quoter = this.connection().getQuoter();
+        const tables = new Map<string, string | IExpression>();
+
+        for (const [alias, table] of this.parts.from) {
+            for (const [cleanAlias, cleanTable] of quoter.cleanUpTableNames(typeof alias === 'number' ? [table] : { [alias]: table })) {
+                tables.set(cleanAlias, cleanTable);
+            }
+        }
+
+        return tables;
     }
 
     getUnions(): IUnion[] {
@@ -274,6 +450,16 @@ export class Query implements IQuery {
     }
 
     /**
+     * Set what the rows are indexed by: the name of a column, or what gives the key of a row. `all()` and `column()`
+     * then give a `Map` by key.
+     */
+    indexBy(column: IIndexBy | null): this {
+        this.parts.indexBy = column;
+
+        return this;
+    }
+
+    /**
      * @param table a name with or without its alias (`'post p'`), `{ alias: table }`, `{ alias: subQuery }`
      * @param on a condition; in hash format a string value is the name of a column: `{ 'p.userId': 'u.id' }`
      */
@@ -303,10 +489,40 @@ export class Query implements IQuery {
         return this;
     }
 
+    /**
+     * The largest value of a column or of a SQL over the rows of the query; `null` when it is no number.
+     */
+    async max(sql: string): Promise<number | string | null> {
+        return this.numeric(await this.queryScalar(`MAX(${sql})`));
+    }
+
+    /**
+     * The smallest value of a column or of a SQL over the rows of the query; `null` when it is no number.
+     */
+    async min(sql: string): Promise<number | string | null> {
+        return this.numeric(await this.queryScalar(`MIN(${sql})`));
+    }
+
     offset(offset: IExpression | number | null): this {
         this.parts.offset = offset;
 
         return this;
+    }
+
+    /**
+     * Run the query and give its first row, through the result callback; `null` when it gives none.
+     */
+    async one<T = IRow>(): Promise<T | null> {
+        const resultCallback = this.parts.resultCallback;
+        let one: unknown = null;
+
+        if (this.isExecutionEmulated === false) {
+            const row = await this.createCommand().queryOne();
+
+            one = row === null || resultCallback === null ? row : resultCallback([row])[0];
+        }
+
+        return one as T | null;
     }
 
     /**
@@ -353,8 +569,31 @@ export class Query implements IQuery {
         return this;
     }
 
+    /**
+     * Set what turns the rows of the query into what it gives.
+     */
+    resultCallback(resultCallback: IResultCallback | null): this {
+        this.parts.resultCallback = resultCallback;
+
+        return this;
+    }
+
     rightJoin(table: unknown, on: ICondition = '', params: IParams = {}): this {
         return this.join(JoinType.RIGHT, table, on, params);
+    }
+
+    /**
+     * Run the query and give the first column of its first row: `null` when the column is `NULL`, `false` when the
+     * query gives no row.
+     */
+    async scalar(): Promise<unknown> {
+        let scalar: unknown = null;
+
+        if (this.isExecutionEmulated === false) {
+            scalar = await this.createCommand().queryScalar();
+        }
+
+        return scalar;
     }
 
     /**
@@ -405,6 +644,14 @@ export class Query implements IQuery {
     }
 
     /**
+     * The sum of a column or of a SQL over the rows of the query, as the server gives it; `null` when it is no
+     * number.
+     */
+    async sum(sql: string): Promise<number | string | null> {
+        return this.numeric(await this.queryScalar(`SUM(${sql})`));
+    }
+
+    /**
      * @param sql a query, or its SQL
      * @param all `UNION ALL`
      */
@@ -427,6 +674,48 @@ export class Query implements IQuery {
         this.parts.where = condition;
 
         return this.addParams(params);
+    }
+
+    /**
+     * A copy of the query: its parts can be set without changing the ones of this query.
+     */
+    protected clone(): this {
+        const clone = Object.assign(Object.create(Object.getPrototypeOf(this) as object) as this, this);
+
+        clone.parts = { ...this.parts };
+
+        return clone;
+    }
+
+    /**
+     * The connection of the query.
+     *
+     * @throws LogicError when the query has none
+     */
+    protected connection(): Connection {
+        if (this.db === null) {
+            throw new LogicError('The query has no connection: it builds a SQL, it cannot be run.');
+        }
+
+        return this.db;
+    }
+
+    /**
+     * The rows as the query gives them: through the result callback, in a list, or by key when the query has an
+     * index.
+     */
+    protected index<T>(rows: IRow[]): T[] | IKeyedList<T> {
+        const { indexBy, resultCallback } = this.parts;
+        let indexed: T[] | IKeyedList<T> = [];
+
+        if (rows.length > 0) {
+            const keys = indexBy === null ? [] : rows.map((row) => (typeof indexBy === 'string' ? row[indexBy] as string | number : indexBy(row)));
+            const results = (resultCallback === null ? rows : resultCallback(rows)) as T[];
+
+            indexed = keys.length === 0 ? results : new Map(keys.map((key, position) => [key, results[position]]));
+        }
+
+        return indexed;
     }
 
     /**
@@ -525,6 +814,42 @@ export class Query implements IQuery {
         }
 
         return select;
+    }
+
+    /**
+     * A scalar the server gives when it is a number — in a number or in a string —, `null` otherwise.
+     */
+    protected numeric(scalar: unknown): number | string | null {
+        return isPhpNumeric(scalar) === true ? scalar as number | string : null;
+    }
+
+    /**
+     * The scalar a `SELECT` of one expression gives over the rows of the query: `COUNT(*)`, `SUM(price)`. The
+     * expression is selected in the place of the columns, without the sorts and the limit; a query that groups, has
+     * a `HAVING`, a `UNION` or `DISTINCT` is counted as a sub-query. `null` for a query that reads nothing.
+     */
+    protected async queryScalar(selectExpression: string | IExpression): Promise<unknown> {
+        const { distinct, groupBy, having, unions } = this.parts;
+        const hasHaving = having !== null && having !== '' && (Array.isArray(having) === false || having.length > 0)
+            && (isPlainObject(having) === false || Object.keys(having).length > 0);
+        let scalar: unknown = null;
+
+        if (this.isExecutionEmulated === false && distinct === false && groupBy.length === 0 && hasHaving === false && unions.length === 0) {
+            const query = this.clone();
+
+            query.parts.select = new Map([[0, selectExpression]]);
+            query.parts.orderBy = new Map();
+            query.parts.limit = null;
+            query.parts.offset = null;
+            scalar = await query.createCommand().queryScalar();
+        } else if (this.isExecutionEmulated === false) {
+            const db = this.connection();
+            const [sql, params] = db.getQueryBuilder().build(new Query(db).select(selectExpression).from({ c: this }));
+
+            scalar = await db.createCommand(sql, params).queryScalar();
+        }
+
+        return scalar;
     }
 
     /**

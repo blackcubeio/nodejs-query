@@ -138,6 +138,22 @@ export interface IUnion {
 }
 
 /**
+ * A row read from the server: its values by column name.
+ */
+export type IRow = Record<string, unknown>;
+
+/**
+ * What the rows of a query are indexed by: the name of a column, or what gives the key of a row.
+ */
+export type IIndexBy = string | ((row: IRow) => string | number);
+
+/**
+ * What turns the rows of a query into what the query gives — the models of a query of models. It takes the rows it
+ * is given together and gives as many results, in the same order.
+ */
+export type IResultCallback = (rows: IRow[]) => unknown[];
+
+/**
  * What the server returns for a statement.
  */
 export interface IStatementResult {

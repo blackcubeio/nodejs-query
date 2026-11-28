@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { BatchQueryResult } from './batch-query-result';
 export {
     AbstractColumn,
     BigIntColumn,
@@ -75,6 +76,7 @@ export {
 } from './conditions/overlaps';
 export { Simple } from './conditions/simple';
 export { Connection } from './connection';
+export { DataReader } from './data-reader';
 export {
     DMLQueryBuilder,
     type IBatchRow,
@@ -133,12 +135,15 @@ export {
     type IExpressionConstructor,
     type IHashCondition,
     type IIndex,
+    type IIndexBy,
     type IJoin,
     type ILikeOptions,
     type IOperatorCondition,
     type IParams,
     type IPlaceholder,
     type IQuery,
+    type IResultCallback,
+    type IRow,
     type IStatementResult,
     type ITableNameParts,
     type IUnion,
