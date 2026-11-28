@@ -222,6 +222,13 @@ export class Quoter {
     }
 
     /**
+     * A column name without its quotes.
+     */
+    unquoteSimpleColumnName(name: string): string {
+        return name.charAt(0) !== QUOTE_CHARACTER ? name : name.slice(1, -1);
+    }
+
+    /**
      * A table name without its quotes.
      */
     unquoteSimpleTableName(name: string): string {

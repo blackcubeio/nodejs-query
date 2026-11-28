@@ -39,6 +39,8 @@ import { AndX, OrX } from './conditions/logical';
 import { Not } from './conditions/not';
 import { ArrayOverlaps, JsonOverlaps } from './conditions/overlaps';
 import { Simple } from './conditions/simple';
+import { DMLQueryBuilder } from './dml-query-builder';
+import type { IBatchRow, IColumnValues } from './dml-query-builder';
 import { ArrayValue, ColumnName, Expression, JsonValue, Param } from './expression';
 import {
     ArrayValueBuilder,
@@ -68,6 +70,7 @@ import type {
     IUnion,
 } from './query.interfaces';
 import type { Quoter } from './quoter';
+import type { Schema } from './schema';
 import { SqlParser } from './sql-parser';
 
 const TRUE_VALUE = 'TRUE';
@@ -114,12 +117,18 @@ export class QueryBuilder {
 
     private readonly quoter: Quoter;
 
+    private readonly dmlBuilder: DMLQueryBuilder;
+
     private conditionClasses: Map<string, IConditionConstructor>;
 
     private expressionBuilders: Map<IExpressionConstructor, IExpressionBuilderConstructor>;
 
-    constructor(quoter: Quoter) {
+    /**
+     * @param schema the schema the SQL that writes reads its columns from; without one no written value is converted
+     */
+    constructor(quoter: Quoter, schema: Schema | null = null) {
         this.quoter = quoter;
+        this.dmlBuilder = new DMLQueryBuilder(this, quoter, schema);
         this.conditionClasses = this.defaultConditionClasses();
         this.expressionBuilders = this.defaultExpressionBuilders();
     }
@@ -469,10 +478,88 @@ export class QueryBuilder {
      * The SQL that deletes the rows of a table a condition gives, all of them without a condition.
      */
     delete(table: string, condition: ICondition | null, params: IBoundParams): string {
-        const sql = `DELETE FROM ${this.quoter.quoteTableName(table)}`;
-        const where = this.buildWhere(condition, params);
+        return this.dmlBuilder.delete(table, condition, params);
+    }
 
-        return where === '' ? sql : `${sql} ${where}`;
+    /**
+     * The SQL that inserts a row, or the rows a query gives. Each value is converted by the column it goes to: the
+     * schema of the table is read, hence the promise.
+     *
+     * @param columns the values by column name, or a query that names what it selects
+     * @param params the parameters bound so far, the ones of the values are added to them
+     */
+    async insert(table: string, columns: IColumnValues | Query, params: IBoundParams = {}): Promise<string> {
+        return await this.dmlBuilder.insert(table, columns, params);
+    }
+
+    /**
+     * The SQL that inserts several rows at once, empty without a row.
+     *
+     * @param rows the rows: lists of values in the order of the columns, or values by column name
+     * @param columns the column names; the names of the first row when absent
+     */
+    async insertBatch(table: string, rows: Iterable<IBatchRow>, columns: string[] = [], params: IBoundParams = {}): Promise<string> {
+        return await this.dmlBuilder.insertBatch(table, rows, columns, params);
+    }
+
+    /**
+     * The SQL that updates the rows of a table a condition gives, all of them without a condition.
+     *
+     * @param columns the new values by column name
+     * @param from other tables the update reads
+     */
+    async update(
+        table: string,
+        columns: IColumnValues,
+        condition: ICondition | null,
+        from: unknown = null,
+        params: IBoundParams = {},
+    ): Promise<string> {
+        return await this.dmlBuilder.update(table, columns, condition, from, params);
+    }
+
+    /**
+     * The SQL that inserts a row, or updates the one that holds the same unique values.
+     *
+     * @param updateColumns `true` updates every inserted column that is not unique, `false` leaves the existing row,
+     * values by column name are the ones to update with
+     */
+    async upsert(
+        table: string,
+        insertColumns: IColumnValues | Query,
+        updateColumns: IColumnValues | boolean = true,
+        params: IBoundParams = {},
+    ): Promise<string> {
+        return await this.dmlBuilder.upsert(table, insertColumns, updateColumns, params);
+    }
+
+    /**
+     * The SQL of an upsert followed by the one that reads the row it has written, joined by `;`.
+     *
+     * @param returnColumns the columns to read, all the columns of the table when absent
+     */
+    async upsertReturning(
+        table: string,
+        insertColumns: IColumnValues | Query,
+        updateColumns: IColumnValues | boolean = true,
+        returnColumns: string[] | null = null,
+        params: IBoundParams = {},
+    ): Promise<string> {
+        return await this.dmlBuilder.upsertReturning(table, insertColumns, updateColumns, returnColumns, params);
+    }
+
+    /**
+     * The two statements of `upsertReturning()`, `null` in the place of the second one when there is no column to
+     * read. A command runs them one after the other.
+     */
+    async upsertReturningStatements(
+        table: string,
+        insertColumns: IColumnValues | Query,
+        updateColumns: IColumnValues | boolean = true,
+        returnColumns: string[] | null = null,
+        params: IBoundParams = {},
+    ): Promise<[upsert: string, select: string | null]> {
+        return await this.dmlBuilder.upsertReturningStatements(table, insertColumns, updateColumns, returnColumns, params);
     }
 
     /**

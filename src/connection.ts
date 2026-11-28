@@ -171,7 +171,7 @@ export class Connection {
     }
 
     getQueryBuilder(): QueryBuilder {
-        this.queryBuilder ??= new QueryBuilder(this.getQuoter());
+        this.queryBuilder ??= new QueryBuilder(this.getQuoter(), this.getSchema());
 
         return this.queryBuilder;
     }
