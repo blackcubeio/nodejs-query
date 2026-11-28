@@ -51,3 +51,35 @@ export enum DataType {
     STMT = 4,
     BOOLEAN = 5,
 }
+
+/**
+ * The abstract type of a column, whatever the server calls it (`Yiisoft\Db\Constant\ColumnType`, same values): an
+ * `int(11)` and a `mediumint(9)` are both `INTEGER`.
+ */
+export enum ColumnType {
+    BOOLEAN = 'boolean',
+    BIT = 'bit',
+    TINYINT = 'tinyint',
+    SMALLINT = 'smallint',
+    INTEGER = 'integer',
+    BIGINT = 'bigint',
+    FLOAT = 'float',
+    DOUBLE = 'double',
+    DECIMAL = 'decimal',
+    MONEY = 'money',
+    CHAR = 'char',
+    STRING = 'string',
+    TEXT = 'text',
+    BINARY = 'binary',
+    UUID = 'uuid',
+    TIMESTAMP = 'timestamp',
+    DATETIME = 'datetime',
+    DATETIMETZ = 'datetimetz',
+    TIME = 'time',
+    TIMETZ = 'timetz',
+    DATE = 'date',
+    ARRAY = 'array',
+    STRUCTURED = 'structured',
+    JSON = 'json',
+    ENUM = 'enum',
+}

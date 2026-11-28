@@ -7,6 +7,7 @@
 import { isPhpTruthy, phpInteger, phpNumber } from '@blackcube/php-js-toolkit';
 import { createConnection } from 'mysql2/promise';
 import type { Connection as DriverConnection, FieldPacket, ResultSetHeader } from 'mysql2/promise';
+import { ColumnFactory } from './column-factory';
 import { Command } from './command';
 import type { Param } from './expression';
 import { QueryBuilder } from './query-builder';
@@ -14,7 +15,10 @@ import { DataType } from './query.enums';
 import { LogicError, QueryError } from './query.errors';
 import type { IConnectionOptions, IParams, IStatementResult } from './query.interfaces';
 import { Quoter } from './quoter';
+import { Schema } from './schema';
+import { ServerInfo } from './server-info';
 import { SqlParser } from './sql-parser';
+import type { TableSchema } from './table-schema';
 import { Transaction } from './transaction';
 
 /**
@@ -29,8 +33,20 @@ const SERVER_STATUS_IN_TRANSACTION = 1;
 const CLIENT_FLAGS = ['-FOUND_ROWS'];
 
 /**
+ * What the driver leaves as the server writes it, for the columns of the schema to convert as the PHP does: a date
+ * (the driver would read it in the local time zone), a JSON (the driver would decode it), and an integer beyond 2^53
+ * (the driver would round it; it comes in a string).
+ */
+const DRIVER_OPTIONS = {
+    dateStrings: true,
+    jsonStrings: true,
+    supportBigNumbers: true,
+};
+
+/**
  * A connection to a MySQL or MariaDB server — the port of `Yiisoft\Db\Mysql\Connection`. It opens at its first
- * statement, gives the commands, the query builder and the quoter of the server, and holds the transaction.
+ * statement, gives the commands, the query builder, the quoter and the schema of the server, and holds the
+ * transaction.
  *
  *     const connection = new Connection({ url: 'mysql://login:password@127.0.0.1:3306/blackcube' });
  *     const rows = await connection.createCommand('SELECT * FROM {{%contents}} WHERE [[id]] = :id', { ':id': 12 }).queryAll();
@@ -45,9 +61,15 @@ export class Connection {
 
     private currentTransaction: Transaction | null = null;
 
+    private columnFactory: ColumnFactory | null = null;
+
     private queryBuilder: QueryBuilder | null = null;
 
     private quoter: Quoter | null = null;
+
+    private schema: Schema | null = null;
+
+    private serverInfo: ServerInfo | null = null;
 
     private tablePrefix: string;
 
@@ -122,6 +144,15 @@ export class Connection {
     }
 
     /**
+     * What creates the columns of the schema, from the types of the server.
+     */
+    getColumnFactory(): ColumnFactory {
+        this.columnFactory ??= new ColumnFactory();
+
+        return this.columnFactory;
+    }
+
+    /**
      * The identifier the last `INSERT` of the connection has generated, `'0'` when it has generated none.
      *
      * @throws LogicError when the connection is not open
@@ -146,8 +177,36 @@ export class Connection {
         return this.quoter;
     }
 
+    /**
+     * The schema of the tables of the server, read once and kept.
+     */
+    getSchema(): Schema {
+        this.schema ??= new Schema(this);
+
+        return this.schema;
+    }
+
+    /**
+     * What the server tells of itself: its version, the time zone of the session.
+     */
+    getServerInfo(): ServerInfo {
+        this.serverInfo ??= new ServerInfo(this);
+
+        return this.serverInfo;
+    }
+
     getTablePrefix(): string {
         return this.tablePrefix;
+    }
+
+    /**
+     * The schema of a table, `null` when the table does not exist.
+     *
+     * @param name the table, in the `{{%table}}` notation or not
+     * @param refresh ask the server again
+     */
+    async getTableSchema(name: string, refresh = false): Promise<TableSchema | null> {
+        return await this.getSchema().getTableSchema(name, refresh);
     }
 
     /**
@@ -187,7 +246,7 @@ export class Connection {
     async open(): Promise<void> {
         if (this.driver === null) {
             try {
-                this.driver = await createConnection({ uri: this.options.url, flags: CLIENT_FLAGS });
+                this.driver = await createConnection({ uri: this.options.url, flags: CLIENT_FLAGS, ...DRIVER_OPTIONS });
             } catch (error: unknown) {
                 throw new QueryError(error instanceof Error ? error.message : String(error), { cause: error });
             }

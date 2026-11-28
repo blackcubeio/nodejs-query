@@ -4,6 +4,21 @@
  * @link https://www.blackcube.io
  */
 
+export {
+    AbstractColumn,
+    BigIntColumn,
+    BinaryColumn,
+    BitColumn,
+    BooleanColumn,
+    DateTimeColumn,
+    DoubleColumn,
+    EnumColumn,
+    IntegerColumn,
+    JsonColumn,
+    StringColumn,
+} from './column';
+export { ColumnDefinitionParser, type IColumnDefinition } from './column-definition-parser';
+export { ColumnFactory, type IColumnConstructor } from './column-factory';
 export { Command } from './command';
 export {
     AbstractBetween,
@@ -86,6 +101,7 @@ export {
 export { QueryBuilder } from './query-builder';
 export { QueryExpressionBuilder } from './query-expression-builder';
 export {
+    ColumnType,
     DataType,
     JoinType,
     LikeConjunction,
@@ -102,6 +118,7 @@ export {
     EXPRESSION,
     QUERY,
     type IBoundParams,
+    type IColumnInfo,
     type ICondition,
     type IConditionConstructor,
     type IConnectionOptions,
@@ -110,6 +127,7 @@ export {
     type IExpressionBuilderConstructor,
     type IExpressionConstructor,
     type IHashCondition,
+    type IIndex,
     type IJoin,
     type ILikeOptions,
     type IOperatorCondition,
@@ -121,5 +139,8 @@ export {
     type IUnion,
 } from './query.interfaces';
 export { Quoter } from './quoter';
+export { Schema } from './schema';
+export { ServerInfo } from './server-info';
 export { SqlParser } from './sql-parser';
+export { TableSchema } from './table-schema';
 export { Transaction } from './transaction';

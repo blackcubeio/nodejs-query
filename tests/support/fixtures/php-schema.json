@@ -1,0 +1,1730 @@
+{
+    "version": "13.0.2-MariaDB",
+    "timezone": "+03:00",
+    "setup": [
+        "SET time_zone = '+03:00'",
+        "DROP TABLE IF EXISTS {{%nodeQuerySchema}}",
+        "DROP TABLE IF EXISTS {{%nodeQuerySchemaPairs}}",
+        "CREATE TABLE {{%nodeQuerySchema}} ([[id]] INT NOT NULL AUTO_INCREMENT, [[tiny]] TINYINT NOT NULL DEFAULT 1, [[flag]] TINYINT(1) NOT NULL DEFAULT 0, [[small]] SMALLINT NULL, [[medium]] MEDIUMINT NULL, [[level]] INT UNSIGNED NULL DEFAULT 5, [[big]] BIGINT NULL, [[bigUnsigned]] BIGINT UNSIGNED NULL, [[price]] DECIMAL(10,2) NOT NULL DEFAULT 0.00, [[ratio]] DOUBLE NULL DEFAULT 1.5, [[weight]] FLOAT NULL, [[name]] VARCHAR(64) NOT NULL DEFAULT '' COMMENT 'The name', [[code]] CHAR(3) NULL DEFAULT 'abc', [[body]] TEXT NULL, [[status]] ENUM('draft','it''s','published') NOT NULL DEFAULT 'draft', [[data]] JSON NULL, [[payload]] BLOB NULL, [[hash]] VARBINARY(16) NULL, [[bits]] BIT(8) NULL, [[active]] BIT(1) NULL DEFAULT b'1', [[year]] YEAR NULL, [[dateCreate]] DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, [[dateUpdate]] DATETIME(3) NULL, [[stamp]] TIMESTAMP NULL DEFAULT NULL, [[day]] DATE NULL, [[hour]] TIME NULL, PRIMARY KEY ([[id]]), UNIQUE KEY [[nodeQuerySchema_name]] ([[name]]), UNIQUE KEY [[nodeQuerySchema_code_small]] ([[code]], [[small]]), KEY [[nodeQuerySchema_day]] ([[day]])) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+        "CREATE TABLE {{%nodeQuerySchemaPairs}} ([[leftId]] INT NOT NULL, [[rightId]] INT NOT NULL, [[label]] VARCHAR(32) NULL, PRIMARY KEY ([[leftId]], [[rightId]])) ENGINE=InnoDB",
+        "INSERT INTO {{%nodeQuerySchema}} ([[tiny]], [[flag]], [[small]], [[medium]], [[level]], [[big]], [[bigUnsigned]], [[price]], [[ratio]], [[weight]], [[name]], [[code]], [[body]], [[status]], [[data]], [[payload]], [[hash]], [[bits]], [[active]], [[year]], [[dateCreate]], [[dateUpdate]], [[stamp]], [[day]], [[hour]]) VALUES (7, 1, -5, 70000, 4000000000, 9007199254740993, 18446744073709551615, 12.50, 0.1, 1.1, 'a', 'x', 'text', 'it''s', '{\"a\":1,\"b\":[1.5,\"x\"],\"c\":null,\"d\":{\"e\":true}}', 0x00FF41, 0x0102, b'00000101', b'1', 2026, '2026-11-28 10:20:30', '2026-11-28 10:20:30.123', '2026-11-28 10:20:30', '2026-11-28', '10:20:30')",
+        "INSERT INTO {{%nodeQuerySchema}} ([[name]], [[dateCreate]]) VALUES ('b', '2026-07-01 00:00:00')",
+        "INSERT INTO {{%nodeQuerySchema}} ([[name]], [[big]], [[bigUnsigned]], [[price]], [[ratio]], [[weight]], [[data]], [[active]], [[dateCreate]], [[stamp]]) VALUES ('c', -9223372036854775808, 5, -0.05, 1e20, 0.5, '[1,2,3]', b'0', '1999-12-31 23:59:59', '2026-07-01 12:00:00')",
+        "INSERT INTO {{%nodeQuerySchema}} ([[name]], [[big]], [[ratio]], [[data]], [[dateCreate]]) VALUES ('d', 12, 1, '\"text\"', '2026-01-01 00:00:00')",
+        "INSERT INTO {{%nodeQuerySchemaPairs}} ([[leftId]], [[rightId]], [[label]]) VALUES (1, 2, 'a')"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeQuerySchema}}",
+        "DROP TABLE IF EXISTS {{%nodeQuerySchemaPairs}}"
+    ],
+    "table": {
+        "name": "nodeQuerySchema",
+        "schemaName": "",
+        "fullName": "nodeQuerySchema",
+        "columnNames": [
+            "id",
+            "tiny",
+            "flag",
+            "small",
+            "medium",
+            "level",
+            "big",
+            "bigUnsigned",
+            "price",
+            "ratio",
+            "weight",
+            "name",
+            "code",
+            "body",
+            "status",
+            "data",
+            "payload",
+            "hash",
+            "bits",
+            "active",
+            "year",
+            "dateCreate",
+            "dateUpdate",
+            "stamp",
+            "day",
+            "hour"
+        ],
+        "primaryKey": [
+            "id"
+        ],
+        "uniques": [
+            "PRIMARY",
+            "nodeQuerySchema_code_small",
+            "nodeQuerySchema_name"
+        ],
+        "sequenceName": "",
+        "indexes": [
+            {
+                "key": "PRIMARY",
+                "name": "PRIMARY",
+                "columnNames": [
+                    "id"
+                ],
+                "isUnique": true,
+                "isPrimaryKey": true
+            },
+            {
+                "key": "nodeQuerySchema_day",
+                "name": "nodeQuerySchema_day",
+                "columnNames": [
+                    "day"
+                ],
+                "isUnique": false,
+                "isPrimaryKey": false
+            },
+            {
+                "key": "nodeQuerySchema_code_small",
+                "name": "nodeQuerySchema_code_small",
+                "columnNames": [
+                    "code",
+                    "small"
+                ],
+                "isUnique": true,
+                "isPrimaryKey": false
+            },
+            {
+                "key": "nodeQuerySchema_name",
+                "name": "nodeQuerySchema_name",
+                "columnNames": [
+                    "name"
+                ],
+                "isUnique": true,
+                "isPrimaryKey": false
+            }
+        ],
+        "columns": {
+            "id": {
+                "class": "IntegerColumn",
+                "name": "id",
+                "type": "integer",
+                "dbType": "int",
+                "size": 11,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": true,
+                "autoIncrement": true,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "tiny": {
+                "class": "IntegerColumn",
+                "name": "tiny",
+                "type": "tinyint",
+                "dbType": "tinyint",
+                "size": 4,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "int",
+                    "v": "1"
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "flag": {
+                "class": "IntegerColumn",
+                "name": "flag",
+                "type": "tinyint",
+                "dbType": "tinyint",
+                "size": 1,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "int",
+                    "v": "0"
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "small": {
+                "class": "IntegerColumn",
+                "name": "small",
+                "type": "smallint",
+                "dbType": "smallint",
+                "size": 6,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "medium": {
+                "class": "IntegerColumn",
+                "name": "medium",
+                "type": "integer",
+                "dbType": "mediumint",
+                "size": 9,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "level": {
+                "class": "IntegerColumn",
+                "name": "level",
+                "type": "integer",
+                "dbType": "int",
+                "size": 10,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": true,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "int",
+                    "v": "5"
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "big": {
+                "class": "IntegerColumn",
+                "name": "big",
+                "type": "bigint",
+                "dbType": "bigint",
+                "size": 20,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "bigUnsigned": {
+                "class": "BigIntColumn",
+                "name": "bigUnsigned",
+                "type": "bigint",
+                "dbType": "bigint",
+                "size": 20,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": true,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "price": {
+                "class": "StringColumn",
+                "name": "price",
+                "type": "decimal",
+                "dbType": "decimal",
+                "size": 10,
+                "scale": 2,
+                "notNull": true,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "string",
+                    "v": "0.00"
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "ratio": {
+                "class": "DoubleColumn",
+                "name": "ratio",
+                "type": "double",
+                "dbType": "double",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "float",
+                    "v": "1.5"
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "weight": {
+                "class": "DoubleColumn",
+                "name": "weight",
+                "type": "float",
+                "dbType": "float",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "name": {
+                "class": "StringColumn",
+                "name": "name",
+                "type": "string",
+                "dbType": "varchar",
+                "size": 64,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": true,
+                "computed": false,
+                "comment": "The name",
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "string",
+                    "v": ""
+                },
+                "values": null,
+                "collation": "utf8mb4_unicode_ci",
+                "characterSet": "utf8mb4"
+            },
+            "code": {
+                "class": "StringColumn",
+                "name": "code",
+                "type": "char",
+                "dbType": "char",
+                "size": 3,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "string",
+                    "v": "abc"
+                },
+                "values": null,
+                "collation": "utf8mb4_unicode_ci",
+                "characterSet": "utf8mb4"
+            },
+            "body": {
+                "class": "StringColumn",
+                "name": "body",
+                "type": "text",
+                "dbType": "text",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": "utf8mb4_unicode_ci",
+                "characterSet": "utf8mb4"
+            },
+            "status": {
+                "class": "EnumColumn",
+                "name": "status",
+                "type": "enum",
+                "dbType": "enum",
+                "size": null,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "string",
+                    "v": "draft"
+                },
+                "values": [
+                    "draft",
+                    "it's",
+                    "published"
+                ],
+                "collation": "utf8mb4_unicode_ci",
+                "characterSet": null
+            },
+            "data": {
+                "class": "JsonColumn",
+                "name": "data",
+                "type": "json",
+                "dbType": "json",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "payload": {
+                "class": "BinaryColumn",
+                "name": "payload",
+                "type": "binary",
+                "dbType": "blob",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "hash": {
+                "class": "BinaryColumn",
+                "name": "hash",
+                "type": "binary",
+                "dbType": "varbinary",
+                "size": 16,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "bits": {
+                "class": "BitColumn",
+                "name": "bits",
+                "type": "bit",
+                "dbType": "bit",
+                "size": 8,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "active": {
+                "class": "BooleanColumn",
+                "name": "active",
+                "type": "boolean",
+                "dbType": "bit",
+                "size": 1,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "bool",
+                    "v": true
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "year": {
+                "class": "IntegerColumn",
+                "name": "year",
+                "type": "smallint",
+                "dbType": "year",
+                "size": 4,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "dateCreate": {
+                "class": "DateTimeColumn",
+                "name": "dateCreate",
+                "type": "datetime",
+                "dbType": "datetime",
+                "size": null,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "expression",
+                    "v": "CURRENT_TIMESTAMP"
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "dateUpdate": {
+                "class": "DateTimeColumn",
+                "name": "dateUpdate",
+                "type": "datetime",
+                "dbType": "datetime",
+                "size": 3,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "stamp": {
+                "class": "DateTimeColumn",
+                "name": "stamp",
+                "type": "timestamp",
+                "dbType": "timestamp",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "day": {
+                "class": "DateTimeColumn",
+                "name": "day",
+                "type": "date",
+                "dbType": "date",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "hour": {
+                "class": "DateTimeColumn",
+                "name": "hour",
+                "type": "time",
+                "dbType": "time",
+                "size": null,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            }
+        }
+    },
+    "pairs": {
+        "name": "nodeQuerySchemaPairs",
+        "schemaName": "",
+        "fullName": "nodeQuerySchemaPairs",
+        "columnNames": [
+            "leftId",
+            "rightId",
+            "label"
+        ],
+        "primaryKey": [
+            "leftId",
+            "rightId"
+        ],
+        "uniques": [
+            "PRIMARY"
+        ],
+        "sequenceName": null,
+        "indexes": [
+            {
+                "key": "PRIMARY",
+                "name": "PRIMARY",
+                "columnNames": [
+                    "leftId",
+                    "rightId"
+                ],
+                "isUnique": true,
+                "isPrimaryKey": true
+            }
+        ],
+        "columns": {
+            "leftId": {
+                "class": "IntegerColumn",
+                "name": "leftId",
+                "type": "integer",
+                "dbType": "int",
+                "size": 11,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": true,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "rightId": {
+                "class": "IntegerColumn",
+                "name": "rightId",
+                "type": "integer",
+                "dbType": "int",
+                "size": 11,
+                "scale": null,
+                "notNull": true,
+                "primaryKey": true,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": null,
+                "characterSet": null
+            },
+            "label": {
+                "class": "StringColumn",
+                "name": "label",
+                "type": "string",
+                "dbType": "varchar",
+                "size": 32,
+                "scale": null,
+                "notNull": false,
+                "primaryKey": false,
+                "autoIncrement": false,
+                "unsigned": false,
+                "unique": false,
+                "computed": false,
+                "comment": null,
+                "extra": null,
+                "check": null,
+                "hasDefaultValue": true,
+                "defaultValue": {
+                    "t": "null",
+                    "v": null
+                },
+                "values": null,
+                "collation": "utf8mb4_unicode_ci",
+                "characterSet": "utf8mb4"
+            }
+        }
+    },
+    "missing": null,
+    "unprefixed": [
+        "leftId",
+        "rightId"
+    ],
+    "raw": [
+        {
+            "id": {
+                "t": "string",
+                "v": "1"
+            },
+            "tiny": {
+                "t": "string",
+                "v": "7"
+            },
+            "flag": {
+                "t": "string",
+                "v": "1"
+            },
+            "small": {
+                "t": "string",
+                "v": "-5"
+            },
+            "medium": {
+                "t": "string",
+                "v": "70000"
+            },
+            "level": {
+                "t": "string",
+                "v": "4000000000"
+            },
+            "big": {
+                "t": "string",
+                "v": "9007199254740993"
+            },
+            "bigUnsigned": {
+                "t": "string",
+                "v": "18446744073709551615"
+            },
+            "price": {
+                "t": "string",
+                "v": "12.50"
+            },
+            "ratio": {
+                "t": "string",
+                "v": "0.1"
+            },
+            "weight": {
+                "t": "string",
+                "v": "1.1"
+            },
+            "name": {
+                "t": "string",
+                "v": "a"
+            },
+            "code": {
+                "t": "string",
+                "v": "x"
+            },
+            "body": {
+                "t": "string",
+                "v": "text"
+            },
+            "status": {
+                "t": "string",
+                "v": "it's"
+            },
+            "data": {
+                "t": "string",
+                "v": "{\"a\":1,\"b\":[1.5,\"x\"],\"c\":null,\"d\":{\"e\":true}}"
+            },
+            "payload": {
+                "t": "bytes",
+                "v": "00ff41"
+            },
+            "hash": {
+                "t": "bytes",
+                "v": "0102"
+            },
+            "bits": {
+                "t": "string",
+                "v": "5"
+            },
+            "active": {
+                "t": "string",
+                "v": "1"
+            },
+            "year": {
+                "t": "string",
+                "v": "2026"
+            },
+            "dateCreate": {
+                "t": "string",
+                "v": "2026-11-28 10:20:30"
+            },
+            "dateUpdate": {
+                "t": "string",
+                "v": "2026-11-28 10:20:30.123"
+            },
+            "stamp": {
+                "t": "string",
+                "v": "2026-11-28 10:20:30"
+            },
+            "day": {
+                "t": "string",
+                "v": "2026-11-28"
+            },
+            "hour": {
+                "t": "string",
+                "v": "10:20:30"
+            }
+        },
+        {
+            "id": {
+                "t": "string",
+                "v": "2"
+            },
+            "tiny": {
+                "t": "string",
+                "v": "1"
+            },
+            "flag": {
+                "t": "string",
+                "v": "0"
+            },
+            "small": {
+                "t": "null",
+                "v": null
+            },
+            "medium": {
+                "t": "null",
+                "v": null
+            },
+            "level": {
+                "t": "string",
+                "v": "5"
+            },
+            "big": {
+                "t": "null",
+                "v": null
+            },
+            "bigUnsigned": {
+                "t": "null",
+                "v": null
+            },
+            "price": {
+                "t": "string",
+                "v": "0.00"
+            },
+            "ratio": {
+                "t": "string",
+                "v": "1.5"
+            },
+            "weight": {
+                "t": "null",
+                "v": null
+            },
+            "name": {
+                "t": "string",
+                "v": "b"
+            },
+            "code": {
+                "t": "string",
+                "v": "abc"
+            },
+            "body": {
+                "t": "null",
+                "v": null
+            },
+            "status": {
+                "t": "string",
+                "v": "draft"
+            },
+            "data": {
+                "t": "null",
+                "v": null
+            },
+            "payload": {
+                "t": "null",
+                "v": null
+            },
+            "hash": {
+                "t": "null",
+                "v": null
+            },
+            "bits": {
+                "t": "null",
+                "v": null
+            },
+            "active": {
+                "t": "string",
+                "v": "1"
+            },
+            "year": {
+                "t": "null",
+                "v": null
+            },
+            "dateCreate": {
+                "t": "string",
+                "v": "2026-07-01 00:00:00"
+            },
+            "dateUpdate": {
+                "t": "null",
+                "v": null
+            },
+            "stamp": {
+                "t": "null",
+                "v": null
+            },
+            "day": {
+                "t": "null",
+                "v": null
+            },
+            "hour": {
+                "t": "null",
+                "v": null
+            }
+        },
+        {
+            "id": {
+                "t": "string",
+                "v": "3"
+            },
+            "tiny": {
+                "t": "string",
+                "v": "1"
+            },
+            "flag": {
+                "t": "string",
+                "v": "0"
+            },
+            "small": {
+                "t": "null",
+                "v": null
+            },
+            "medium": {
+                "t": "null",
+                "v": null
+            },
+            "level": {
+                "t": "string",
+                "v": "5"
+            },
+            "big": {
+                "t": "string",
+                "v": "-9223372036854775808"
+            },
+            "bigUnsigned": {
+                "t": "string",
+                "v": "5"
+            },
+            "price": {
+                "t": "string",
+                "v": "-0.05"
+            },
+            "ratio": {
+                "t": "string",
+                "v": "1e20"
+            },
+            "weight": {
+                "t": "string",
+                "v": "0.5"
+            },
+            "name": {
+                "t": "string",
+                "v": "c"
+            },
+            "code": {
+                "t": "string",
+                "v": "abc"
+            },
+            "body": {
+                "t": "null",
+                "v": null
+            },
+            "status": {
+                "t": "string",
+                "v": "draft"
+            },
+            "data": {
+                "t": "string",
+                "v": "[1,2,3]"
+            },
+            "payload": {
+                "t": "null",
+                "v": null
+            },
+            "hash": {
+                "t": "null",
+                "v": null
+            },
+            "bits": {
+                "t": "null",
+                "v": null
+            },
+            "active": {
+                "t": "string",
+                "v": "0"
+            },
+            "year": {
+                "t": "null",
+                "v": null
+            },
+            "dateCreate": {
+                "t": "string",
+                "v": "1999-12-31 23:59:59"
+            },
+            "dateUpdate": {
+                "t": "null",
+                "v": null
+            },
+            "stamp": {
+                "t": "string",
+                "v": "2026-07-01 12:00:00"
+            },
+            "day": {
+                "t": "null",
+                "v": null
+            },
+            "hour": {
+                "t": "null",
+                "v": null
+            }
+        },
+        {
+            "id": {
+                "t": "string",
+                "v": "4"
+            },
+            "tiny": {
+                "t": "string",
+                "v": "1"
+            },
+            "flag": {
+                "t": "string",
+                "v": "0"
+            },
+            "small": {
+                "t": "null",
+                "v": null
+            },
+            "medium": {
+                "t": "null",
+                "v": null
+            },
+            "level": {
+                "t": "string",
+                "v": "5"
+            },
+            "big": {
+                "t": "string",
+                "v": "12"
+            },
+            "bigUnsigned": {
+                "t": "null",
+                "v": null
+            },
+            "price": {
+                "t": "string",
+                "v": "0.00"
+            },
+            "ratio": {
+                "t": "string",
+                "v": "1"
+            },
+            "weight": {
+                "t": "null",
+                "v": null
+            },
+            "name": {
+                "t": "string",
+                "v": "d"
+            },
+            "code": {
+                "t": "string",
+                "v": "abc"
+            },
+            "body": {
+                "t": "null",
+                "v": null
+            },
+            "status": {
+                "t": "string",
+                "v": "draft"
+            },
+            "data": {
+                "t": "string",
+                "v": "\"text\""
+            },
+            "payload": {
+                "t": "null",
+                "v": null
+            },
+            "hash": {
+                "t": "null",
+                "v": null
+            },
+            "bits": {
+                "t": "null",
+                "v": null
+            },
+            "active": {
+                "t": "string",
+                "v": "1"
+            },
+            "year": {
+                "t": "null",
+                "v": null
+            },
+            "dateCreate": {
+                "t": "string",
+                "v": "2026-01-01 00:00:00"
+            },
+            "dateUpdate": {
+                "t": "null",
+                "v": null
+            },
+            "stamp": {
+                "t": "null",
+                "v": null
+            },
+            "day": {
+                "t": "null",
+                "v": null
+            },
+            "hour": {
+                "t": "null",
+                "v": null
+            }
+        }
+    ],
+    "typed": [
+        {
+            "id": {
+                "t": "int",
+                "v": "1"
+            },
+            "tiny": {
+                "t": "int",
+                "v": "7"
+            },
+            "flag": {
+                "t": "int",
+                "v": "1"
+            },
+            "small": {
+                "t": "int",
+                "v": "-5"
+            },
+            "medium": {
+                "t": "int",
+                "v": "70000"
+            },
+            "level": {
+                "t": "int",
+                "v": "4000000000"
+            },
+            "big": {
+                "t": "int",
+                "v": "9007199254740993"
+            },
+            "bigUnsigned": {
+                "t": "string",
+                "v": "18446744073709551615"
+            },
+            "price": {
+                "t": "string",
+                "v": "12.50"
+            },
+            "ratio": {
+                "t": "float",
+                "v": "0.1"
+            },
+            "weight": {
+                "t": "float",
+                "v": "1.1"
+            },
+            "name": {
+                "t": "string",
+                "v": "a"
+            },
+            "code": {
+                "t": "string",
+                "v": "x"
+            },
+            "body": {
+                "t": "string",
+                "v": "text"
+            },
+            "status": {
+                "t": "string",
+                "v": "it's"
+            },
+            "data": {
+                "t": "array",
+                "v": "{\"a\":1,\"b\":[1.5,\"x\"],\"c\":null,\"d\":{\"e\":true}}"
+            },
+            "payload": {
+                "t": "bytes",
+                "v": "00ff41"
+            },
+            "hash": {
+                "t": "bytes",
+                "v": "0102"
+            },
+            "bits": {
+                "t": "int",
+                "v": "5"
+            },
+            "active": {
+                "t": "bool",
+                "v": true
+            },
+            "year": {
+                "t": "int",
+                "v": "2026"
+            },
+            "dateCreate": {
+                "t": "date",
+                "v": "2026-11-28T10:20:30.000000+00:00",
+                "ms": "1795861230000"
+            },
+            "dateUpdate": {
+                "t": "date",
+                "v": "2026-11-28T10:20:30.123000+00:00",
+                "ms": "1795861230123"
+            },
+            "stamp": {
+                "t": "date",
+                "v": "2026-11-28T07:20:30.000000+00:00",
+                "ms": "1795850430000"
+            },
+            "day": {
+                "t": "date",
+                "v": "2026-11-28T00:00:00.000000+00:00",
+                "ms": "1795824000000"
+            },
+            "hour": {
+                "t": "date",
+                "v": "2026-11-28T10:20:30.000000+00:00",
+                "ms": "1795861230000"
+            }
+        },
+        {
+            "id": {
+                "t": "int",
+                "v": "2"
+            },
+            "tiny": {
+                "t": "int",
+                "v": "1"
+            },
+            "flag": {
+                "t": "int",
+                "v": "0"
+            },
+            "small": {
+                "t": "null",
+                "v": null
+            },
+            "medium": {
+                "t": "null",
+                "v": null
+            },
+            "level": {
+                "t": "int",
+                "v": "5"
+            },
+            "big": {
+                "t": "null",
+                "v": null
+            },
+            "bigUnsigned": {
+                "t": "null",
+                "v": null
+            },
+            "price": {
+                "t": "string",
+                "v": "0.00"
+            },
+            "ratio": {
+                "t": "float",
+                "v": "1.5"
+            },
+            "weight": {
+                "t": "null",
+                "v": null
+            },
+            "name": {
+                "t": "string",
+                "v": "b"
+            },
+            "code": {
+                "t": "string",
+                "v": "abc"
+            },
+            "body": {
+                "t": "null",
+                "v": null
+            },
+            "status": {
+                "t": "string",
+                "v": "draft"
+            },
+            "data": {
+                "t": "null",
+                "v": null
+            },
+            "payload": {
+                "t": "null",
+                "v": null
+            },
+            "hash": {
+                "t": "null",
+                "v": null
+            },
+            "bits": {
+                "t": "null",
+                "v": null
+            },
+            "active": {
+                "t": "bool",
+                "v": true
+            },
+            "year": {
+                "t": "null",
+                "v": null
+            },
+            "dateCreate": {
+                "t": "date",
+                "v": "2026-07-01T00:00:00.000000+00:00",
+                "ms": "1782864000000"
+            },
+            "dateUpdate": {
+                "t": "null",
+                "v": null
+            },
+            "stamp": {
+                "t": "null",
+                "v": null
+            },
+            "day": {
+                "t": "null",
+                "v": null
+            },
+            "hour": {
+                "t": "null",
+                "v": null
+            }
+        },
+        {
+            "id": {
+                "t": "int",
+                "v": "3"
+            },
+            "tiny": {
+                "t": "int",
+                "v": "1"
+            },
+            "flag": {
+                "t": "int",
+                "v": "0"
+            },
+            "small": {
+                "t": "null",
+                "v": null
+            },
+            "medium": {
+                "t": "null",
+                "v": null
+            },
+            "level": {
+                "t": "int",
+                "v": "5"
+            },
+            "big": {
+                "t": "int",
+                "v": "-9223372036854775808"
+            },
+            "bigUnsigned": {
+                "t": "string",
+                "v": "5"
+            },
+            "price": {
+                "t": "string",
+                "v": "-0.05"
+            },
+            "ratio": {
+                "t": "float",
+                "v": "1.0e+20"
+            },
+            "weight": {
+                "t": "float",
+                "v": "0.5"
+            },
+            "name": {
+                "t": "string",
+                "v": "c"
+            },
+            "code": {
+                "t": "string",
+                "v": "abc"
+            },
+            "body": {
+                "t": "null",
+                "v": null
+            },
+            "status": {
+                "t": "string",
+                "v": "draft"
+            },
+            "data": {
+                "t": "array",
+                "v": "[1,2,3]"
+            },
+            "payload": {
+                "t": "null",
+                "v": null
+            },
+            "hash": {
+                "t": "null",
+                "v": null
+            },
+            "bits": {
+                "t": "null",
+                "v": null
+            },
+            "active": {
+                "t": "bool",
+                "v": false
+            },
+            "year": {
+                "t": "null",
+                "v": null
+            },
+            "dateCreate": {
+                "t": "date",
+                "v": "1999-12-31T23:59:59.000000+00:00",
+                "ms": "946684799000"
+            },
+            "dateUpdate": {
+                "t": "null",
+                "v": null
+            },
+            "stamp": {
+                "t": "date",
+                "v": "2026-07-01T09:00:00.000000+00:00",
+                "ms": "1782896400000"
+            },
+            "day": {
+                "t": "null",
+                "v": null
+            },
+            "hour": {
+                "t": "null",
+                "v": null
+            }
+        },
+        {
+            "id": {
+                "t": "int",
+                "v": "4"
+            },
+            "tiny": {
+                "t": "int",
+                "v": "1"
+            },
+            "flag": {
+                "t": "int",
+                "v": "0"
+            },
+            "small": {
+                "t": "null",
+                "v": null
+            },
+            "medium": {
+                "t": "null",
+                "v": null
+            },
+            "level": {
+                "t": "int",
+                "v": "5"
+            },
+            "big": {
+                "t": "int",
+                "v": "12"
+            },
+            "bigUnsigned": {
+                "t": "null",
+                "v": null
+            },
+            "price": {
+                "t": "string",
+                "v": "0.00"
+            },
+            "ratio": {
+                "t": "float",
+                "v": "1.0"
+            },
+            "weight": {
+                "t": "null",
+                "v": null
+            },
+            "name": {
+                "t": "string",
+                "v": "d"
+            },
+            "code": {
+                "t": "string",
+                "v": "abc"
+            },
+            "body": {
+                "t": "null",
+                "v": null
+            },
+            "status": {
+                "t": "string",
+                "v": "draft"
+            },
+            "data": {
+                "t": "string",
+                "v": "text"
+            },
+            "payload": {
+                "t": "null",
+                "v": null
+            },
+            "hash": {
+                "t": "null",
+                "v": null
+            },
+            "bits": {
+                "t": "null",
+                "v": null
+            },
+            "active": {
+                "t": "bool",
+                "v": true
+            },
+            "year": {
+                "t": "null",
+                "v": null
+            },
+            "dateCreate": {
+                "t": "date",
+                "v": "2026-01-01T00:00:00.000000+00:00",
+                "ms": "1767225600000"
+            },
+            "dateUpdate": {
+                "t": "null",
+                "v": null
+            },
+            "stamp": {
+                "t": "null",
+                "v": null
+            },
+            "day": {
+                "t": "null",
+                "v": null
+            },
+            "hour": {
+                "t": "null",
+                "v": null
+            }
+        }
+    ]
+}

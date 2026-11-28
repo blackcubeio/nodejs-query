@@ -176,3 +176,46 @@ export interface IConditionConstructor {
      */
     fromArrayDefinition(operator: string, operands: unknown[]): IExpression;
 }
+
+/**
+ * An index of a table (`Yiisoft\Db\Constraint\Index`).
+ */
+export interface IIndex {
+    readonly name: string;
+    /** The columns of the index, in their order. */
+    readonly columnNames: string[];
+    readonly isUnique: boolean;
+    /** Whether the index is the primary key of the table. */
+    readonly isPrimaryKey: boolean;
+}
+
+/**
+ * What is known of a column when it is created: what the server tells of it, and what its definition (`int(10)
+ * unsigned`) holds.
+ */
+export interface IColumnInfo {
+    autoIncrement?: boolean;
+    characterSet?: string | null;
+    check?: string | null;
+    collation?: string | null;
+    comment?: string | null;
+    /** Whether the server computes the column from others. */
+    computed?: boolean;
+    /** The time zone the server gives the dates of the column in: `UTC`, or an offset as `+02:00`. */
+    dbTimezone?: string;
+    /** The type of the column as the server calls it: `int`, `varchar`, `datetime`. */
+    dbType?: string | null;
+    /** The default value as the server writes it, before it is converted. Absent, the column is given none. */
+    defaultValueRaw?: string | null;
+    extra?: string | null;
+    name?: string | null;
+    notNull?: boolean | null;
+    primaryKey?: boolean;
+    /** The number of digits after the decimal point. */
+    scale?: number | null;
+    size?: number | null;
+    unique?: boolean;
+    unsigned?: boolean;
+    /** The values of an `ENUM`. */
+    values?: string[];
+}
