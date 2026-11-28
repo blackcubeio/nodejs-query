@@ -60,19 +60,29 @@ export {
 export { Simple } from './conditions/simple';
 export {
     ArrayValue,
+    ColumnName,
     Expression,
     JsonValue,
     Param,
 } from './expression';
 export {
     ArrayValueBuilder,
+    ColumnNameBuilder,
     ExpressionBuilder,
     JsonValueBuilder,
     ParamBuilder,
 } from './expression-builder';
 export { isExpression } from './is-expression';
 export { isQuery } from './is-query';
+export { keyedList, type IKeyedList } from './keyed-list';
+export {
+    Query,
+    type IFrom,
+    type IOrderBy,
+    type ISelect,
+} from './query';
 export { QueryBuilder } from './query-builder';
+export { QueryExpressionBuilder } from './query-expression-builder';
 export {
     DataType,
     JoinType,
@@ -82,6 +92,7 @@ export {
 } from './query.enums';
 export {
     InvalidArgumentError,
+    LogicError,
     NotSupportedError,
     QueryError,
 } from './query.errors';
@@ -97,12 +108,14 @@ export {
     type IExpressionBuilderConstructor,
     type IExpressionConstructor,
     type IHashCondition,
+    type IJoin,
     type ILikeOptions,
     type IOperatorCondition,
     type IParams,
     type IPlaceholder,
     type IQuery,
     type ITableNameParts,
+    type IUnion,
 } from './query.interfaces';
 export { Quoter } from './quoter';
 export { SqlParser } from './sql-parser';

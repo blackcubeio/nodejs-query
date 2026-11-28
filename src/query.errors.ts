@@ -36,3 +36,14 @@ export class InvalidArgumentError extends QueryError {
         this.name = 'InvalidArgumentError';
     }
 }
+
+/**
+ * A call that does not suit the state of its object: `where()` on a query that already has a condition
+ * (`LogicException` in the PHP).
+ */
+export class LogicError extends QueryError {
+    constructor(message: string, options?: ErrorOptions) {
+        super(message, options);
+        this.name = 'LogicError';
+    }
+}

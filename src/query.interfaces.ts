@@ -124,6 +124,20 @@ export interface IQuery extends IExpression {
 }
 
 /**
+ * A join of a query: its type as it is written in the SQL (`INNER JOIN`), its table — a name, `{ alias: table }` or
+ * a sub-query under its alias — and its condition, empty when it has none.
+ */
+export type IJoin = [type: string, table: unknown, on: ICondition | null];
+
+/**
+ * A query added to another by `UNION`, or `UNION ALL`.
+ */
+export interface IUnion {
+    query: IQuery | string;
+    all: boolean;
+}
+
+/**
  * The options of a `LIKE`, after its column and its value: `['like', 'path', 'blog/%', { escape: false }]` — the
  * named keys of the condition in the PHP (`['like', 'path', 'blog/%', 'escape' => false]`).
  */
