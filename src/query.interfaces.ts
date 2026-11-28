@@ -5,6 +5,7 @@
  */
 
 import type { QueryBuilder } from './query-builder';
+import type { LikeConjunction, LikeMode } from './query.enums';
 
 /**
  * The mark of an expression. `Yiisoft\Db\Expression\ExpressionInterface` is an empty interface the PHP tests with
@@ -107,4 +108,45 @@ export type IExpressionBuilderConstructor = new (queryBuilder: QueryBuilder) => 
 export interface IPlaceholder {
     placeholder: string;
     position: number;
+}
+
+/**
+ * The mark of a query. `Yiisoft\Db\Query\QueryInterface` is tested with `instanceof` in the PHP (`IN (<sub-query>)`,
+ * `EXISTS`); a query carries this key here, with the one of an expression. A registered symbol, as `EXPRESSION`.
+ */
+export const QUERY: unique symbol = Symbol.for('@blackcube/query.query');
+
+/**
+ * A query, built into the SQL as a sub-query where a condition takes one.
+ */
+export interface IQuery extends IExpression {
+    readonly [QUERY]: true;
+}
+
+/**
+ * The options of a `LIKE`, after its column and its value: `['like', 'path', 'blog/%', { escape: false }]` — the
+ * named keys of the condition in the PHP (`['like', 'path', 'blog/%', 'escape' => false]`).
+ */
+export interface ILikeOptions {
+    /** `true` compares as `BINARY`; the collation of the column decides when absent. */
+    caseSensitive?: boolean;
+    /** `false` leaves `%`, `_` and `\` of the value as they are; they are escaped when absent. */
+    escape?: boolean;
+    /** Where the wildcards go, on both sides when absent. */
+    mode?: LikeMode;
+    /** How several values are joined, `AND` when absent. */
+    conjunction?: LikeConjunction;
+}
+
+/**
+ * A class of conditions the operator format creates: `['like', 'title', 'x']` asks the class registered for `LIKE`
+ * (`ConditionInterface::fromArrayDefinition()`).
+ */
+export interface IConditionConstructor {
+    /**
+     * @param operator in upper case
+     * @param operands what follows the operator in the condition
+     * @throws InvalidArgumentError when the operands do not suit the condition
+     */
+    fromArrayDefinition(operator: string, operands: unknown[]): IExpression;
 }
