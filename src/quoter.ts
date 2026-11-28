@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+import { PHP_SPACE } from '@blackcube/php-js-toolkit';
 import { isExpression } from './is-expression';
 import { InvalidArgumentError } from './query.errors';
 import type { IExpression, ITableNameParts } from './query.interfaces';
@@ -12,12 +13,6 @@ import type { IExpression, ITableNameParts } from './query.interfaces';
  * What MySQL and MariaDB put around a table or a column name.
  */
 const QUOTE_CHARACTER = '`';
-
-/**
- * What the `\s` of a PHP pattern with the `u` modifier matches. The `\s` of JavaScript differs: it takes U+FEFF and
- * leaves U+0085 and U+180E.
- */
-const SPACE = '[\\t\\n\\v\\f\\r \\u0085\\u00a0\\u1680\\u180e\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]';
 
 /**
  * A name as `cleanUpTableNames` takes it: between quotes or `{{ }}`, between parentheses, or bare. A dot of the PHP
@@ -30,7 +25,7 @@ const QUOTED_NAME = '(?:[\'"`\\[]|\\{\\{)[^\\n]*?(?:[\'"`\\]]|\\}\\})';
  * `Quoter::cleanUpTableNames()`.
  */
 const TABLE_ALIAS_PATTERN = new RegExp(
-    `^${SPACE}*(${QUOTED_NAME}|\\([^\\n]*?\\)|[^\\n]*?)(?:${SPACE}+(?:as${SPACE}+)?(${QUOTED_NAME}|[^\\n]*?))?${SPACE}*$`,
+    `^${PHP_SPACE}*(${QUOTED_NAME}|\\([^\\n]*?\\)|[^\\n]*?)(?:${PHP_SPACE}+(?:as${PHP_SPACE}+)?(${QUOTED_NAME}|[^\\n]*?))?${PHP_SPACE}*$`,
     'iu',
 );
 

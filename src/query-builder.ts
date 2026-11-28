@@ -4,11 +4,11 @@
  * @link https://www.blackcube.io
  */
 
+import { isPhpTruthy, phpInteger, phpNumber } from '@blackcube/php-js-toolkit';
 import { isBound } from './bound-params';
 import { ArrayValue, Expression, JsonValue, Param } from './expression';
 import { ArrayValueBuilder, ExpressionBuilder, JsonValueBuilder, ParamBuilder } from './expression-builder';
 import { isExpression } from './is-expression';
-import { isPhpTruthy, phpInteger, phpNumber } from './php-number';
 import { DataType } from './query.enums';
 import { NotSupportedError } from './query.errors';
 import type {
