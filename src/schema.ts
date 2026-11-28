@@ -59,17 +59,42 @@ const DEFAULT_GENERATED = 'DEFAULT_GENERATED';
 
 /**
  * Reads the schema of the tables of a MySQL or MariaDB server: columns, indexes, primary key — the port of
- * `Yiisoft\Db\Mysql\Schema`, for what the models read of it. A schema that was read is kept for the life of the
- * object; a table that does not exist is asked again at every call.
+ * `Yiisoft\Db\Mysql\Schema`, for what the models read of it. A schema that was read is kept in memory for an hour
+ * (`setCacheDuration()`), as `Yiisoft\Db\Cache\SchemaCache` keeps it; a table that does not exist is asked again at
+ * every call.
  *
  *     const table = await connection.getSchema().getTableSchema('{{%contents}}');
+ *     const kept = connection.getSchema().getCachedTableSchema('{{%contents}}');
  */
 export class Schema {
     private readonly tableSchemas = new Map<string, TableSchema>();
 
     private readonly tableIndexes = new Map<string, Map<string, IIndex>>();
 
+    private readonly tableSchemaTimes = new Map<string, number>();
+
+    private readonly tableIndexTimes = new Map<string, number>();
+
+    private cacheDuration: number | null = 3600;
+
     constructor(protected readonly db: Connection) {
+    }
+
+    /**
+     * The number of seconds a schema that was read stays valid, `null` when it never expires.
+     */
+    getCacheDuration(): number | null {
+        return this.cacheDuration;
+    }
+
+    /**
+     * The schema of a table as it was last read, without asking the server: `null` when it was never read. It is given
+     * whatever its age: its expiry makes the next `getTableSchema()` read it again.
+     *
+     * @param name the table, in the `{{%table}}` notation or not
+     */
+    getCachedTableSchema(name: string): TableSchema | null {
+        return this.tableSchemas.get(this.clearFullName(name)) ?? null;
     }
 
     /**
@@ -82,9 +107,10 @@ export class Schema {
         const rawName = this.clearFullName(name);
         let indexes = this.tableIndexes.get(rawName);
 
-        if (indexes === undefined || refresh === true) {
+        if (indexes === undefined || refresh === true || this.isExpired(this.tableIndexTimes.get(rawName)) === true) {
             indexes = await this.readTableIndexes(rawName);
             this.tableIndexes.set(rawName, indexes);
+            this.tableIndexTimes.set(rawName, Date.now());
         }
 
         return indexes;
@@ -107,11 +133,11 @@ export class Schema {
      */
     async getTableSchema(name: string, refresh = false): Promise<TableSchema | null> {
         const rawName = this.clearFullName(name);
-        let tableSchema = refresh === true ? null : this.tableSchemas.get(rawName) ?? null;
+        const isStale = refresh === true || this.isExpired(this.tableSchemaTimes.get(rawName)) === true;
+        let tableSchema = isStale === true ? null : this.tableSchemas.get(rawName) ?? null;
 
-        if (refresh === true) {
-            this.tableIndexes.delete(rawName);
-            this.tableSchemas.delete(rawName);
+        if (isStale === true) {
+            this.refreshTableSchema(rawName);
         }
 
         if (tableSchema === null) {
@@ -119,6 +145,7 @@ export class Schema {
 
             if (tableSchema !== null) {
                 this.tableSchemas.set(rawName, tableSchema);
+                this.tableSchemaTimes.set(rawName, Date.now());
             }
         }
 
@@ -140,6 +167,8 @@ export class Schema {
     refresh(): void {
         this.tableSchemas.clear();
         this.tableIndexes.clear();
+        this.tableSchemaTimes.clear();
+        this.tableIndexTimes.clear();
     }
 
     /**
@@ -150,6 +179,27 @@ export class Schema {
 
         this.tableSchemas.delete(rawName);
         this.tableIndexes.delete(rawName);
+        this.tableSchemaTimes.delete(rawName);
+        this.tableIndexTimes.delete(rawName);
+    }
+
+    /**
+     * Set the number of seconds a schema that was read stays valid: an hour by default, `null` for a schema that
+     * never expires.
+     */
+    setCacheDuration(value: number | null): this {
+        this.cacheDuration = value;
+
+        return this;
+    }
+
+    /**
+     * Whether what was read at a time is past the cache duration; what was never read is not.
+     *
+     * @param readAt the time of the reading, in milliseconds
+     */
+    protected isExpired(readAt: number | undefined): boolean {
+        return readAt !== undefined && this.cacheDuration !== null && Date.now() - readAt >= this.cacheDuration * 1000;
     }
 
     /**
