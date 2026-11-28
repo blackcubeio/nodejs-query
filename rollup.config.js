@@ -18,5 +18,5 @@ export default {
             inlineDynamicImports: true
         }
     ],
-    external: [/^mysql2/, /^node:/]
+    external: [/^@blackcube\//, /^mysql2/, /^node:/]
 };

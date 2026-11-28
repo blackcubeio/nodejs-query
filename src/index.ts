@@ -17,7 +17,6 @@ export {
     ParamBuilder,
 } from './expression-builder';
 export { isExpression } from './is-expression';
-export { phpFloat } from './php-float';
 export { QueryBuilder } from './query-builder';
 export {
     DataType,

@@ -4,11 +4,11 @@
  * @link https://www.blackcube.io
  */
 
+import { phpJsonEncode } from '@blackcube/php-js-toolkit';
 import { appendList, isBound } from './bound-params';
 import { Param } from './expression';
 import type { ArrayValue, Expression, JsonValue } from './expression';
 import { isExpression } from './is-expression';
-import { phpJsonEncode } from './php-json';
 import type { QueryBuilder } from './query-builder';
 import { DataType } from './query.enums';
 import type { IBoundParams, IExpression, IExpressionBuilder } from './query.interfaces';
