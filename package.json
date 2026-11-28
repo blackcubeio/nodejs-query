@@ -38,6 +38,6 @@
         "build": "rollup -c",
         "prebuild": "npm run clean && tsc --emitDeclarationOnly",
         "build:watch": "rollup -cw",
-        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+        "test": "node --env-file-if-exists=.env --experimental-vm-modules node_modules/jest/bin/jest.js"
     }
 }

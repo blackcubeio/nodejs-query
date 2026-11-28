@@ -1,0 +1,150 @@
+{
+    "insertFirst": {
+        "output": 1
+    },
+    "insertSecond": {
+        "output": 1
+    },
+    "lastInsertId": {
+        "output": "2"
+    },
+    "rawSql": {
+        "output": "INSERT INTO `nodeQueryProbe` (`name`, `level`, `note`) VALUES ('it\\'s', 2, NULL)"
+    },
+    "sql": {
+        "output": "INSERT INTO `nodeQueryProbe` (`name`, `level`, `note`) VALUES (:name, :level, :note)"
+    },
+    "params": {
+        "output": {
+            ":name": "a",
+            ":level": 1,
+            ":note": null,
+            ":flag": true,
+            ":ratio": 1.5
+        }
+    },
+    "paramTypes": {
+        "output": {
+            ":name": 2,
+            ":level": 1,
+            ":note": 0,
+            ":flag": 5,
+            ":ratio": 2,
+            ":typed": 1
+        }
+    },
+    "queryAll": {
+        "output": [
+            {
+                "name": "a",
+                "level": "1",
+                "note": null
+            },
+            {
+                "name": "it's \"b\" \\ :name",
+                "level": "2",
+                "note": "n"
+            }
+        ]
+    },
+    "queryOne": {
+        "output": {
+            "name": "it's \"b\" \\ :name",
+            "level": "2",
+            "note": "n"
+        }
+    },
+    "queryOneNone": {
+        "output": null
+    },
+    "queryColumn": {
+        "output": [
+            "a",
+            "it's \"b\" \\ :name"
+        ]
+    },
+    "queryColumnNone": {
+        "output": []
+    },
+    "queryScalar": {
+        "output": "a"
+    },
+    "queryScalarNull": {
+        "output": null
+    },
+    "queryScalarNone": {
+        "output": false
+    },
+    "queryAllNone": {
+        "output": []
+    },
+    "repeated": {
+        "output": [
+            "a"
+        ]
+    },
+    "inLiteral": {
+        "output": {
+            "a": ":v",
+            "b": "x"
+        }
+    },
+    "positional": {
+        "error": {
+            "class": "ValueError",
+            "message": "PDOStatement::bindValue(): Argument #1 ($param) must be greater than or equal to 1"
+        }
+    },
+    "executeSelect": {
+        "output": 2
+    },
+    "executeEmpty": {
+        "output": 0
+    },
+    "updateSame": {
+        "output": 0
+    },
+    "updateChanged": {
+        "output": 2
+    },
+    "unusedParam": {
+        "error": {
+            "class": "Yiisoft\\Db\\Exception\\IntegrityException",
+            "message": "SQLSTATE[HY093]: Invalid parameter number: number of bound variables does not match number of tokens\nThe SQL being executed was: SELECT `name`, `level`, `note` FROM `nodeQueryProbe` WHERE `level` = 11"
+        }
+    },
+    "missingParam": {
+        "error": {
+            "class": "Yiisoft\\Db\\Exception\\Exception",
+            "message": "SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ':level' at line 1\nThe SQL being executed was: SELECT `name`, `level`, `note` FROM `nodeQueryProbe` WHERE `level` = :level"
+        }
+    },
+    "syntaxError": {
+        "error": {
+            "class": "Yiisoft\\Db\\Exception\\Exception",
+            "message": "SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'SELEC 1' at line 1\nThe SQL being executed was: SELEC 1"
+        }
+    },
+    "duplicate": {
+        "error": {
+            "class": "Yiisoft\\Db\\Exception\\IntegrityException",
+            "message": "SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '1' for key 'PRIMARY'\nThe SQL being executed was: INSERT INTO `nodeQueryProbe` (`id`, `name`) VALUES (1, 'dup')"
+        }
+    },
+    "boolean": {
+        "output": {
+            "t": "1",
+            "f": "0"
+        }
+    },
+    "deleteSql": {
+        "output": [
+            "DELETE FROM `nodeQueryProbe` WHERE (`name` = :qp0) AND (`level` = 11)",
+            "DELETE FROM `nodeQueryProbe` WHERE (`name` = 'a') AND (`level` = 11)",
+            1
+        ]
+    },
+    "deleteAllSql": {
+        "output": "DELETE FROM `nodeQueryProbe`"
+    }
+}

@@ -466,6 +466,16 @@ export class QueryBuilder {
     }
 
     /**
+     * The SQL that deletes the rows of a table a condition gives, all of them without a condition.
+     */
+    delete(table: string, condition: ICondition | null, params: IBoundParams): string {
+        const sql = `DELETE FROM ${this.quoter.quoteTableName(table)}`;
+        const where = this.buildWhere(condition, params);
+
+        return where === '' ? sql : `${sql} ${where}`;
+    }
+
+    /**
      * The expression of a condition in hash or operator format.
      *
      * In operator format the operator, put in upper case, gives the class registered for it, `Simple` when none is.
