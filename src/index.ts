@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { Command } from './command';
 export {
     AbstractBetween,
     Between,
@@ -58,6 +59,7 @@ export {
     JsonOverlaps,
 } from './conditions/overlaps';
 export { Simple } from './conditions/simple';
+export { Connection } from './connection';
 export {
     ArrayValue,
     ColumnName,
@@ -114,8 +116,10 @@ export {
     type IParams,
     type IPlaceholder,
     type IQuery,
+    type IStatementResult,
     type ITableNameParts,
     type IUnion,
 } from './query.interfaces';
 export { Quoter } from './quoter';
 export { SqlParser } from './sql-parser';
+export { Transaction } from './transaction';

@@ -138,6 +138,18 @@ export interface IUnion {
 }
 
 /**
+ * What the server returns for a statement.
+ */
+export interface IStatementResult {
+    /** The rows of a `SELECT`, by column name; empty for a statement that writes. */
+    rows: Array<Record<string, unknown>>;
+    /** The names of the columns of the rows, in their order. */
+    columns: string[];
+    /** The rows a statement has changed, inserted or deleted; the number of rows of a `SELECT`. */
+    affectedRows: number;
+}
+
+/**
  * The options of a `LIKE`, after its column and its value: `['like', 'path', 'blog/%', { escape: false }]` — the
  * named keys of the condition in the PHP (`['like', 'path', 'blog/%', 'escape' => false]`).
  */
