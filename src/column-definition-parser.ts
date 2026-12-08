@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { PHP_ASCII_SPACE, phpInteger, phpTrim } from '@blackcube/php-js-toolkit';
+import { PHP_ASCII_SPACE, phpInteger, phpTrim } from '@blackcube/php-compat';
 import type { IColumnInfo } from './query.interfaces';
 
 /**

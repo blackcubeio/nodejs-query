@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPlainObject } from '@blackcube/php-js-toolkit';
+import { isPlainObject } from '@blackcube/php-compat';
 import { isExpression } from '../is-expression';
 import { InvalidArgumentError } from '../query.errors';
 import { EXPRESSION } from '../query.interfaces';

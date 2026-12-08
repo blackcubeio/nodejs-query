@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpJsonEncode } from '@blackcube/php-js-toolkit';
+import { phpJsonEncode } from '@blackcube/php-compat';
 import { appendList, isBound } from './bound-params';
 import { Param } from './expression';
 import type { ArrayValue, ColumnName, Expression, JsonValue } from './expression';

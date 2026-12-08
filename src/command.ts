@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpInteger } from '@blackcube/php-js-toolkit';
+import { isPhpInteger } from '@blackcube/php-compat';
 import type { Connection } from './connection';
 import { DataReader } from './data-reader';
 import type { IBatchRow, IColumnValues } from './dml-query-builder';
