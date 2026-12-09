@@ -197,7 +197,8 @@ write is a `Date`, a count of seconds since the epoch, or a string the server or
   `date_create()` reads.
 - A statement is sent to the server as a text, its parameters written in the SQL, as PDO does by default.
   `upsertReturning()` sends its two statements one after the other.
-- MySQL and MariaDB only. No migration, no statement that changes a schema, no schema cache, no profiler.
+- MySQL and MariaDB only. No migration, no statement that changes a schema, no profiler. A schema that was read is
+  kept in the memory of its connection, not in a cache component shared between connections.
 
 ## Scripts
 
