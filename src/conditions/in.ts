@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpIterable, phpIterableValues } from '@blackcube/php-js-toolkit';
+import { isPhpIterable, phpIterableValues } from '@blackcube/php-compat';
 import { isExpression } from '../is-expression';
 import { isQuery } from '../is-query';
 import { InvalidArgumentError } from '../query.errors';

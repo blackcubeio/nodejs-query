@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpTruthy, PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-js-toolkit';
+import { isPhpTruthy, PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-compat';
 import type { AbstractColumn } from './column';
 import type { Connection } from './connection';
 import type { IColumnInfo, IIndex } from './query.interfaces';

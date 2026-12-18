@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { PHP_SPACE } from '@blackcube/php-js-toolkit';
+import { PHP_SPACE } from '@blackcube/php-compat';
 import { isExpression } from './is-expression';
 import { InvalidArgumentError } from './query.errors';
 import type { IExpression, ITableNameParts } from './query.interfaces';
