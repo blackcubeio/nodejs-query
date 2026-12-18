@@ -12,7 +12,7 @@ import type { LikeConjunction, LikeMode } from './query.enums';
  * `instanceof`; an interface does not exist at run time here, so an expression carries this key. It is a registered
  * symbol: the same one from the ES module and from the CommonJS build of the package.
  */
-export const EXPRESSION: unique symbol = Symbol.for('@blackcube/query.expression');
+export const EXPRESSION: unique symbol = Symbol.for('@blackcube/nodejs-query.expression');
 
 /**
  * What is built into the SQL instead of being bound or quoted as a value: a raw expression, a condition, a query used
@@ -114,7 +114,7 @@ export interface IPlaceholder {
  * The mark of a query. `Yiisoft\Db\Query\QueryInterface` is tested with `instanceof` in the PHP (`IN (<sub-query>)`,
  * `EXISTS`); a query carries this key here, with the one of an expression. A registered symbol, as `EXPRESSION`.
  */
-export const QUERY: unique symbol = Symbol.for('@blackcube/query.query');
+export const QUERY: unique symbol = Symbol.for('@blackcube/nodejs-query.query');
 
 /**
  * A query, built into the SQL as a sub-query where a condition takes one.

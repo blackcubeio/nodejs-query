@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpNumeric, isPhpTruthy, isPlainObject, PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-compat';
+import { isPhpNumeric, isPhpTruthy, isPlainObject, PHP_ASCII_SPACE, phpTrim } from '@blackcube/nodejs-php-compat';
 import { BatchQueryResult } from './batch-query-result';
 import { appendList } from './bound-params';
 import type { Command } from './command';

@@ -1,4 +1,4 @@
-# @blackcube/query
+# @blackcube/nodejs-query
 
 The query system of Blackcube for Node, on MySQL and MariaDB: a connection, a query builder, commands, transactions
 and the schema of the tables. It is the port of what the PHP packages of Blackcube use of `yiisoft/db` and
@@ -8,13 +8,13 @@ is read by Node, and the other way round. No framework; the driver is `mysql2`.
 ## Installation
 
 ```bash
-npm install @blackcube/query
+npm install @blackcube/nodejs-query
 ```
 
 ## Connection
 
 ```typescript
-import { Connection } from '@blackcube/query';
+import { Connection } from '@blackcube/nodejs-query';
 
 const connection = new Connection({
     url: 'mysql://login:password@127.0.0.1:3306/blackcube',
@@ -35,7 +35,7 @@ the connection, `[[name]]` is a column. They are quoted when the SQL is built.
 ## Queries
 
 ```typescript
-import { Query, SortDirection } from '@blackcube/query';
+import { Query, SortDirection } from '@blackcube/nodejs-query';
 
 const rows = await new Query(connection)
     .select(['id', 'name'])

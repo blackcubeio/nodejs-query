@@ -71,7 +71,7 @@ await (await connection.createCommand().insert('{{%contents}}', { name: 'Home', 
 const keys = await connection.createCommand().insertReturningPks('{{%contents}}', { name: 'Blog' });   // { id: '13' }
 ```
 
-- The value of an auto-increment key comes back as a **string** (`'13'`): convert it with the column (`phpTypecast`) or let `@blackcube/active-record` do it.
+- The value of an auto-increment key comes back as a **string** (`'13'`): convert it with the column (`phpTypecast`) or let `@blackcube/nodejs-active-record` do it.
 - `insertReturningPks()` with a query on a table whose key is not generated, and `upsertReturning()` when MySQL cannot read the row back (a unique value updated to another one, a `null` unique value) → `NotSupportedError`.
 
 A bound parameter is written by its JavaScript type, not by a column (measured on the build, 2026-12-09): a string quoted and escaped (`'O\'Reilly'`), a number as is, a boolean `TRUE` / `FALSE`, `null` `NULL`, bytes `0x6162`. **A `Date` is not a parameter**: it is written with its `toString()`. Bind the string the server expects, or convert with the column: `table.getColumn('dateCreate').dbTypecast(date)` (`schema.md`). The writes (`insert`, `update`, `upsert`) do that conversion themselves.

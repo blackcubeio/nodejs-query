@@ -68,7 +68,7 @@ All asynchronous but `each()` and `batch()`, which return what is iterated with 
 
 - `indexBy(column | (row) => key)`: `all()` and `column()` return a `Map` in the order of the rows; iterate it with `for … of map` or `[...map.values()]`, do not index it with `[]`. With a column name and one selected column, `column()` adds the index column to the select.
 - `emulateExecution()`: the query sends nothing and gives no row — `all()` `[]`, `one()` `null`, `scalar()` `null`, `exists()` `false`. Use it where the PHP code does, when a condition is known to match nothing.
-- `resultCallback(callback: (rows: IRow[]) => unknown[] | Promise<unknown[]>)`: turns the rows into what the query gives; it receives the rows together and returns as many results in the same order. `@blackcube/active-record` builds its models with it.
+- `resultCallback(callback: (rows: IRow[]) => unknown[] | Promise<unknown[]>)`: turns the rows into what the query gives; it receives the rows together and returns as many results in the same order. `@blackcube/nodejs-active-record` builds its models with it.
 - `aggregate` arguments are SQL: `sum('[[price]]')`.
 
 ## Sub-queries

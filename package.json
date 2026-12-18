@@ -1,5 +1,5 @@
 {
-    "name": "@blackcube/query",
+    "name": "@blackcube/nodejs-query",
     "version": "1.0.0-beta01",
     "description": "Blackcube query: connection, query builder, commands and transactions for MySQL and MariaDB, the conditions format and the SQL of yiisoft/db",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
@@ -19,7 +19,7 @@
         "dist"
     ],
     "dependencies": {
-        "@blackcube/php-compat": "^1.0.0-beta04",
+        "@blackcube/nodejs-php-compat": "^1.0.0-beta04",
         "mysql2": "^3.24.6"
     },
     "devDependencies": {

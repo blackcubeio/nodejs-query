@@ -20,7 +20,7 @@
 ## An expression of the application
 
 ```typescript
-import { EXPRESSION, type IBoundParams, type IExpression, type IExpressionBuilder, QueryBuilder } from '@blackcube/query';
+import { EXPRESSION, type IBoundParams, type IExpression, type IExpressionBuilder, QueryBuilder } from '@blackcube/nodejs-query';
 
 export class Now implements IExpression {
     readonly [EXPRESSION] = true;

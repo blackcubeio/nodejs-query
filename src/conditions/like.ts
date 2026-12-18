@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpInteger, isPhpIterable, isPhpTruthy, isPlainObject } from '@blackcube/php-compat';
+import { isPhpInteger, isPhpIterable, isPhpTruthy, isPlainObject } from '@blackcube/nodejs-php-compat';
 import { isExpression } from '../is-expression';
 import { LikeConjunction, LikeMode } from '../query.enums';
 import { InvalidArgumentError } from '../query.errors';

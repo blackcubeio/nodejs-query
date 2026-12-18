@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPhpInteger, isPhpNumeric, isPhpTruthy, isPlainObject, phpFloatval, phpInteger, phpNumber } from '@blackcube/php-compat';
+import { isPhpInteger, isPhpNumeric, isPhpTruthy, isPlainObject, phpFloatval, phpInteger, phpNumber } from '@blackcube/nodejs-php-compat';
 import { JsonValue, Param } from './expression';
 import { isExpression } from './is-expression';
 import { ColumnType, DataType } from './query.enums';
