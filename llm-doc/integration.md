@@ -4,22 +4,22 @@
 
 - Package: `Connection` and everything reached through it. No configuration file, no global state: a `Connection` is built by the caller and passed where it is needed.
 - Caller: builds the connection from its own configuration, closes it, decides how many connections it needs.
-- The models of `@blackcube/active-record` read and write through the connection that package is given (`ConnectionProvider.set()`); use this package directly for SQL that is not a model.
+- The models of `@blackcube/nodejs-active-record` read and write through the connection that package is given (`ConnectionProvider.set()`); use this package directly for SQL that is not a model.
 
 ## Installation and import
 
 ```bash
-npm install @blackcube/query
+npm install @blackcube/nodejs-query
 ```
 
 ```typescript
-import { Connection, Expression, Query, SortDirection } from '@blackcube/query';
+import { Connection, Expression, Query, SortDirection } from '@blackcube/nodejs-query';
 
 const connection = new Connection({ url: process.env.DB_URL as string, tablePrefix: process.env.DB_TABLE_PREFIX ?? '' });
 ```
 
 - One entry point, the package root (`package.json:11-17`); ES module and CommonJS builds, with declarations.
-- Dependencies installed with it: `@blackcube/php-compat`, `mysql2` (`package.json:21-24`). `mysql2` is never imported by the caller: the driver stays in `Connection`.
+- Dependencies installed with it: `@blackcube/nodejs-php-compat`, `mysql2` (`package.json:21-24`). `mysql2` is never imported by the caller: the driver stays in `Connection`.
 - The URL: `mysql://login:password@host:port/databaseName`; reserved characters of the login and of the password percent-encoded; driver options in the query string (`?charset=utf8mb4_general_ci`); utf8mb4 when no charset is given (`src/query.interfaces.ts:58-67`).
 
 ## Lifetime of a connection

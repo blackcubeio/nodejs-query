@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPlainObject, phpIterableValues } from '@blackcube/php-compat';
+import { isPlainObject, phpIterableValues } from '@blackcube/nodejs-php-compat';
 import { isExpression } from '../../is-expression';
 import { isQuery } from '../../is-query';
 import type { QueryBuilder } from '../../query-builder';
