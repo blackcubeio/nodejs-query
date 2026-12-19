@@ -1,0 +1,3406 @@
+[
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": ""
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "*"
+        ],
+        "output": "*"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "title"
+        ],
+        "output": "`title`"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "`title`"
+        ],
+        "output": "`title`"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "my col"
+        ],
+        "output": "`my col`"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "a`b"
+        ],
+        "output": "`a`b`"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "`"
+        ],
+        "output": "`"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "\u00e9t\u00e9"
+        ],
+        "output": "`\u00e9t\u00e9`"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "`a"
+        ],
+        "output": "`a"
+    },
+    {
+        "method": "quoteSimpleColumnName",
+        "prefix": "bc_",
+        "args": [
+            "0"
+        ],
+        "output": "`0`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": "``"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "user"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "`user`"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "my table"
+        ],
+        "output": "`my table`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "%user"
+        ],
+        "output": "`%user`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "`"
+        ],
+        "output": "`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "\u00e9t\u00e9"
+        ],
+        "output": "`\u00e9t\u00e9`"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "`a"
+        ],
+        "output": "`a"
+    },
+    {
+        "method": "quoteSimpleTableName",
+        "prefix": "bc_",
+        "args": [
+            "0"
+        ],
+        "output": "`0`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "title"
+        ],
+        "output": "`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user.title"
+        ],
+        "output": "`user`.`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "db.user.title"
+        ],
+        "output": "`db`.`user`.`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "`user`.`title`"
+        ],
+        "output": "`user`.`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "COUNT(*)"
+        ],
+        "output": "COUNT(*)"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "count(id)"
+        ],
+        "output": "count(id)"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]"
+        ],
+        "output": "[[title]]"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}.[[title]]"
+        ],
+        "output": "{{user}}.[[title]]"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user.{{x}}"
+        ],
+        "output": "{{x}}"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "*"
+        ],
+        "output": "*"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user.*"
+        ],
+        "output": "`user`.*"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": ""
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user."
+        ],
+        "output": "`user`."
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}}.title"
+        ],
+        "output": "{{%user}}.`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "a.b.c.d"
+        ],
+        "output": "`b`.`c`.`d`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user.`title`"
+        ],
+        "output": "`user`.`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "(select 1).x"
+        ],
+        "output": "(select 1).x"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}.title"
+        ],
+        "output": "{{user}}.`title`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "\u00e9t\u00e9.\u00e0"
+        ],
+        "output": "`\u00e9t\u00e9`.`\u00e0`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "`a.b`.c"
+        ],
+        "output": "``.`b``.`c`"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            "x.{{y"
+        ],
+        "output": "{{y"
+    },
+    {
+        "method": "quoteColumnName",
+        "prefix": "bc_",
+        "args": [
+            ".title"
+        ],
+        "output": "``.`title`",
+        "warnings": [
+            "Uninitialized string offset 0"
+        ]
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "user"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "db.user"
+        ],
+        "output": "`db`.`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "srv.db.user"
+        ],
+        "output": "`db`.`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "`user`"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "`db`.`user`"
+        ],
+        "output": "`db`.`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "(select 1)"
+        ],
+        "output": "(select 1)"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "{{%user}}"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "db.{{user}}"
+        ],
+        "output": "db.{{user}}"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "user u"
+        ],
+        "output": "`user u`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "db.`user`"
+        ],
+        "output": "`db`.`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "`db`.user"
+        ],
+        "output": "`db`.`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "a.b.c.d"
+        ],
+        "output": "`c`.`d`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": "``",
+        "warnings": [
+            "Uninitialized string offset 0"
+        ]
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "db."
+        ],
+        "output": "`db`.``"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            ".user"
+        ],
+        "output": "``.`user`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "."
+        ],
+        "output": "``.``"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            "\u00e9t\u00e9"
+        ],
+        "output": "`\u00e9t\u00e9`"
+    },
+    {
+        "method": "quoteTableName",
+        "prefix": "bc_",
+        "args": [
+            " (x)"
+        ],
+        "output": "` (x)`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%testModels}}.[[title]] = :qp0"
+        ],
+        "output": "`bc_testModels`.`title` = :qp0"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "`bc_user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{user%}}"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%user%}}"
+        ],
+        "output": "`bc_user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]"
+        ],
+        "output": "`title`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{db.user}}"
+        ],
+        "output": "`db.user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{my table}}.[[my col]]"
+        ],
+        "output": "`my table`.`my col`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "SELECT [[a]], [[b]] FROM {{%t}} WHERE [[c]] = 1"
+        ],
+        "output": "SELECT `a`, `b` FROM `bc_t` WHERE `c` = 1"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{\u00e9t\u00e9}}"
+        ],
+        "output": "{{\u00e9t\u00e9}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[\u00e9t\u00e9]]"
+        ],
+        "output": "[[\u00e9t\u00e9]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{}}"
+        ],
+        "output": "{{}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[]]"
+        ],
+        "output": "[[]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%}}"
+        ],
+        "output": "{{%}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{a}}{{b}}"
+        ],
+        "output": "`a``b`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[a]][[b]]"
+        ],
+        "output": "`a``b`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{`user`}}"
+        ],
+        "output": "{{`user`}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[a-b.c d]]"
+        ],
+        "output": "`a-b.c d`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%%user}}"
+        ],
+        "output": "{{%%user}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "no names"
+        ],
+        "output": "no names"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{ user }}"
+        ],
+        "output": "` user `"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[*]]"
+        ],
+        "output": "[[*]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{a\nb}}"
+        ],
+        "output": "{{a\nb}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[`a`]]"
+        ],
+        "output": "[[`a`]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}} u JOIN {{%post}} p ON p.[[userId]] = u.[[id]]"
+        ],
+        "output": "`bc_user` u JOIN `bc_post` p ON p.`userId` = u.`id`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{{user}}}"
+        ],
+        "output": "{`user`}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[[a]]]"
+        ],
+        "output": "[`a`]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": ""
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%a.%b}}"
+        ],
+        "output": "{{%a.%b}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "'{{%user}}'"
+        ],
+        "output": "'`bc_user`'"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{a}}.[[b]].[[c]]"
+        ],
+        "output": "`a`.`b`.`c`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "[[a\tb]]"
+        ],
+        "output": "[[a\tb]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{a_b-c}}"
+        ],
+        "output": "`a_b-c`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "",
+        "args": [
+            "{{%user}}.[[title]]"
+        ],
+        "output": "`user`.`title`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "",
+        "args": [
+            "{{user}}"
+        ],
+        "output": "`user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "",
+        "args": [
+            "{{%}}"
+        ],
+        "output": "{{%}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "",
+        "args": [
+            "{{%a%b}}"
+        ],
+        "output": "{{%a%b}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "$&_",
+        "args": [
+            "{{%user}}.[[title]]"
+        ],
+        "output": "`$&_user`.`title`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "$&_",
+        "args": [
+            "{{%a.%b}}"
+        ],
+        "output": "{{%a.%b}}"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "%",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "`%user`"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "%",
+        "args": [
+            "{{%%}}"
+        ],
+        "output": "{{%%}}"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "user"
+        ],
+        "output": "user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}"
+        ],
+        "output": "user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "bc_user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}} u"
+        ],
+        "output": "bc_user u"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%a}}, {{%b}}"
+        ],
+        "output": "bc_a, bc_b"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "%user"
+        ],
+        "output": "%user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "a%b"
+        ],
+        "output": "a%b"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{user"
+        ],
+        "output": "{{user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{}}"
+        ],
+        "output": ""
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%}}"
+        ],
+        "output": "bc_"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{a}}{{b}}"
+        ],
+        "output": "ab"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%user%}}"
+        ],
+        "output": "bc_userbc_"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "x{{%y}}z"
+        ],
+        "output": "xbc_yz"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{a\nb}}"
+        ],
+        "output": "{{a\nb}}"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": ""
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "",
+        "args": [
+            "{{%a}}{{%b}}"
+        ],
+        "output": "ab"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "",
+        "args": [
+            "{{a%b}}"
+        ],
+        "output": "ab"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "$&_",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "$&_user"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "$&_",
+        "args": [
+            "{{%a}}{{%b}}"
+        ],
+        "output": "$&_a$&_b"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "%x",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "%xuser"
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "user"
+        ],
+        "output": {
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "db.user"
+        ],
+        "output": {
+            "schemaName": "db",
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "srv.db.user"
+        ],
+        "output": {
+            "schemaName": "db",
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "`db`.`user`"
+        ],
+        "output": {
+            "schemaName": "db",
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "`user`"
+        ],
+        "output": {
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": {
+            "name": ""
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "."
+        ],
+        "output": {
+            "schemaName": "",
+            "name": ""
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "db."
+        ],
+        "output": {
+            "schemaName": "db",
+            "name": ""
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            ".user"
+        ],
+        "output": {
+            "schemaName": "",
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "`a.b`"
+        ],
+        "output": {
+            "schemaName": "",
+            "name": "b`"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "`db`.user"
+        ],
+        "output": {
+            "schemaName": "db",
+            "name": "user"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "a.b.c.d"
+        ],
+        "output": {
+            "schemaName": "c",
+            "name": "d"
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "`"
+        ],
+        "output": {
+            "name": ""
+        }
+    },
+    {
+        "method": "getTableNameParts",
+        "prefix": "bc_",
+        "args": [
+            "`.`"
+        ],
+        "output": {
+            "schemaName": "",
+            "name": ""
+        }
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "user"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "`user`"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "\"user\""
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "'user'"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "[user]"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": ""
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "0"
+        ],
+        "output": "0"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "`0`"
+        ],
+        "output": "0"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "u"
+        ],
+        "output": "{{u}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "{{%user}}"
+        ],
+        "output": "{{%user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "a{{b}}"
+        ],
+        "output": "{{a{{b}}}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "[[col]]"
+        ],
+        "output": "{{col}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "00"
+        ],
+        "output": "{{00}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            " "
+        ],
+        "output": "{{ }}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "`{{user}}`"
+        ],
+        "output": "{{user}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "\u00e9t\u00e9"
+        ],
+        "output": "{{\u00e9t\u00e9}}"
+    },
+    {
+        "method": "ensureNameQuoted",
+        "prefix": "bc_",
+        "args": [
+            "'`\"[]"
+        ],
+        "output": ""
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "title"
+        ],
+        "output": "title"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user.title"
+        ],
+        "output": "title"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]"
+        ],
+        "output": "title"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "user.[[title]]"
+        ],
+        "output": "title"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "{{user}}.[[title]]"
+        ],
+        "output": "title"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[my col]]"
+        ],
+        "output": "my col"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[a-b]]"
+        ],
+        "output": "a-b"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[a.b]]"
+        ],
+        "output": "b]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[\u00e9t\u00e9]]"
+        ],
+        "output": "[[\u00e9t\u00e9]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\n"
+        ],
+        "output": "title\n"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\n\n"
+        ],
+        "output": "[[title]]\n\n"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[]]"
+        ],
+        "output": "[[]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "a.b.c"
+        ],
+        "output": "c"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "x."
+        ],
+        "output": ""
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[ti]]tle]]"
+        ],
+        "output": "[[ti]]tle]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "`title`"
+        ],
+        "output": "`title`"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": ""
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "."
+        ],
+        "output": ""
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[a\nb]]"
+        ],
+        "output": "[[a\nb]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[a\tb]]"
+        ],
+        "output": "[[a\tb]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            " [[a]]"
+        ],
+        "output": " [[a]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[a]] "
+        ],
+        "output": "[[a]] "
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[a_1]]"
+        ],
+        "output": "a_1"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "plain"
+        ],
+        "output": "'plain'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "it's"
+        ],
+        "output": "'it\\'s'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "say \"hi\""
+        ],
+        "output": "'say \\\"hi\\\"'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "back\\slash"
+        ],
+        "output": "'back\\\\slash'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "nul\u0000byte"
+        ],
+        "output": "'nul\\0byte'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "line\nfeed"
+        ],
+        "output": "'line\\nfeed'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "cr\rlf"
+        ],
+        "output": "'cr\\rlf'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "sub\u001achar"
+        ],
+        "output": "'sub\\Zchar'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            ""
+        ],
+        "output": "''"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "\u00e9t\u00e9"
+        ],
+        "output": "'\u00e9t\u00e9'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "%_"
+        ],
+        "output": "'%_'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "tab\tchar"
+        ],
+        "output": "'tab\tchar'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "\\'"
+        ],
+        "output": "'\\\\\\''"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "''"
+        ],
+        "output": "'\\'\\''"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "\\\\"
+        ],
+        "output": "'\\\\\\\\'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "\\0"
+        ],
+        "output": "'\\\\0'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "\\n"
+        ],
+        "output": "'\\\\n'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "a'b\"c\\d\u0000e\nf\rg\u001ah"
+        ],
+        "output": "'a\\'b\\\"c\\\\d\\0e\\nf\\rg\\Zh'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            "0"
+        ],
+        "output": "'0'"
+    },
+    {
+        "method": "quoteValue",
+        "prefix": "bc_",
+        "args": [
+            " "
+        ],
+        "output": "' '"
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user"
+            ]
+        ],
+        "output": [
+            [
+                "{{user}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user AS u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user as u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{user}} u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{%user}} AS u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{%user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "`user` u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "\"user\" \"u\""
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "[user] [u]"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT 1) t"
+            ]
+        ],
+        "output": [
+            [
+                "{{t}}",
+                "{{(SELECT 1)}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "db.user u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{db.user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                " user  u "
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user "
+            ]
+        ],
+        "output": [
+            [
+                "",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                ""
+            ]
+        ],
+        "output": [
+            [
+                "",
+                ""
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "a b c"
+            ]
+        ],
+        "output": [
+            [
+                "{{b c}}",
+                "{{a}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user",
+                "post p"
+            ]
+        ],
+        "output": [
+            [
+                "{{user}}",
+                "{{user}}"
+            ],
+            [
+                "{{p}}",
+                "{{post}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u": "user"
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u": "{{%user}}"
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{%user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "`u`": "`user`"
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "": "user"
+            }
+        ],
+        "output": [
+            [
+                "",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u": "user x"
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user x}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\nu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "\u00e9t\u00e9 e"
+            ]
+        ],
+        "output": [
+            [
+                "{{e}}",
+                "{{\u00e9t\u00e9}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u00a0u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u0085u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\tAS\tu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "0"
+            ]
+        ],
+        "output": [
+            [
+                "0",
+                "0"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u": "0"
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "0"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user AS"
+            ]
+        ],
+        "output": [
+            [
+                "{{AS}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "as u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{as}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2003u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\ufeffu"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\ufeffu}}",
+                "{{user\ufeffu}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u180eu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT 1 FROM x) AS t"
+            ]
+        ],
+        "output": [
+            [
+                "{{t}}",
+                "{{(SELECT 1 FROM x)}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{a b}} c"
+            ]
+        ],
+        "output": [
+            [
+                "{{c}}",
+                "{{a b}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user AS {{u}}"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "\"a b\" c"
+            ]
+        ],
+        "output": [
+            [
+                "{{c}}",
+                "{{a b}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\nAS\nu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "USER As U"
+            ]
+        ],
+        "output": [
+            [
+                "{{U}}",
+                "{{USER}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                " "
+            ]
+        ],
+        "output": [
+            [
+                "",
+                ""
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            []
+        ],
+        "output": []
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u": "user",
+                "p": "post"
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ],
+            [
+                "{{p}}",
+                "{{post}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user u",
+                "user u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{%user}}"
+            ]
+        ],
+        "output": [
+            [
+                "{{%user}}",
+                "{{%user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "`a` `b` `c`"
+            ]
+        ],
+        "output": [
+            [
+                "{{b c}}",
+                "{{a}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user AS u x"
+            ]
+        ],
+        "output": [
+            [
+                "{{u x}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user, post"
+            ]
+        ],
+        "output": [
+            [
+                "{{post}}",
+                "{{user,}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "'user' 'u'"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u000bu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\fu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u0001u"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u0001u}}",
+                "{{user\u0001u}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2028u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u00a0"
+            ]
+        ],
+        "output": [
+            [
+                "",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "\u00a0user"
+            ]
+        ],
+        "output": [
+            [
+                "{{user}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "[[a]]"
+            ]
+        ],
+        "output": [
+            [
+                "{{a}}",
+                "{{a}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{user}}"
+            ]
+        ],
+        "output": [
+            [
+                "{{user}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u u": "user"
+            }
+        ],
+        "output": [
+            [
+                "{{u u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                {
+                    "$expression": "NOW()"
+                }
+            ]
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "To use Expression in from() method, pass it in array format with alias."
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "e": {
+                    "$expression": "(SELECT 1)"
+                }
+            }
+        ],
+        "output": [
+            [
+                "{{e}}",
+                {
+                    "$expression": "(SELECT 1)"
+                }
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "`e`": {
+                    "$expression": "(SELECT 1)"
+                }
+            }
+        ],
+        "output": [
+            [
+                "{{e}}",
+                {
+                    "$expression": "(SELECT 1)"
+                }
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user",
+                {
+                    "$expression": "NOW()"
+                }
+            ]
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "To use Expression in from() method, pass it in array format with alias."
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "u": "user",
+                "e": {
+                    "$expression": "(SELECT 1)"
+                }
+            }
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ],
+            [
+                "{{e}}",
+                {
+                    "$expression": "(SELECT 1)"
+                }
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "e": 12
+            }
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "Use ExpressionInterface without cast to string as object of tableName"
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                12
+            ]
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "To use Expression in from() method, pass it in array format with alias."
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "e": null
+            }
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "Use ExpressionInterface without cast to string as object of tableName"
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            {
+                "e": true
+            }
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "Use ExpressionInterface without cast to string as object of tableName"
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                [
+                    "user"
+                ]
+            ]
+        ],
+        "error": {
+            "class": "InvalidArgumentException",
+            "message": "To use Expression in from() method, pass it in array format with alias."
+        }
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\tu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\nu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u000bu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\fu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\ru"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u001cu"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u001cu}}",
+                "{{user\u001cu}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u001du"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u001du}}",
+                "{{user\u001du}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u001eu"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u001eu}}",
+                "{{user\u001eu}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u001fu"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u001fu}}",
+                "{{user\u001fu}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u0085u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u00a0u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u1680u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u180eu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2000u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2001u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2002u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2003u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2004u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2005u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2006u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2007u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2008u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2009u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u200au"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u200bu"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u200bu}}",
+                "{{user\u200bu}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2028u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2029u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u202fu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u205fu"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u2060u"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\u2060u}}",
+                "{{user\u2060u}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\u3000u"
+            ]
+        ],
+        "output": [
+            [
+                "{{u}}",
+                "{{user}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "user\ufeffu"
+            ]
+        ],
+        "output": [
+            [
+                "{{user\ufeffu}}",
+                "{{user\ufeffu}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT\n1) t"
+            ]
+        ],
+        "output": [
+            [
+                "{{1) t}}",
+                "{{(SELECT}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT\r1) t"
+            ]
+        ],
+        "output": [
+            [
+                "{{t}}",
+                "{{(SELECT\r1)}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT\u00851) t"
+            ]
+        ],
+        "output": [
+            [
+                "{{t}}",
+                "{{(SELECT\u00851)}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT\u20281) t"
+            ]
+        ],
+        "output": [
+            [
+                "{{t}}",
+                "{{(SELECT\u20281)}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "(SELECT\u20291) t"
+            ]
+        ],
+        "output": [
+            [
+                "{{t}}",
+                "{{(SELECT\u20291)}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{a\nb}} c"
+            ]
+        ],
+        "output": [
+            [
+                "{{b}} c}}",
+                "{{a"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{a\rb}} c"
+            ]
+        ],
+        "output": [
+            [
+                "{{c}}",
+                "{{a\rb}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{a\u0085b}} c"
+            ]
+        ],
+        "output": [
+            [
+                "{{c}}",
+                "{{a\u0085b}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{a\u2028b}} c"
+            ]
+        ],
+        "output": [
+            [
+                "{{c}}",
+                "{{a\u2028b}}"
+            ]
+        ]
+    },
+    {
+        "method": "cleanUpTableNames",
+        "prefix": "bc_",
+        "args": [
+            [
+                "{{a\u2029b}} c"
+            ]
+        ],
+        "output": [
+            [
+                "{{c}}",
+                "{{a\u2029b}}"
+            ]
+        ]
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\nb}}"
+        ],
+        "output": "{{bc_a\nb}}"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\rb}}"
+        ],
+        "output": "bc_a\rb"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\u0085b}}"
+        ],
+        "output": "bc_a\u0085b"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\u2028b}}"
+        ],
+        "output": "bc_a\u2028b"
+    },
+    {
+        "method": "getRawTableName",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\u2029b}}"
+        ],
+        "output": "bc_a\u2029b"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\nb}}.[[c\nd]]"
+        ],
+        "output": "{{%a\nb}}.[[c\nd]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\rb}}.[[c\rd]]"
+        ],
+        "output": "{{%a\rb}}.[[c\rd]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\u0085b}}.[[c\u0085d]]"
+        ],
+        "output": "{{%a\u0085b}}.[[c\u0085d]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\u2028b}}.[[c\u2028d]]"
+        ],
+        "output": "{{%a\u2028b}}.[[c\u2028d]]"
+    },
+    {
+        "method": "quoteSql",
+        "prefix": "bc_",
+        "args": [
+            "{{%a\u2029b}}.[[c\u2029d]]"
+        ],
+        "output": "{{%a\u2029b}}.[[c\u2029d]]"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\n"
+        ],
+        "output": "title\n"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\r"
+        ],
+        "output": "[[title]]\r"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\u0085"
+        ],
+        "output": "[[title]]\u0085"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\u2028"
+        ],
+        "output": "[[title]]\u2028"
+    },
+    {
+        "method": "ensureColumnName",
+        "prefix": "bc_",
+        "args": [
+            "[[title]]\u2029"
+        ],
+        "output": "[[title]]\u2029"
+    }
+]

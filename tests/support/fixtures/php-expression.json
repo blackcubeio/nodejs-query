@@ -1,0 +1,6952 @@
+[
+    {
+        "call": "buildValue",
+        "value": null,
+        "params": [],
+        "output": {
+            "sql": "NULL",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": null,
+        "output": "NULL"
+    },
+    {
+        "call": "buildValue",
+        "value": true,
+        "params": [],
+        "output": {
+            "sql": "TRUE",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": true,
+        "output": "TRUE"
+    },
+    {
+        "call": "buildValue",
+        "value": false,
+        "params": [],
+        "output": {
+            "sql": "FALSE",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": false,
+        "output": "FALSE"
+    },
+    {
+        "call": "buildValue",
+        "value": 0,
+        "params": [],
+        "output": {
+            "sql": "0",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 0,
+        "output": "0"
+    },
+    {
+        "call": "buildValue",
+        "value": 1,
+        "params": [],
+        "output": {
+            "sql": "1",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1,
+        "output": "1"
+    },
+    {
+        "call": "buildValue",
+        "value": -1,
+        "params": [],
+        "output": {
+            "sql": "-1",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": -1,
+        "output": "-1"
+    },
+    {
+        "call": "buildValue",
+        "value": 12,
+        "params": [],
+        "output": {
+            "sql": "12",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 12,
+        "output": "12"
+    },
+    {
+        "call": "buildValue",
+        "value": 2147483648,
+        "params": [],
+        "output": {
+            "sql": "2147483648",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 2147483648,
+        "output": "2147483648"
+    },
+    {
+        "call": "buildValue",
+        "value": 9007199254740991,
+        "params": [],
+        "output": {
+            "sql": "9007199254740991",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 9007199254740991,
+        "output": "9007199254740991"
+    },
+    {
+        "call": "buildValue",
+        "value": -9007199254740991,
+        "params": [],
+        "output": {
+            "sql": "-9007199254740991",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": -9007199254740991,
+        "output": "-9007199254740991"
+    },
+    {
+        "call": "buildValue",
+        "value": 0.5,
+        "params": [],
+        "output": {
+            "sql": "0.5",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 0.5,
+        "output": "0.5"
+    },
+    {
+        "call": "buildValue",
+        "value": -0.5,
+        "params": [],
+        "output": {
+            "sql": "-0.5",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": -0.5,
+        "output": "-0.5"
+    },
+    {
+        "call": "buildValue",
+        "value": 0.3333333333333333,
+        "params": [],
+        "output": {
+            "sql": "0.33333333333333",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 0.3333333333333333,
+        "output": "0.33333333333333"
+    },
+    {
+        "call": "buildValue",
+        "value": 0.6666666666666666,
+        "params": [],
+        "output": {
+            "sql": "0.66666666666667",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 0.6666666666666666,
+        "output": "0.66666666666667"
+    },
+    {
+        "call": "buildValue",
+        "value": 1.5e-5,
+        "params": [],
+        "output": {
+            "sql": "1.5E-5",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1.5e-5,
+        "output": "1.5E-5"
+    },
+    {
+        "call": "buildValue",
+        "value": 1.5e+25,
+        "params": [],
+        "output": {
+            "sql": "1.5E+25",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1.5e+25,
+        "output": "1.5E+25"
+    },
+    {
+        "call": "buildValue",
+        "value": 0.30000000000000004,
+        "params": [],
+        "output": {
+            "sql": "0.3",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 0.30000000000000004,
+        "output": "0.3"
+    },
+    {
+        "call": "buildValue",
+        "value": 123456.789,
+        "params": [],
+        "output": {
+            "sql": "123456.789",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 123456.789,
+        "output": "123456.789"
+    },
+    {
+        "call": "buildValue",
+        "value": 0.0001,
+        "params": [],
+        "output": {
+            "sql": "0.0001",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 0.0001,
+        "output": "0.0001"
+    },
+    {
+        "call": "buildValue",
+        "value": 1.0e-5,
+        "params": [],
+        "output": {
+            "sql": "1.0E-5",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1.0e-5,
+        "output": "1.0E-5"
+    },
+    {
+        "call": "buildValue",
+        "value": 99999999999999.5,
+        "params": [],
+        "output": {
+            "sql": "1.0E+14",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 99999999999999.5,
+        "output": "1.0E+14"
+    },
+    {
+        "call": "buildValue",
+        "value": "",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "",
+        "output": "''"
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "x",
+        "output": "'x'"
+    },
+    {
+        "call": "buildValue",
+        "value": "0",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "0",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "0",
+        "output": "'0'"
+    },
+    {
+        "call": "buildValue",
+        "value": "it's",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "it's",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "it's",
+        "output": "'it\\'s'"
+    },
+    {
+        "call": "buildValue",
+        "value": "a:b",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "a:b",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "a:b",
+        "output": "'a:b'"
+    },
+    {
+        "call": "buildValue",
+        "value": ":qp0",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        ":qp0",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": ":qp0",
+        "output": "':qp0'"
+    },
+    {
+        "call": "buildValue",
+        "value": "\u00e9t\u00e9",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "\u00e9t\u00e9",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "\u00e9t\u00e9",
+        "output": "'\u00e9t\u00e9'"
+    },
+    {
+        "call": "buildValue",
+        "value": "a\nb",
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "a\nb",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": "a\nb",
+        "output": "'a\\nb'"
+    },
+    {
+        "call": "buildValue",
+        "value": [],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [],
+        "output": "'[]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1,
+            2,
+            3
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1,2,3]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1,
+            2,
+            3
+        ],
+        "output": "'[1,2,3]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            "a",
+            "b"
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[\"a\",\"b\"]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            "a",
+            "b"
+        ],
+        "output": "'[\\\"a\\\",\\\"b\\\"]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1,
+            "a",
+            null,
+            true,
+            1.5
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1,\"a\",null,true,1.5]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1,
+            "a",
+            null,
+            true,
+            1.5
+        ],
+        "output": "'[1,\\\"a\\\",null,true,1.5]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            [
+                1,
+                2
+            ],
+            [
+                3
+            ]
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[[1,2],[3]]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            [
+                1,
+                2
+            ],
+            [
+                3
+            ]
+        ],
+        "output": "'[[1,2],[3]]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            "a/b",
+            "\u00e9",
+            "\"",
+            "\\",
+            "a\nb",
+            "\u001f",
+            "",
+            "\u2028"
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[\"a\\/b\",\"\\u00e9\",\"\\\"\",\"\\\\\",\"a\\nb\",\"\\u001f\",\"\",\"\\u2028\"]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            "a/b",
+            "\u00e9",
+            "\"",
+            "\\",
+            "a\nb",
+            "\u001f",
+            "",
+            "\u2028"
+        ],
+        "output": "'[\\\"a\\\\/b\\\",\\\"\\\\u00e9\\\",\\\"\\\\\\\"\\\",\\\"\\\\\\\\\\\",\\\"a\\\\nb\\\",\\\"\\\\u001f\\\",\\\"\\\",\\\"\\\\u2028\\\"]'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "a": 1
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "{\"a\":1}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "a": 1
+        },
+        "output": "'{\\\"a\\\":1}'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "a": 1,
+            "b": "x"
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "{\"a\":1,\"b\":\"x\"}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "a": 1,
+            "b": "x"
+        },
+        "output": "'{\\\"a\\\":1,\\\"b\\\":\\\"x\\\"}'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "a": {
+                "b": [
+                    1,
+                    2
+                ]
+            }
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "{\"a\":{\"b\":[1,2]}}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "a": {
+                "b": [
+                    1,
+                    2
+                ]
+            }
+        },
+        "output": "'{\\\"a\\\":{\\\"b\\\":[1,2]}}'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "k/\u00e9": "v/\u00e9"
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "{\"k\\/\\u00e9\":\"v\\/\\u00e9\"}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "k/\u00e9": "v/\u00e9"
+        },
+        "output": "'{\\\"k\\\\/\\\\u00e9\\\":\\\"v\\\\/\\\\u00e9\\\"}'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "a": null,
+            "b": true,
+            "c": 1.5
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "{\"a\":null,\"b\":true,\"c\":1.5}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "a": null,
+            "b": true,
+            "c": 1.5
+        },
+        "output": "'{\\\"a\\\":null,\\\"b\\\":true,\\\"c\\\":1.5}'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            {
+                "a": 1
+            },
+            {
+                "b": 2
+            }
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[{\"a\":1},{\"b\":2}]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            {
+                "a": 1
+            },
+            {
+                "b": 2
+            }
+        ],
+        "output": "'[{\\\"a\\\":1},{\\\"b\\\":2}]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            "<a href=\"x\">&'</a>"
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[\"<a href=\\\"x\\\">&'<\\/a>\"]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            "<a href=\"x\">&'</a>"
+        ],
+        "output": "'[\\\"<a href=\\\\\\\"x\\\\\\\">&\\'<\\\\/a>\\\"]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            0.1,
+            1.0e+25,
+            1.0e-7,
+            100,
+            0
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[0.1,1.0e+25,1.0e-7,100,0]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            0.1,
+            1.0e+25,
+            1.0e-7,
+            100,
+            0
+        ],
+        "output": "'[0.1,1.0e+25,1.0e-7,100,0]'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "2": "b",
+            "10": "a"
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "{\"2\":\"b\",\"10\":\"a\"}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "2": "b",
+            "10": "a"
+        },
+        "output": "'{\\\"2\\\":\\\"b\\\",\\\"10\\\":\\\"a\\\"}'"
+    },
+    {
+        "call": "buildValue",
+        "value": 10000000000000000,
+        "params": [],
+        "output": {
+            "sql": "10000000000000000",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 10000000000000000,
+        "output": "10000000000000000"
+    },
+    {
+        "call": "buildValue",
+        "value": 1000000000000000000,
+        "params": [],
+        "output": {
+            "sql": "1000000000000000000",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1000000000000000000,
+        "output": "1000000000000000000"
+    },
+    {
+        "call": "buildValue",
+        "value": 9.3e+18,
+        "params": [],
+        "output": {
+            "sql": "9.3E+18",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 9.3e+18,
+        "output": "9.3E+18"
+    },
+    {
+        "call": "buildValue",
+        "value": 1.0e+19,
+        "params": [],
+        "output": {
+            "sql": "1.0E+19",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1.0e+19,
+        "output": "1.0E+19"
+    },
+    {
+        "call": "buildValue",
+        "value": 1.0e+21,
+        "params": [],
+        "output": {
+            "sql": "1.0E+21",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1.0e+21,
+        "output": "1.0E+21"
+    },
+    {
+        "call": "buildValue",
+        "value": -1.0e+19,
+        "params": [],
+        "output": {
+            "sql": "-1.0E+19",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": -1.0e+19,
+        "output": "-1.0E+19"
+    },
+    {
+        "call": "buildValue",
+        "value": 1.5e-7,
+        "params": [],
+        "output": {
+            "sql": "1.5E-7",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": 1.5e-7,
+        "output": "1.5E-7"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            0.1
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[0.1]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            0.1
+        ],
+        "output": "'[0.1]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.5
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.5]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.5
+        ],
+        "output": "'[1.5]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            -1.5
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[-1.5]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            -1.5
+        ],
+        "output": "'[-1.5]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            0.0001
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[0.0001]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            0.0001
+        ],
+        "output": "'[0.0001]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            0.00015
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[0.00015]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            0.00015
+        ],
+        "output": "'[0.00015]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.0e-5
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.0e-5]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.0e-5
+        ],
+        "output": "'[1.0e-5]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.5e-5
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.5e-5]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.5e-5
+        ],
+        "output": "'[1.5e-5]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.0e-7
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.0e-7]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.0e-7
+        ],
+        "output": "'[1.0e-7]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.5e-7
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.5e-7]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.5e-7
+        ],
+        "output": "'[1.5e-7]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            2.5e-10
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[2.5e-10]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            2.5e-10
+        ],
+        "output": "'[2.5e-10]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            5.0e-324
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[5.0e-324]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            5.0e-324
+        ],
+        "output": "'[5.0e-324]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.0e+19
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.0e+19]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.0e+19
+        ],
+        "output": "'[1.0e+19]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            9.3e+18
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[9.3e+18]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            9.3e+18
+        ],
+        "output": "'[9.3e+18]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.0e+21
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.0e+21]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.0e+21
+        ],
+        "output": "'[1.0e+21]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.5e+21
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.5e+21]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.5e+21
+        ],
+        "output": "'[1.5e+21]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.0e+25
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.0e+25]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.0e+25
+        ],
+        "output": "'[1.0e+25]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.5e+25
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.5e+25]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.5e+25
+        ],
+        "output": "'[1.5e+25]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.0e+100
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.0e+100]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.0e+100
+        ],
+        "output": "'[1.0e+100]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.2345678901234567e+30
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.2345678901234567e+30]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.2345678901234567e+30
+        ],
+        "output": "'[1.2345678901234567e+30]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.7976931348623157e+308
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.7976931348623157e+308]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.7976931348623157e+308
+        ],
+        "output": "'[1.7976931348623157e+308]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            123456.789
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[123456.789]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            123456.789
+        ],
+        "output": "'[123456.789]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            0.30000000000000004
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[0.30000000000000004]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            0.30000000000000004
+        ],
+        "output": "'[0.30000000000000004]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1.2345678901234568e+29
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1.2345678901234568e+29]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1.2345678901234568e+29
+        ],
+        "output": "'[1.2345678901234568e+29]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            10000000000000000
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[10000000000000000]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            10000000000000000
+        ],
+        "output": "'[10000000000000000]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1000000000000000000
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[1000000000000000000]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            1000000000000000000
+        ],
+        "output": "'[1000000000000000000]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            0.000123456789
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[0.000123456789]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            0.000123456789
+        ],
+        "output": "'[0.000123456789]'"
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            12345678.12345678
+        ],
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "[12345678.12345678]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": [
+            12345678.12345678
+        ],
+        "output": "'[12345678.12345678]'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$param": [
+                "x",
+                2
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$param": [
+                "x",
+                2
+            ]
+        },
+        "output": "'x'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$param": [
+                12,
+                1
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        12,
+                        1
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$param": [
+                12,
+                1
+            ]
+        },
+        "output": "12"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$param": [
+                null,
+                0
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        null,
+                        0
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$param": [
+                null,
+                0
+            ]
+        },
+        "output": "NULL"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$param": [
+                true,
+                5
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        true,
+                        5
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$param": [
+                true,
+                5
+            ]
+        },
+        "output": "TRUE"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$param": [
+                "abc",
+                3
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": ":qp0",
+            "params": {
+                ":qp0": {
+                    "$param": [
+                        "abc",
+                        3
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$param": [
+                "abc",
+                3
+            ]
+        },
+        "output": "0x616263"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$expression": [
+                "NOW()",
+                []
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "NOW()",
+            "params": []
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$expression": [
+                "NOW()",
+                []
+            ]
+        },
+        "output": "NOW()"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    "a": 1
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                "a": 1
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    "a": 1
+                }
+            ]
+        },
+        "output": "a = 1"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": "x"
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                ":a": "x"
+            }
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": "x"
+                }
+            ]
+        },
+        "output": "a = 'x'"
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "$expression": [
+                "a = ?",
+                [
+                    1
+                ]
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = ?",
+            "params": [
+                1
+            ]
+        }
+    },
+    {
+        "call": "prepareValue",
+        "value": {
+            "$expression": [
+                "a = ?",
+                [
+                    1
+                ]
+            ]
+        },
+        "output": "a = ?"
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": {
+            ":qp0": "taken"
+        },
+        "output": {
+            "sql": ":qp1",
+            "params": {
+                ":qp0": "taken",
+                ":qp1": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": {
+            ":qp1": "taken"
+        },
+        "output": {
+            "sql": ":qp1_0",
+            "params": {
+                ":qp1": "taken",
+                ":qp1_0": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": {
+            ":qp1": "taken",
+            ":qp1_0": "taken"
+        },
+        "output": {
+            "sql": ":qp2",
+            "params": {
+                ":qp1": "taken",
+                ":qp1_0": "taken",
+                ":qp2": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": {
+            ":a": 1,
+            ":b": 2
+        },
+        "output": {
+            "sql": ":qp2",
+            "params": {
+                ":a": 1,
+                ":b": 2,
+                ":qp2": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": {
+            ":qp1": null
+        },
+        "output": {
+            "sql": ":qp1",
+            "params": {
+                ":qp1": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": "x",
+        "params": {
+            "a": 1,
+            ":qp2": 1,
+            ":qp2_0": 1,
+            ":qp2_1": 1
+        },
+        "output": {
+            "sql": ":qp4",
+            "params": {
+                "a": 1,
+                ":qp2": 1,
+                ":qp2_0": 1,
+                ":qp2_1": 1,
+                ":qp4": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": [
+            1,
+            2
+        ],
+        "params": {
+            ":qp0": "taken"
+        },
+        "output": {
+            "sql": ":qp1",
+            "params": {
+                ":qp0": "taken",
+                ":qp1": {
+                    "$param": [
+                        "[1,2]",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildValue",
+        "value": {
+            "a": 1
+        },
+        "params": {
+            ":qp0": "taken"
+        },
+        "output": {
+            "sql": ":qp1",
+            "params": {
+                ":qp0": "taken",
+                ":qp1": {
+                    "$param": [
+                        "{\"a\":1}",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "prepareParam",
+        "value": true,
+        "type": 5,
+        "output": "TRUE"
+    },
+    {
+        "call": "prepareParam",
+        "value": false,
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": 1,
+        "type": 5,
+        "output": "TRUE"
+    },
+    {
+        "call": "prepareParam",
+        "value": 0,
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": "",
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": "0",
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": "a",
+        "type": 5,
+        "output": "TRUE"
+    },
+    {
+        "call": "prepareParam",
+        "value": null,
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": "false",
+        "type": 5,
+        "output": "TRUE"
+    },
+    {
+        "call": "prepareParam",
+        "value": [],
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": [
+            0
+        ],
+        "type": 5,
+        "output": "TRUE"
+    },
+    {
+        "call": "prepareParam",
+        "value": 0,
+        "type": 5,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": 12,
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "12",
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "12abc",
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "abc",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": " 12",
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1e3",
+        "type": 1,
+        "output": "1000"
+    },
+    {
+        "call": "prepareParam",
+        "value": "-7.9",
+        "type": 1,
+        "output": "-7"
+    },
+    {
+        "call": "prepareParam",
+        "value": 3.9,
+        "type": 1,
+        "output": "3"
+    },
+    {
+        "call": "prepareParam",
+        "value": -3.9,
+        "type": 1,
+        "output": "-3"
+    },
+    {
+        "call": "prepareParam",
+        "value": true,
+        "type": 1,
+        "output": "1"
+    },
+    {
+        "call": "prepareParam",
+        "value": false,
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": null,
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "0x1A",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "+5",
+        "type": 1,
+        "output": "5"
+    },
+    {
+        "call": "prepareParam",
+        "value": ".5",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "12 ",
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1e3abc",
+        "type": 1,
+        "output": "1000"
+    },
+    {
+        "call": "prepareParam",
+        "value": "9999999999",
+        "type": 1,
+        "output": "9999999999"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1.9e1",
+        "type": 1,
+        "output": "19"
+    },
+    {
+        "call": "prepareParam",
+        "value": "-0",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "\t12",
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "12.9.9",
+        "type": 1,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": "e3",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1e",
+        "type": 1,
+        "output": "1"
+    },
+    {
+        "call": "prepareParam",
+        "value": 0.5,
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": -0.5,
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "-.5",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1.",
+        "type": 1,
+        "output": "1"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1e+2",
+        "type": 1,
+        "output": "100"
+    },
+    {
+        "call": "prepareParam",
+        "value": "1e-2",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "- 5",
+        "type": 1,
+        "output": "0"
+    },
+    {
+        "call": "prepareParam",
+        "value": "\n5",
+        "type": 1,
+        "output": "5"
+    },
+    {
+        "call": "prepareParam",
+        "value": 1.5,
+        "type": 3,
+        "output": "0x312e35"
+    },
+    {
+        "call": "prepareParam",
+        "value": "abc",
+        "type": 3,
+        "output": "0x616263"
+    },
+    {
+        "call": "prepareParam",
+        "value": "",
+        "type": 3,
+        "output": "0x"
+    },
+    {
+        "call": "prepareParam",
+        "value": "\u00e9t\u00e9",
+        "type": 3,
+        "output": "0xc3a974c3a9"
+    },
+    {
+        "call": "prepareParam",
+        "value": {
+            "$bytes": "00ff10"
+        },
+        "type": 3,
+        "output": "0x00ff10"
+    },
+    {
+        "call": "prepareParam",
+        "value": 12,
+        "type": 3,
+        "output": "0x3132"
+    },
+    {
+        "call": "prepareParam",
+        "value": null,
+        "type": 0,
+        "output": "NULL"
+    },
+    {
+        "call": "prepareParam",
+        "value": "x",
+        "type": 0,
+        "output": "NULL"
+    },
+    {
+        "call": "prepareParam",
+        "value": 12,
+        "type": 0,
+        "output": "NULL"
+    },
+    {
+        "call": "prepareParam",
+        "value": "x",
+        "type": 2,
+        "output": "'x'"
+    },
+    {
+        "call": "prepareParam",
+        "value": 12,
+        "type": 2,
+        "output": "12"
+    },
+    {
+        "call": "prepareParam",
+        "value": 1.5,
+        "type": 2,
+        "output": "1.5"
+    },
+    {
+        "call": "prepareParam",
+        "value": true,
+        "type": 2,
+        "output": "TRUE"
+    },
+    {
+        "call": "prepareParam",
+        "value": false,
+        "type": 2,
+        "output": "FALSE"
+    },
+    {
+        "call": "prepareParam",
+        "value": null,
+        "type": 2,
+        "output": "NULL"
+    },
+    {
+        "call": "prepareParam",
+        "value": "it's",
+        "type": 2,
+        "output": "'it\\'s'"
+    },
+    {
+        "call": "prepareParam",
+        "value": "x",
+        "type": 4,
+        "output": "'x'"
+    },
+    {
+        "call": "prepareParam",
+        "value": 12,
+        "type": 4,
+        "output": "12"
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "NOW()",
+                []
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "NOW()",
+            "params": []
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                ":a": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    "a": 1
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                "a": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": {
+            ":a": 0
+        },
+        "output": {
+            "sql": "a = :a_0",
+            "params": {
+                ":a": 0,
+                ":a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    "a": 1
+                }
+            ]
+        },
+        "params": {
+            ":a": 0
+        },
+        "output": {
+            "sql": "a = :a_0",
+            "params": {
+                ":a": 0,
+                "a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": {
+            "a": 0
+        },
+        "output": {
+            "sql": "a = :a_0",
+            "params": {
+                "a": 0,
+                ":a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    "a": 1
+                }
+            ]
+        },
+        "params": {
+            "a": 0
+        },
+        "output": {
+            "sql": "a = :a_0",
+            "params": {
+                "a": 0,
+                "a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": {
+            ":a": 0,
+            ":a_0": 0
+        },
+        "output": {
+            "sql": "a = :a_1",
+            "params": {
+                ":a": 0,
+                ":a_0": 0,
+                ":a_1": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": {
+            ":a": 0,
+            "a_0": 0,
+            ":a_1": 0
+        },
+        "output": {
+            "sql": "a = :a_2",
+            "params": {
+                ":a": 0,
+                "a_0": 0,
+                ":a_1": 0,
+                ":a_2": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a AND b = :b",
+                {
+                    ":a": 1,
+                    ":b": 2
+                }
+            ]
+        },
+        "params": {
+            ":b": 0
+        },
+        "output": {
+            "sql": "a = :a AND b = :b_0",
+            "params": {
+                ":b": 0,
+                ":a": 1,
+                ":b_0": 2
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a AND b = :ab AND c = ':a'",
+                {
+                    ":a": 1,
+                    ":ab": 2
+                }
+            ]
+        },
+        "params": {
+            ":a": 0
+        },
+        "output": {
+            "sql": "a = :a_0 AND b = :ab AND c = ':a'",
+            "params": {
+                ":a": 0,
+                ":ab": 2,
+                ":a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a AND b = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": {
+            ":a": 0
+        },
+        "output": {
+            "sql": "a = :a_0 AND b = :a",
+            "params": {
+                ":a": 0,
+                ":a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = ? AND b = ?",
+                [
+                    1,
+                    2
+                ]
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = ? AND b = ?",
+            "params": [
+                1,
+                2
+            ]
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = ? AND b = ?",
+                [
+                    1,
+                    2
+                ]
+            ]
+        },
+        "params": {
+            ":x": 0
+        },
+        "output": {
+            "sql": "a = ? AND b = ?",
+            "params": {
+                ":x": 0,
+                "0": 1,
+                "1": 2
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = ? AND b = ?",
+                [
+                    1,
+                    2
+                ]
+            ]
+        },
+        "params": [
+            9
+        ],
+        "output": {
+            "sql": "a = ? AND b = ?",
+            "params": [
+                9,
+                1,
+                2
+            ]
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = NOW()",
+            "params": []
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    "a": {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = NOW()",
+            "params": []
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a AND b = :b",
+                {
+                    ":a": {
+                        "$expression": [
+                            "LOWER(:n)",
+                            {
+                                ":n": "x"
+                            }
+                        ]
+                    },
+                    ":b": 2
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = LOWER(:n) AND b = :b",
+            "params": {
+                ":b": 2,
+                ":n": "x"
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": {
+                        "$expression": [
+                            "LOWER(:n)",
+                            {
+                                ":n": "x"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": {
+            ":n": 0
+        },
+        "output": {
+            "sql": "a = LOWER(:n_0)",
+            "params": {
+                ":n": 0,
+                ":n_0": "x"
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": {
+            ":a": 0
+        },
+        "output": {
+            "sql": "a = NOW()",
+            "params": {
+                ":a": 0
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                ":a": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": {
+            ":a": 0
+        },
+        "output": {
+            "sql": "a = :a_0",
+            "params": {
+                ":a": 0,
+                ":a_0": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": null
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                ":a": null
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a",
+                {
+                    ":a": 1
+                }
+            ]
+        },
+        "params": {
+            ":a": null
+        },
+        "output": {
+            "sql": "a = :a",
+            "params": {
+                ":a": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a IN (:a, :b)",
+                {
+                    ":a": {
+                        "$expression": [
+                            "1",
+                            []
+                        ]
+                    },
+                    ":b": {
+                        "$expression": [
+                            "2",
+                            []
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": "a IN (1, 2)",
+            "params": []
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$expression": [
+                "a = :a AND b = :b",
+                {
+                    ":a": 1,
+                    ":b": {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                }
+            ]
+        },
+        "params": {
+            ":a": 0,
+            ":b": 0
+        },
+        "output": {
+            "sql": "a = :a_0 AND b = NOW()",
+            "params": {
+                ":a": 0,
+                ":b": 0,
+                ":a_0": 1
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$param": [
+                "x",
+                2
+            ]
+        },
+        "params": [],
+        "output": {
+            "sql": ":pv0",
+            "params": {
+                ":pv0": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$param": [
+                "x",
+                2
+            ]
+        },
+        "params": {
+            ":pv0": 0
+        },
+        "output": {
+            "sql": ":pv1",
+            "params": {
+                ":pv0": 0,
+                ":pv1": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "buildExpression",
+        "value": {
+            "$param": [
+                "x",
+                2
+            ]
+        },
+        "params": {
+            ":a": 0,
+            ":pv1": 0,
+            ":pv1_0": 0
+        },
+        "output": {
+            "sql": ":pv3",
+            "params": {
+                ":a": 0,
+                ":pv1": 0,
+                ":pv1_0": 0,
+                ":pv3": {
+                    "$param": [
+                        "x",
+                        2
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :a",
+        "output": [
+            [
+                ":a",
+                4
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a",
+        "replacements": [],
+        "output": "a = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :a AND b = :b",
+        "output": [
+            [
+                ":a",
+                4
+            ],
+            [
+                ":b",
+                15
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 1 AND b = :b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 1 AND b = :b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 1 AND b = 2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = LONGER(:b) AND b = 2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 1 AND b = 2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :a AND b = :b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a =  AND b = :b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :a AND b = :b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :b",
+        "replacements": [],
+        "output": "a = :a AND b = :b"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :a AND b = :ab",
+        "output": [
+            [
+                ":a",
+                4
+            ],
+            [
+                ":ab",
+                15
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 1 AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 1 AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 1 AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = LONGER(:b) AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 1 AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :a AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a =  AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :a AND b = :ab"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a AND b = :ab",
+        "replacements": [],
+        "output": "a = :a AND b = :ab"
+    },
+    {
+        "call": "placeholders",
+        "sql": ":a",
+        "output": [
+            [
+                ":a",
+                0
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": [
+            "1"
+        ],
+        "output": ":a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a",
+        "replacements": [],
+        "output": ":a"
+    },
+    {
+        "call": "placeholders",
+        "sql": ":a ",
+        "output": [
+            [
+                ":a",
+                0
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "1 "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "1 "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "1 "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "LONGER(:b) "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "1 "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":a "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": {
+            ":a": ""
+        },
+        "output": " "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": [
+            "1"
+        ],
+        "output": ":a "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a ",
+        "replacements": [],
+        "output": ":a "
+    },
+    {
+        "call": "placeholders",
+        "sql": " :a",
+        "output": [
+            [
+                ":a",
+                1
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": " 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": " 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": " 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": " LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": " 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": " :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": " "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": [
+            "1"
+        ],
+        "output": " :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": " :a",
+        "replacements": [],
+        "output": " :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :a_1 AND b = :a",
+        "output": [
+            [
+                ":a_1",
+                4
+            ],
+            [
+                ":a",
+                17
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = :a_1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = :a_1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = :a_1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = :a_1 AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = :a_1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :a_1 AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :a_1 AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :a_1 AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a_1 AND b = :a",
+        "replacements": [],
+        "output": "a = :a_1 AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = ':a' AND b = :a",
+        "output": [
+            [
+                ":a",
+                17
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = ':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = ':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = ':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = ':a' AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = ':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = ':a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = ':a' AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = ':a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ':a' AND b = :a",
+        "replacements": [],
+        "output": "a = ':a' AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = \":a\" AND b = :a",
+        "output": [
+            [
+                ":a",
+                17
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = \":a\" AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = \":a\" AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = \":a\" AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = \":a\" AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = \":a\" AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = \":a\" AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = \":a\" AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = \":a\" AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = \":a\" AND b = :a",
+        "replacements": [],
+        "output": "a = \":a\" AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = `:a` AND b = :a",
+        "output": [
+            [
+                ":a",
+                17
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = `:a` AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = `:a` AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = `:a` AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = `:a` AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = `:a` AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = `:a` AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = `:a` AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = `:a` AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = `:a` AND b = :a",
+        "replacements": [],
+        "output": "a = `:a` AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "output": [
+            [
+                ":a",
+                23
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 'it\\'s :a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 'it\\'s :a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 'it\\'s :a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = 'it\\'s :a' AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 'it\\'s :a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = 'it\\'s :a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = 'it\\'s :a' AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = 'it\\'s :a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'it\\'s :a' AND b = :a",
+        "replacements": [],
+        "output": "a = 'it\\'s :a' AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "output": [
+            [
+                ":a",
+                20
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 'x'':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 'x'':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 'x'':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = 'x'':a' AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 'x'':a' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = 'x'':a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = 'x'':a' AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = 'x'':a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x'':a' AND b = :a",
+        "replacements": [],
+        "output": "a = 'x'':a' AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "-- :a\nb = :a",
+        "output": [
+            [
+                ":a",
+                10
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "-- :a\nb = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "-- :a\nb = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "-- :a\nb = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "-- :a\nb = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "-- :a\nb = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "-- :a\nb = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "-- :a\nb = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "-- :a\nb = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a\nb = :a",
+        "replacements": [],
+        "output": "-- :a\nb = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "-- :a",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "-- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "-- :a",
+        "replacements": [],
+        "output": "-- :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a - :a",
+        "output": [
+            [
+                ":a",
+                4
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a - 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a - 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a - 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a - LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a - 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a - :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a - "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a - :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a - :a",
+        "replacements": [],
+        "output": "a - :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a -- b :a",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a -- b :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a -- b :a",
+        "replacements": [],
+        "output": "a -- b :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "/* :a */ b = :a",
+        "output": [
+            [
+                ":a",
+                13
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "/* :a */ b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "/* :a */ b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "/* :a */ b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "/* :a */ b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "/* :a */ b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "/* :a */ b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "/* :a */ b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "/* :a */ b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/* :a */ b = :a",
+        "replacements": [],
+        "output": "/* :a */ b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a / :a",
+        "output": [
+            [
+                ":a",
+                4
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a / 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a / 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a / 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a / LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a / 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a / :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a / "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a / :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a / :a",
+        "replacements": [],
+        "output": "a / :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a::int = :a",
+        "output": [
+            [
+                ":a",
+                9
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a::int = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a::int = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a::int = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a::int = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a::int = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a::int = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a::int = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a::int = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a::int = :a",
+        "replacements": [],
+        "output": "a::int = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = ::a",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = ::a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = ::a",
+        "replacements": [],
+        "output": "a = ::a"
+    },
+    {
+        "call": "placeholders",
+        "sql": ":: :a",
+        "output": [
+            [
+                ":a",
+                3
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": ":: 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": ":: 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": ":: 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": ":: LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": ":: 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":: :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": ":: "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": [
+            "1"
+        ],
+        "output": ":: :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":: :a",
+        "replacements": [],
+        "output": ":: :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :1 AND b = :a",
+        "output": [
+            [
+                ":1",
+                4
+            ],
+            [
+                ":a",
+                15
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = :1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = :1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = :1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = :1 AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = :1 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :1 AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :1 AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :1 AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :1 AND b = :a",
+        "replacements": [],
+        "output": "a = :1 AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :_a",
+        "output": [
+            [
+                ":_a",
+                4
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :_a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :_a",
+        "replacements": [],
+        "output": "a = :_a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :a.b",
+        "output": [
+            [
+                ":a",
+                4
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 1.b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 1.b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 1.b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = LONGER(:b).b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 1.b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :a.b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = .b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :a.b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a.b",
+        "replacements": [],
+        "output": "a = :a.b"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "output": [
+            [
+                ":a",
+                16
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = :\u00e9 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = :\u00e9 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = :\u00e9 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = :\u00e9 AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = :\u00e9 AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :\u00e9 AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :\u00e9 AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :\u00e9 AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :\u00e9 AND b = :a",
+        "replacements": [],
+        "output": "a = :\u00e9 AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "\u00e9 = :a",
+        "output": [
+            [
+                ":a",
+                5
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "\u00e9 = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "\u00e9 = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "\u00e9 = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "\u00e9 = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "\u00e9 = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "\u00e9 = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "\u00e9 = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "\u00e9 = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "\u00e9 = :a",
+        "replacements": [],
+        "output": "\u00e9 = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :a:b",
+        "output": [
+            [
+                ":a",
+                4
+            ],
+            [
+                ":b",
+                6
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 1:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 1:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 12"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = LONGER(:b)2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 12"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :a:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :a:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :a:b",
+        "replacements": [],
+        "output": "a = :a:b"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a=:a,b=:b;",
+        "output": [
+            [
+                ":a",
+                2
+            ],
+            [
+                ":b",
+                7
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a=1,b=:b;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a=1,b=:b;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a=1,b=2;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a=LONGER(:b),b=2;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a=1,b=2;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a=:a,b=:b;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a=,b=:b;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": [
+            "1"
+        ],
+        "output": "a=:a,b=:b;"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a=:a,b=:b;",
+        "replacements": [],
+        "output": "a=:a,b=:b;"
+    },
+    {
+        "call": "placeholders",
+        "sql": "",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            "a": "1"
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": {
+            ":a": ""
+        },
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": [
+            "1"
+        ],
+        "output": ""
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "",
+        "replacements": [],
+        "output": ""
+    },
+    {
+        "call": "placeholders",
+        "sql": ":",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            "a": "1"
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": {
+            ":a": ""
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": [
+            "1"
+        ],
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":",
+        "replacements": [],
+        "output": ":"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a:",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": [
+            "1"
+        ],
+        "output": "a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a:",
+        "replacements": [],
+        "output": "a:"
+    },
+    {
+        "call": "placeholders",
+        "sql": ":a:",
+        "output": [
+            [
+                ":a",
+                0
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "1:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "1:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "1:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "LONGER(:b):"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "1:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": {
+            ":a": ""
+        },
+        "output": ":"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": [
+            "1"
+        ],
+        "output": ":a:"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:",
+        "replacements": [],
+        "output": ":a:"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = 'x\\",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\",
+        "replacements": [],
+        "output": "a = 'x\\"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = 'unterminated :a",
+        "output": []
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'unterminated :a",
+        "replacements": [],
+        "output": "a = 'unterminated :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "output": [
+            [
+                ":a",
+                8
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = 'x\\\n1' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = 'x\\\n1' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = 'x\\\n1' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = 'x\\\nLONGER(:b)' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = 'x\\\n1' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = 'x\\\n:a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = 'x\\\n' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = 'x\\\n:a' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = 'x\\\n:a' AND b = :a",
+        "replacements": [],
+        "output": "a = 'x\\\n:a' AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "output": [
+            [
+                ":a",
+                18
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = '\u00e9\\\u00e9:a' AND "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = '\u00e9\\\u00e9:a' AND :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\u00e9\\\u00e9:a' AND :a",
+        "replacements": [],
+        "output": "a = '\u00e9\\\u00e9:a' AND :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "output": [
+            [
+                ":a",
+                7
+            ],
+            [
+                ":b",
+                14
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "x /*a*/1/*b*/:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "x /*a*/1/*b*/:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "x /*a*/1/*b*/2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "x /*a*/LONGER(:b)/*b*/2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "x /*a*/1/*b*/2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "x /*a*/:a/*b*/:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "x /*a*//*b*/:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": [
+            "1"
+        ],
+        "output": "x /*a*/:a/*b*/:b"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "x /*a*/:a/*b*/:b",
+        "replacements": [],
+        "output": "x /*a*/:a/*b*/:b"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :A AND b = :a",
+        "output": [
+            [
+                ":A",
+                4
+            ],
+            [
+                ":a",
+                15
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = :A AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = :A AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = :A AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = :A AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = :A AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = :A AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :A AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :A AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :A AND b = :a",
+        "replacements": [],
+        "output": "a = :A AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": ":a:a",
+        "output": [
+            [
+                ":a",
+                0
+            ],
+            [
+                ":a",
+                2
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "1:a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "1:a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "1:a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "LONGER(:b):a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "1:a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":a:a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": ":a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": [
+            "1"
+        ],
+        "output": ":a:a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a:a",
+        "replacements": [],
+        "output": ":a:a"
+    },
+    {
+        "call": "placeholders",
+        "sql": ":a :a :a",
+        "output": [
+            [
+                ":a",
+                0
+            ],
+            [
+                ":a",
+                3
+            ],
+            [
+                ":a",
+                6
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "1 :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "1 :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "1 :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "LONGER(:b) :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "1 :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": ":a :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": " :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": [
+            "1"
+        ],
+        "output": ":a :a :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": ":a :a :a",
+        "replacements": [],
+        "output": ":a :a :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "output": [
+            [
+                ":qp0",
+                4
+            ],
+            [
+                ":qp1",
+                32
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = 'x' AND b = ':qp0' AND c = 2"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = :qp0 AND b = ':qp0' AND c = :qp1",
+        "replacements": [],
+        "output": "a = :qp0 AND b = ':qp0' AND c = :qp1"
+    },
+    {
+        "call": "placeholders",
+        "sql": "- :a",
+        "output": [
+            [
+                ":a",
+                2
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "- 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "- 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "- 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "- LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "- 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "- "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "- :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "- :a",
+        "replacements": [],
+        "output": "- :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "/ :a",
+        "output": [
+            [
+                ":a",
+                2
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "/ 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "/ 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "/ 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "/ LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "/ 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "/ :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "/ "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "/ :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "/ :a",
+        "replacements": [],
+        "output": "/ :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = '' AND b = :a",
+        "output": [
+            [
+                ":a",
+                15
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = '' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = '' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = '' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = '' AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = '' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = '' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = '' AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = '' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '' AND b = :a",
+        "replacements": [],
+        "output": "a = '' AND b = :a"
+    },
+    {
+        "call": "placeholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "output": [
+            [
+                ":a",
+                17
+            ]
+        ]
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            ":a": "1"
+        },
+        "output": "a = '\\\\' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            "a": "1"
+        },
+        "output": "a = '\\\\' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            ":a": "1",
+            ":b": "2"
+        },
+        "output": "a = '\\\\' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            ":a": "LONGER(:b)",
+            ":b": "2"
+        },
+        "output": "a = '\\\\' AND b = LONGER(:b)"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            ":b": "2",
+            ":a": "1"
+        },
+        "output": "a = '\\\\' AND b = 1"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            ":qp0": "'x'",
+            ":qp1": "2"
+        },
+        "output": "a = '\\\\' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": {
+            ":a": ""
+        },
+        "output": "a = '\\\\' AND b = "
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": [
+            "1"
+        ],
+        "output": "a = '\\\\' AND b = :a"
+    },
+    {
+        "call": "replacePlaceholders",
+        "sql": "a = '\\\\' AND b = :a",
+        "replacements": [],
+        "output": "a = '\\\\' AND b = :a"
+    }
+]

@@ -1,0 +1,5078 @@
+{
+    "exists": "SELECT EXISTS(SELECT 1) AS `0`",
+    "queries": [
+        {
+            "calls": [],
+            "output": {
+                "sql": "SELECT *",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id, name"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, `name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        "id",
+                        "name"
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, `name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "u.id"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `u`.`id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id AS i"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` AS `i` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id i"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` AS `i` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id as i"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` AS `i` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "u.id AS uid, u.name n"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `u`.`id` AS `uid`, `u`.`name` AS `n` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "COUNT(*)"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT COUNT(*) FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "COUNT(*) AS c"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT COUNT(*) AS `c` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "SUM(a) total"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT SUM(a) AS `total` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "c": "COUNT(*)"
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT COUNT(*) AS `c` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "total": {
+                            "$expression": [
+                                "SUM(a)",
+                                []
+                            ]
+                        }
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT SUM(a) AS `total` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        {
+                            "$expression": [
+                                "COUNT(*)",
+                                []
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT COUNT(*) FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "$expression": [
+                            "COUNT(*) AS c",
+                            []
+                        ]
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT COUNT(*) AS c FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT (SELECT `id` FROM `user`) FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "sub": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT (SELECT `id` FROM `user`) AS `sub` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "sub": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        },
+                        "n": "name"
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT (SELECT `id` FROM `user` WHERE `status` = :qp0) AS `sub`, `name` AS `n` FROM `user`",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "a.*"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `a`.* FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "*"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id, id"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        "id",
+                        {
+                            "n": "name"
+                        }
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, `name` AS `n` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    1
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT 1 FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    true
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT TRUE FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    1.5
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT 1.5 FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        1,
+                        "id"
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT 1, `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "MAX(a) 1"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT MAX(a) 1 FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "a b.c"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `a b`.`c` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "{{%t}}.[[a]]"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT {{%t}}.[[a]] FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "{{%t}}.[[a]] AS x"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT {{%t}}.[[a]] AS `x` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "a  AS  b"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `a` AS `b` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    " id , name "
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, `name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "a-b c_d"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `a-b` AS `c_d` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id\tAS\ti"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` AS `i` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "i": "id",
+                        "u.name": "u.name"
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` AS `i`, `u`.`name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "id": "id"
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    ""
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    []
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id",
+                    "SQL_CALC_FOUND_ROWS"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT SQL_CALC_FOUND_ROWS `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "distinct"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT DISTINCT `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "distinct"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT DISTINCT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "distinct",
+                    false
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "addSelect",
+                    "name"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, `name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "addSelect",
+                    "name"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "addSelect",
+                    "id"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "addSelect",
+                    {
+                        "n": "name"
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, `name` AS `n` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "addSelect",
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                ],
+                [
+                    "addSelect",
+                    [
+                        {
+                            "$expression": [
+                                "1",
+                                []
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, NOW(), 1 FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "a": "x"
+                    }
+                ],
+                [
+                    "addSelect",
+                    {
+                        "a": "y"
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `y` AS `a` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "addSelect",
+                    "COUNT(*) c, name"
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, COUNT(*) AS `c`, `name` FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        "id",
+                        {
+                            "$param": [
+                                "x",
+                                2
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id`, :qp0 FROM `user`",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "v": {
+                            "$param": [
+                                "x",
+                                2
+                            ]
+                        }
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT :qp0 AS `v` FROM `user`",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    {
+                        "$expression": [
+                            "LOWER(:n)",
+                            {
+                                ":n": "x"
+                            }
+                        ]
+                    }
+                ],
+                [
+                    "from",
+                    "user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT LOWER(:n) FROM `user`",
+                "params": {
+                    ":n": "x"
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user u"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user AS u"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user as u"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    [
+                        "user",
+                        "post"
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`, `post`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user, post p"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`, `post` `p`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "u": "user"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "u": "{{%user}}"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM {{%user}} `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "{{%user}}"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM {{%user}}",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "{{%user}} u"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM {{%user}} `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "db.user"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `db`.`user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "db.user u"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `db`.`user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "s": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM (SELECT `id` FROM `user`) `s`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "s": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM (SELECT `id` FROM `user` WHERE `status` = :qp0) `s`",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM NOW()",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "e": {
+                            "$expression": [
+                                "(SELECT 1)",
+                                []
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM (SELECT 1) `e`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "(SELECT 1) t"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM (SELECT 1) t",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "t": "(SELECT 1)"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM (SELECT 1) `t`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    [
+                        "user u",
+                        {
+                            "p": "post"
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`, `post` `p`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    [
+                        {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM (SELECT `id` FROM `user`) `0`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "u": "user",
+                        "p": "post"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`, `post` `p`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT *",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "SELECT *",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user  u"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "`user` `u`"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `u`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "from",
+                    "post"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `post`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    {
+                        "my alias": "user"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` `my alias`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user u extra"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user u` `extra`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    "p.userId = user.id"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON p.userId = user.id",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "p": "post"
+                    },
+                    {
+                        "p.userId": "user.id"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON `p`.`userId` = `user`.`id`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "p": "{{%post}}"
+                    },
+                    {
+                        "p.userId": "user.id",
+                        "p.active": 1,
+                        "p.deletedAt": null
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN {{%post}} `p` ON (`p`.`userId` = `user`.`id`) AND (`p`.`active` = 1) AND (`p`.`deletedAt` IS NULL)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "leftJoin",
+                    "post",
+                    [
+                        "and",
+                        "post.userId = user.id",
+                        {
+                            "post.active": true
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LEFT JOIN `post` ON (post.userId = user.id) AND (`post`.`active` = TRUE)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "rightJoin",
+                    "post p",
+                    "p.userId = user.id"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` RIGHT JOIN `post` `p` ON p.userId = user.id",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "join",
+                    "CROSS JOIN",
+                    "post"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` CROSS JOIN `post`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    "p.a = :a",
+                    {
+                        ":a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON p.a = :a",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "s": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    },
+                    "s.id = user.id"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN (SELECT `id` FROM `user` WHERE `status` = :qp0) `s` ON s.id = user.id",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "s": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "s.id": "user.id"
+                    }
+                ],
+                [
+                    "where",
+                    {
+                        "user.name": "y"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN (SELECT `id` FROM `user` WHERE `status` = :qp0) `s` ON `s`.`id` = `user`.`id` WHERE `user`.`name` = :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    {
+                        "p.userId": "user.id"
+                    }
+                ],
+                [
+                    "leftJoin",
+                    "tag t",
+                    "t.postId = p.id"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON `p`.`userId` = `user`.`id` LEFT JOIN `tag` `t` ON t.postId = p.id",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    {
+                        "p.type": [
+                            "a",
+                            "b"
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON `p`.`type` IN (:qp0, :qp1)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "a",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "b",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    {
+                        "p.userId": {
+                            "$expression": [
+                                "user.id + 1",
+                                []
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON `p`.`userId` = user.id + 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    [
+                        "=",
+                        "p.userId",
+                        "x"
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON `p`.`userId` = :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    },
+                    "a = b"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN NOW() ON a = b",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    [
+                        "post p"
+                    ],
+                    "a = b"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON a = b",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    "post p",
+                    {
+                        "$expression": [
+                            "p.a = :v",
+                            {
+                                ":v": 2
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p` ON p.a = :v",
+                "params": {
+                    ":v": 2
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "p": "post"
+                    },
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` INNER JOIN `post` `p`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = 1"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "andWhere",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "andWhere",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": "x"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`a` = 1) AND (`b` = :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "andWhere",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": "x"
+                    }
+                ],
+                [
+                    "andWhere",
+                    [
+                        ">",
+                        "c",
+                        2
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`a` = 1) AND (`b` = :qp0) AND (`c` > 2)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": 2
+                    }
+                ],
+                [
+                    "orWhere",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE ((`a` = 1) AND (`b` = 2)) OR (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "orWhere",
+                    {
+                        "b": 2
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE ((`a` = 1) OR (`b` = 2)) AND (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orWhere",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orWhere",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "orWhere",
+                    {
+                        "b": 2
+                    }
+                ],
+                [
+                    "orWhere",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE ((`a` = 1) OR (`b` = 2)) OR (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "and",
+                        {
+                            "a": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ]
+                ],
+                [
+                    "andWhere",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`a` = 1) AND (`b` = 2) AND (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "AND",
+                        {
+                            "a": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ]
+                ],
+                [
+                    "andWhere",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`a` = 1) AND (`b` = 2) AND (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "or",
+                        {
+                            "a": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ]
+                ],
+                [
+                    "andWhere",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE ((`a` = 1) OR (`b` = 2)) AND (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a",
+                    {
+                        ":a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a",
+                    {
+                        ":a": "x"
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": "y"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (a = :a) AND (`b` = :qp1)",
+                "params": {
+                    ":a": "x",
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": "y"
+                    }
+                ],
+                [
+                    "andWhere",
+                    "a = :a",
+                    {
+                        ":a": "x"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`b` = :qp1) AND (a = :a)",
+                "params": {
+                    ":a": "x",
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a AND b = :b",
+                    {
+                        ":a": 1,
+                        ":b": {
+                            "$expression": [
+                                "NOW()",
+                                []
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a AND b = NOW()",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "where",
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "error": {
+                "class": "LogicException",
+                "message": "The `where` condition was set earlier. Use the `setWhere()`, `andWhere()` or `orWhere()` method."
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    null
+                ],
+                [
+                    "where",
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `b` = 2",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "setWhere",
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `b` = 2",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "setWhere",
+                    null
+                ],
+                [
+                    "where",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `c` = 3",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` IN (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "in",
+                        "a",
+                        {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": "y"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`a` IN (SELECT `id` FROM `user` WHERE `status` = :qp0)) AND (`b` = :qp1)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "exists",
+                        {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE EXISTS (SELECT `id` FROM `user` WHERE `status` = :qp0)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "not exists",
+                        {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE NOT EXISTS (SELECT `id` FROM `user`)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": "x"
+                    }
+                ],
+                [
+                    "andWhere",
+                    [
+                        "not",
+                        [
+                            "in",
+                            "b",
+                            {
+                                "$query": [
+                                    [
+                                        "select",
+                                        "id"
+                                    ],
+                                    [
+                                        "from",
+                                        "user"
+                                    ],
+                                    [
+                                        "where",
+                                        {
+                                            "status": "x"
+                                        }
+                                    ]
+                                ]
+                            }
+                        ]
+                    ]
+                ],
+                [
+                    "andWhere",
+                    {
+                        "c": "z"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE (`a` = :qp0) AND (`b` NOT IN (SELECT `id` FROM `user` WHERE `status` = :qp1)) AND (`c` = :qp2)",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp2": {
+                        "$param": [
+                            "z",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    [
+                        "like",
+                        "path",
+                        "blog/%",
+                        {
+                            "escape": false
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `path` LIKE :qp0",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "%blog/%%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "0"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE 0",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "andWhere",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "andWhere",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "andWhere",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a, b"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a`, `b`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    [
+                        "a",
+                        "b"
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a`, `b`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY NOW()",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "DATE(a)"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY DATE(a)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    [
+                        "t.a",
+                        {
+                            "$expression": [
+                                "YEAR(b)",
+                                []
+                            ]
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `t`.`a`, YEAR(b)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "having",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a` HAVING `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "having",
+                    "COUNT(*) > :n",
+                    {
+                        ":n": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a` HAVING COUNT(*) > :n",
+                "params": {
+                    ":n": 2
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "andHaving",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "andHaving",
+                    {
+                        "b": 2
+                    }
+                ],
+                [
+                    "andHaving",
+                    {
+                        "c": 3
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a` HAVING (`a` = 1) AND (`b` = 2) AND (`c` = 3)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "having",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "orHaving",
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a` HAVING (`a` = 1) OR (`b` = 2)",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "having",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "having",
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "error": {
+                "class": "LogicException",
+                "message": "The `having` condition was set earlier. Use the `setHaving()`, `andHaving()` or `orHaving()` method."
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "having",
+                    {
+                        "a": 1
+                    }
+                ],
+                [
+                    "setHaving",
+                    {
+                        "b": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` GROUP BY `a` HAVING `b` = 2",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "having",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` HAVING `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orHaving",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` HAVING `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "w": "x"
+                    }
+                ],
+                [
+                    "groupBy",
+                    "a"
+                ],
+                [
+                    "having",
+                    {
+                        "h": "y"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `w` = :qp0 GROUP BY `a` HAVING `h` = :qp1",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a DESC"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a ASC, b DESC"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a`, `b` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a desc"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    {
+                        "a": "DESC",
+                        "b": "ASC"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` DESC, `b`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    {
+                        "a": "ASC"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY NOW()",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    [
+                        {
+                            "$expression": [
+                                "RAND()",
+                                []
+                            ]
+                        },
+                        {
+                            "$expression": [
+                                "a DESC",
+                                []
+                            ]
+                        }
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY RAND(), a DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "t.a desc"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `t`.`a` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a DESC, a ASC"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    ""
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "RAND()"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY RAND()",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    " a  DESC , b "
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` DESC, `b`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "{{%t}}.[[a]] DESC"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY {{%t}}.[[a]] DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a"
+                ],
+                [
+                    "addOrderBy",
+                    "b DESC"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a`, `b` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "addOrderBy",
+                    "b DESC"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `b` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a"
+                ],
+                [
+                    "addOrderBy",
+                    {
+                        "a": "DESC"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` DESC",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a"
+                ],
+                [
+                    "orderBy",
+                    "b"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `b`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    {
+                        "a": "DESC"
+                    }
+                ],
+                [
+                    "addOrderBy",
+                    {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` DESC, NOW()",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a DESC b"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a DESC b`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    {
+                        "$expression": [
+                            "FIELD(a, :x, :y)",
+                            {
+                                ":x": "p",
+                                ":y": "q"
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY FIELD(a, :x, :y)",
+                "params": {
+                    ":x": "p",
+                    ":y": "q"
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    10
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    10
+                ],
+                [
+                    "offset",
+                    5
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10 OFFSET 5",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "offset",
+                    5
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 5, 18446744073709551615",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    0
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 0",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "offset",
+                    0
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    10
+                ],
+                [
+                    "offset",
+                    0
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    -1
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    -1
+                ],
+                [
+                    "offset",
+                    5
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 5, 18446744073709551615",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    10
+                ],
+                [
+                    "offset",
+                    -5
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    {
+                        "$expression": [
+                            "10",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    {
+                        "$expression": [
+                            "1 + 1",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "offset",
+                    {
+                        "$expression": [
+                            "5",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 5, 18446744073709551615",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    10
+                ],
+                [
+                    "offset",
+                    {
+                        "$expression": [
+                            "2",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10 OFFSET 2",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    {
+                        "$expression": [
+                            "10",
+                            []
+                        ]
+                    }
+                ],
+                [
+                    "offset",
+                    {
+                        "$expression": [
+                            "0",
+                            []
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 10",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a"
+                ],
+                [
+                    "limit",
+                    1
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` ORDER BY `a` LIMIT 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    1
+                ],
+                [
+                    "offset",
+                    null
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "limit",
+                    9007199254740991
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` LIMIT 9007199254740991",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user`) UNION ( SELECT `id` FROM `user` )",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ]
+                        ]
+                    },
+                    true
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user`) UNION ALL ( SELECT `id` FROM `user` )",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "union",
+                    "SELECT 1"
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user`) UNION ( SELECT 1 )",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ]
+                        ]
+                    }
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ],
+                            [
+                                "where",
+                                {
+                                    "status": "x"
+                                }
+                            ]
+                        ]
+                    },
+                    true
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user`) UNION ( SELECT `id` FROM `user` ) UNION ALL ( SELECT `id` FROM `user` WHERE `status` = :qp0 )",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": "x"
+                    }
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ],
+                            [
+                                "where",
+                                {
+                                    "status": "x"
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user` WHERE `a` = :qp0) UNION ( SELECT `id` FROM `user` WHERE `status` = :qp1 )",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "orderBy",
+                    "a"
+                ],
+                [
+                    "limit",
+                    1
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user` ORDER BY `a` LIMIT 1) UNION ( SELECT `id` FROM `user` )",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "from",
+                                "post"
+                            ],
+                            [
+                                "where",
+                                "b = :b",
+                                {
+                                    ":b": 2
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user` WHERE a = :a) UNION ( SELECT * FROM `post` WHERE b = :b )",
+                "params": {
+                    ":a": 1,
+                    ":b": 2
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "from",
+                                "post"
+                            ],
+                            [
+                                "union",
+                                {
+                                    "$query": [
+                                        [
+                                            "select",
+                                            "id"
+                                        ],
+                                        [
+                                            "from",
+                                            "user"
+                                        ]
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT * FROM `user`) UNION ( (SELECT * FROM `post`) UNION ( SELECT `id` FROM `user` ) )",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "where",
+                    "a = :a"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "addParams",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "addParams",
+                    {
+                        ":b": 2
+                    }
+                ],
+                [
+                    "where",
+                    "a = :a AND b = :b"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a AND b = :b",
+                "params": {
+                    ":a": 1,
+                    ":b": 2
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "addParams",
+                    {
+                        ":a": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": {
+                    ":a": 2
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    [
+                        1,
+                        2
+                    ]
+                ],
+                [
+                    "where",
+                    "a = ? AND b = ?"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = ? AND b = ?",
+                "params": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    [
+                        1
+                    ]
+                ],
+                [
+                    "addParams",
+                    [
+                        2
+                    ]
+                ],
+                [
+                    "where",
+                    "a = ? AND b = ?"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = ? AND b = ?",
+                "params": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "addParams",
+                    []
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "params",
+                    {
+                        ":b": 2
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": {
+                    ":b": 2
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "where",
+                    {
+                        "b": "x"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `b` = :qp1",
+                "params": {
+                    ":a": 1,
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": {
+                            "$expression": [
+                                "NOW()",
+                                []
+                            ]
+                        }
+                    }
+                ],
+                [
+                    "where",
+                    "a = :a"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = NOW()",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": {
+                            "$expression": [
+                                "NOW()",
+                                []
+                            ]
+                        }
+                    }
+                ],
+                [
+                    "where",
+                    {
+                        "b": "x"
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `b` = :qp1",
+                "params": {
+                    ":a": {
+                        "$expression": [
+                            "NOW()",
+                            []
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "params",
+                    {
+                        ":a": 1
+                    }
+                ],
+                [
+                    "addParams",
+                    [
+                        2,
+                        3
+                    ]
+                ]
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user`",
+                "params": {
+                    ":a": 1,
+                    "0": 2,
+                    "1": 3
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    [
+                        "c.id",
+                        "c.name",
+                        {
+                            "total": "COUNT(*)"
+                        }
+                    ]
+                ],
+                [
+                    "from",
+                    {
+                        "c": "{{%contents}}"
+                    }
+                ],
+                [
+                    "innerJoin",
+                    {
+                        "s": "{{%slugs}}"
+                    },
+                    {
+                        "s.id": "c.slugId"
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "c.active": true
+                    }
+                ],
+                [
+                    "andWhere",
+                    [
+                        "or",
+                        [
+                            "<=",
+                            "c.dateStart",
+                            "2026-01-01"
+                        ],
+                        {
+                            "c.dateStart": null
+                        }
+                    ]
+                ],
+                [
+                    "andWhere",
+                    [
+                        "like",
+                        "s.path",
+                        "blog/%",
+                        {
+                            "escape": false
+                        }
+                    ]
+                ],
+                [
+                    "groupBy",
+                    [
+                        "c.id",
+                        "c.name"
+                    ]
+                ],
+                [
+                    "having",
+                    [
+                        ">",
+                        "COUNT(*)",
+                        1
+                    ]
+                ],
+                [
+                    "orderBy",
+                    {
+                        "c.left": "ASC",
+                        "c.name": "DESC"
+                    }
+                ],
+                [
+                    "limit",
+                    20
+                ],
+                [
+                    "offset",
+                    40
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `c`.`id`, `c`.`name`, COUNT(*) AS `total` FROM {{%contents}} `c` INNER JOIN {{%slugs}} `s` ON `s`.`id` = `c`.`slugId` WHERE (`c`.`active` = TRUE) AND ((`c`.`dateStart` <= :qp0) OR (`c`.`dateStart` IS NULL)) AND (`s`.`path` LIKE :qp1) GROUP BY `c`.`id`, `c`.`name` HAVING COUNT(*) > 1 ORDER BY `c`.`left`, `c`.`name` DESC LIMIT 20 OFFSET 40",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "2026-01-01",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "%blog/%%",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "from",
+                    {
+                        "t": {
+                            "$query": [
+                                [
+                                    "select",
+                                    [
+                                        "id",
+                                        "left"
+                                    ]
+                                ],
+                                [
+                                    "from",
+                                    "{{%contents}}"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "languageId": "fr"
+                                    }
+                                ]
+                            ]
+                        }
+                    }
+                ],
+                [
+                    "where",
+                    [
+                        "in",
+                        "id",
+                        {
+                            "$query": [
+                                [
+                                    "select",
+                                    "contentId"
+                                ],
+                                [
+                                    "from",
+                                    "{{%contents_tags}}"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "tagId": [
+                                            1,
+                                            2
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "andWhere",
+                    [
+                        "exists",
+                        {
+                            "$query": [
+                                [
+                                    "from",
+                                    "{{%slugs}}"
+                                ],
+                                [
+                                    "where",
+                                    "slugs.id = t.slugId"
+                                ],
+                                [
+                                    "andWhere",
+                                    {
+                                        "host": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ],
+                [
+                    "orderBy",
+                    "left"
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` FROM (SELECT `id`, `left` FROM {{%contents}} WHERE `languageId` = :qp0) `t` WHERE (`id` IN (SELECT `contentId` FROM {{%contents_tags}} WHERE `tagId` IN (1, 2))) AND (EXISTS (SELECT * FROM {{%slugs}} WHERE (slugs.id = t.slugId) AND (`host` = :qp1))) ORDER BY `left`",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "fr",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "emulateExecution"
+                ],
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": 1
+                    }
+                ]
+            ],
+            "output": {
+                "sql": "SELECT `id` FROM `user` WHERE `a` = 1",
+                "params": []
+            }
+        },
+        {
+            "calls": [
+                [
+                    "select",
+                    "id"
+                ],
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": "x"
+                    }
+                ],
+                [
+                    "andWhere",
+                    {
+                        "b": "y"
+                    }
+                ],
+                [
+                    "union",
+                    {
+                        "$query": [
+                            [
+                                "select",
+                                "id"
+                            ],
+                            [
+                                "from",
+                                "user"
+                            ],
+                            [
+                                "where",
+                                {
+                                    "status": "x"
+                                }
+                            ]
+                        ]
+                    }
+                ],
+                [
+                    "orderBy",
+                    "id DESC"
+                ],
+                [
+                    "limit",
+                    3
+                ]
+            ],
+            "output": {
+                "sql": "(SELECT `id` FROM `user` WHERE (`a` = :qp0) AND (`b` = :qp1) ORDER BY `id` DESC LIMIT 3) UNION ( SELECT `id` FROM `user` WHERE `status` = :qp2 )",
+                "params": {
+                    ":qp0": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    },
+                    ":qp1": {
+                        "$param": [
+                            "y",
+                            2
+                        ]
+                    },
+                    ":qp2": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": "x"
+                    }
+                ]
+            ],
+            "params": {
+                ":qp0": "taken"
+            },
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = :qp1",
+                "params": {
+                    ":qp0": "taken",
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a"
+                ]
+            ],
+            "params": {
+                ":a": 1
+            },
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a",
+                    {
+                        ":a": 1
+                    }
+                ]
+            ],
+            "params": {
+                ":b": 2
+            },
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a",
+                "params": {
+                    ":b": 2,
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    "a = :a",
+                    {
+                        ":a": 1
+                    }
+                ]
+            ],
+            "params": {
+                ":a": 2
+            },
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE a = :a",
+                "params": {
+                    ":a": 1
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": "x"
+                    }
+                ],
+                [
+                    "params",
+                    [
+                        5
+                    ]
+                ]
+            ],
+            "params": [
+                1,
+                2
+            ],
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` = :qp3",
+                "params": {
+                    "0": 1,
+                    "1": 2,
+                    "2": 5,
+                    ":qp3": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ]
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "params": {
+                ":z": "z"
+            },
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` IN (SELECT `id` FROM `user`)",
+                "params": {
+                    ":z": "z"
+                }
+            }
+        },
+        {
+            "calls": [
+                [
+                    "from",
+                    "user"
+                ],
+                [
+                    "where",
+                    {
+                        "a": {
+                            "$query": [
+                                [
+                                    "select",
+                                    "id"
+                                ],
+                                [
+                                    "from",
+                                    "user"
+                                ],
+                                [
+                                    "where",
+                                    {
+                                        "status": "x"
+                                    }
+                                ]
+                            ]
+                        }
+                    }
+                ]
+            ],
+            "params": {
+                ":z": "z"
+            },
+            "output": {
+                "sql": "SELECT * FROM `user` WHERE `a` IN (SELECT `id` FROM `user` WHERE `status` = :qp1)",
+                "params": {
+                    ":z": "z",
+                    ":qp1": {
+                        "$param": [
+                            "x",
+                            2
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}
