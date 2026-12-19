@@ -1,4 +1,4 @@
-# @blackcube/nodejs-query — LLM index
+# @blackcube/query — LLM index
 
 **Role:** the query system of Blackcube for Node, on MySQL and MariaDB: one connection, a query builder, commands, transactions, the schema of the tables and the conversion of the values by column. It is the port of what the Blackcube PHP packages use of `yiisoft/db` and `yiisoft/db-mysql`: the same method names, the same condition format, the same SQL, so that a database written by PHP is read by Node and the other way round. No framework; the driver is `mysql2` and stays inside `Connection`.
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Package | `@blackcube/nodejs-query` (`package.json:2`) |
+| Package | `@blackcube/query` (`package.json:2`) |
 | Entry | `src/index.ts`: 87 runtime exports plus types; the package root is the only entry (`package.json:19-25`) |
 | Connection | `Connection`, `Command`, `Transaction`, `DataReader`, `BatchQueryResult`, `ServerInfo` |
 | Query | `Query`, `QueryBuilder`, `DMLQueryBuilder`, `Quoter`, `SqlParser`, `keyedList` |
@@ -15,7 +15,7 @@
 | Schema | `Schema`, `TableSchema`, `ColumnFactory`, `ColumnDefinitionParser`, `AbstractColumn` and its ten classes |
 | Enums | `SortDirection`, `LikeMode`, `LikeConjunction`, `JoinType`, `DataType`, `ColumnType` (`src/query.enums.ts`) |
 | Errors | `QueryError`, and `NotSupportedError`, `InvalidArgumentError`, `LogicError` that extend it (`src/query.errors.ts`) |
-| Requires | `@blackcube/nodejs-php-compat`, `mysql2` ^3.24.6 (`package.json:32-35`); ES2022 |
+| Requires | `@blackcube/php-compat`, `mysql2` ^3.24.6 (`package.json:32-35`); ES2022 |
 | Formats | ES module `dist/index.es.js`, CommonJS `dist/index.cjs`, declarations `dist/types/index.d.ts` |
 | PHP counterpart | `yiisoft/db` and `yiisoft/db-mysql`, for the part the Blackcube PHP packages call |
 | License | BSD-3-Clause |
@@ -28,7 +28,7 @@
 - **Conditions are in the Yii format**: a hash `{ column: value }`, an operator list `['like', 'name', 'x']`, a SQL string with its parameters, or an expression (`ICondition`, `src/query.interfaces.ts:51`).
 - **`where()` and `having()` are set once.** A second `where()` throws `LogicError` (`src/query.ts:676-678`): build with `andWhere()` / `orWhere()`, replace with `setWhere()`.
 - **Where PHP keys an array, a plain object is given**; where PHP returns an array keyed by `indexBy()`, a `Map` is returned (`IKeyedList`, `src/keyed-list.ts:13`).
-- **A string value of a condition is bound** (`:qp0`, `:qp1`…); an integer, a float, a boolean and `null` are written in the SQL; a float is written by `phpFloat()` of `@blackcube/nodejs-php-compat`.
+- **A string value of a condition is bound** (`:qp0`, `:qp1`…); an integer, a float, a boolean and `null` are written in the SQL; a float is written by `phpFloat()` of `@blackcube/php-compat`.
 - **A command returns the values as the server writes them** (dates and JSON as strings, a `BIGINT` past 2^53 as a string of digits; `DRIVER_OPTIONS`, `src/connection.ts:39-43`). The column of the schema converts: `phpTypecast()` towards the application, `dbTypecast()` towards the server.
 - An expression and a query are recognised by a registered symbol (`EXPRESSION`, `QUERY`), not by `instanceof`: it works across the ES module and the CommonJS build (`src/query.interfaces.ts:15`, `:117`).
 - MySQL and MariaDB only. No migration, no DDL builder, no profiler.

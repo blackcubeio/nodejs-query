@@ -1,4 +1,4 @@
-# Documentation — @blackcube/nodejs-query
+# Documentation — @blackcube/query
 
 The query system of Blackcube for Node, on MySQL and MariaDB: a connection, a query builder, commands, transactions
 and the schema of the tables. It is the port of what the PHP packages of Blackcube use of `yiisoft/db` and
@@ -41,7 +41,7 @@ is read by Node, and the other way round. No framework; the driver is `mysql2`.
 | Run several statements as one | `connection.transaction(callback)` |
 | Know the columns and the keys of a table | `connection.getTableSchema(name)` |
 | Give a value the type the PHP gives it | the column of the schema: `phpTypecast()` |
-| Read and write models | `@blackcube/nodejs-active-record`, on this connection |
+| Read and write models | `@blackcube/active-record`, on this connection |
 
 ## Conventions
 
