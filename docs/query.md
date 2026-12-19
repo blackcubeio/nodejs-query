@@ -3,7 +3,7 @@
 ## Building a `SELECT`
 
 ```typescript
-import { Query, SortDirection } from '@blackcube/nodejs-query';
+import { Query, SortDirection } from '@blackcube/query';
 
 const rows = await new Query(connection)
     .select(['id', 'name'])

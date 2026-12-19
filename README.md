@@ -1,4 +1,4 @@
-# @blackcube/nodejs-query
+# @blackcube/query
 
 The query system of Blackcube for Node, on MySQL and MariaDB: a connection, a query builder, commands, transactions
 and the schema of the tables. It is the port of what the PHP packages of Blackcube use of `yiisoft/db` and
@@ -11,13 +11,13 @@ package.
 ## Installation
 
 ```bash
-npm install @blackcube/nodejs-query
+npm install @blackcube/query
 ```
 
 ## Usage
 
 ```typescript
-import { Connection, Query, SortDirection } from '@blackcube/nodejs-query';
+import { Connection, Query, SortDirection } from '@blackcube/query';
 
 const connection = new Connection({ url: 'mysql://login:password@127.0.0.1:3306/blackcube', tablePrefix: 'bc_' });
 

@@ -12,7 +12,7 @@ import {
     phpInteger,
     phpNumber,
     phpTrim,
-} from '@blackcube/nodejs-php-compat';
+} from '@blackcube/php-compat';
 import { isBound, mergeParams, replaceParams } from './bound-params';
 import { Between, NotBetween } from './conditions/between';
 import { BetweenBuilder } from './conditions/builders/between-builder';
