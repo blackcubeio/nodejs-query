@@ -18,8 +18,8 @@ import { Connection, Expression, Query, SortDirection } from '@blackcube/nodejs-
 const connection = new Connection({ url: process.env.DB_URL as string, tablePrefix: process.env.DB_TABLE_PREFIX ?? '' });
 ```
 
-- One entry point, the package root (`package.json:11-17`); ES module and CommonJS builds, with declarations.
-- Dependencies installed with it: `@blackcube/nodejs-php-compat`, `mysql2` (`package.json:21-24`). `mysql2` is never imported by the caller: the driver stays in `Connection`.
+- One entry point, the package root (`package.json:19-25`); ES module and CommonJS builds, with declarations.
+- Dependencies installed with it: `@blackcube/nodejs-php-compat`, `mysql2` (`package.json:32-35`). `mysql2` is never imported by the caller: the driver stays in `Connection`.
 - The URL: `mysql://login:password@host:port/databaseName`; reserved characters of the login and of the password percent-encoded; driver options in the query string (`?charset=utf8mb4_general_ci`); utf8mb4 when no charset is given (`src/query.interfaces.ts:58-67`).
 
 ## Lifetime of a connection
@@ -30,15 +30,16 @@ const connection = new Connection({ url: process.env.DB_URL as string, tablePref
 
 ## Build
 
-| Script (`package.json:36-42`) | Does |
+| Script (`package.json:47-54`) | Does |
 |---|---|
 | `npm run build` | `rimraf ./dist`, `tsc --emitDeclarationOnly`, `rollup -c`: `dist/index.cjs`, `dist/index.es.js`, `dist/types/` |
 | `npm run build:watch` | `rollup -cw` |
 | `npm test` | Jest in ES-module mode, with `--env-file-if-exists=.env` |
+| `npm publish` | `prepublishOnly`: `npm run build` first, so the published `dist/` is built from the published `src/` |
 
 ## Tests
 
-- Real MySQL / MariaDB database, real rows, no mock (`jest.config.js`). 10 suites, 118 tests on 2026-12-08.
+- Real MySQL / MariaDB database, real rows, no mock (`jest.config.js`). 10 suites, 118 tests on 2026-12-19.
 - Copy `.env.example` to `.env` and set `DB_URL` and `DB_TABLE_PREFIX`. The suite creates and drops tables of its own in that database, named `nodeQuery…`: give it a database of its own.
 - Without `DB_URL` the cases that need a server are skipped (`dbDescribe`, `tests/support/database-helper.ts`); the cases that only build SQL still run.
 - `TestConnection` (same file) extends `Connection` and counts the statements sent: a case proves with it that a call sent nothing.

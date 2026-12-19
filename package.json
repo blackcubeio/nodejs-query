@@ -4,6 +4,14 @@
     "description": "Blackcube query: connection, query builder, commands and transactions for MySQL and MariaDB, the conditions format and the SQL of yiisoft/db",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
+    "homepage": "https://github.com/blackcubeio/nodejs-query",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/blackcubeio/nodejs-query.git"
+    },
+    "bugs": {
+        "url": "https://github.com/blackcubeio/nodejs-query/issues"
+    },
     "type": "module",
     "module": "./dist/index.es.js",
     "main": "./dist/index.cjs",
@@ -16,7 +24,10 @@
         }
     },
     "files": [
-        "dist"
+        "dist",
+        "docs",
+        "llm-doc",
+        "CHANGELOG.md"
     ],
     "dependencies": {
         "@blackcube/nodejs-php-compat": "^1.0.0-beta04",
@@ -38,6 +49,7 @@
         "build": "rollup -c",
         "prebuild": "npm run clean && tsc --emitDeclarationOnly",
         "build:watch": "rollup -cw",
+        "prepublishOnly": "npm run build",
         "test": "node --env-file-if-exists=.env --experimental-vm-modules node_modules/jest/bin/jest.js"
     }
 }

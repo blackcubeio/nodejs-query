@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Package | `@blackcube/nodejs-query` (`package.json:2`), `1.0.0-beta01` |
-| Entry | `src/index.ts`: 87 runtime exports plus types; the package root is the only entry (`package.json:11-17`) |
+| Package | `@blackcube/nodejs-query` (`package.json:2`) |
+| Entry | `src/index.ts`: 87 runtime exports plus types; the package root is the only entry (`package.json:19-25`) |
 | Connection | `Connection`, `Command`, `Transaction`, `DataReader`, `BatchQueryResult`, `ServerInfo` |
 | Query | `Query`, `QueryBuilder`, `DMLQueryBuilder`, `Quoter`, `SqlParser`, `keyedList` |
 | Expressions | `Expression`, `Param`, `ColumnName`, `JsonValue`, `ArrayValue`, and one builder per class (`ExpressionBuilder`…); marks `EXPRESSION`, `QUERY`; guards `isExpression`, `isQuery` |
@@ -15,7 +15,7 @@
 | Schema | `Schema`, `TableSchema`, `ColumnFactory`, `ColumnDefinitionParser`, `AbstractColumn` and its ten classes |
 | Enums | `SortDirection`, `LikeMode`, `LikeConjunction`, `JoinType`, `DataType`, `ColumnType` (`src/query.enums.ts`) |
 | Errors | `QueryError`, and `NotSupportedError`, `InvalidArgumentError`, `LogicError` that extend it (`src/query.errors.ts`) |
-| Requires | `@blackcube/nodejs-php-compat` ^1.0.0-beta04, `mysql2` ^3.24.6 (`package.json:21-24`); ES2022 |
+| Requires | `@blackcube/nodejs-php-compat`, `mysql2` ^3.24.6 (`package.json:32-35`); ES2022 |
 | Formats | ES module `dist/index.es.js`, CommonJS `dist/index.cjs`, declarations `dist/types/index.d.ts` |
 | PHP counterpart | `yiisoft/db` and `yiisoft/db-mysql`, for the part the Blackcube PHP packages call |
 | License | BSD-3-Clause |
