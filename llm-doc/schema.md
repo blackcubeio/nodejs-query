@@ -81,7 +81,7 @@ table.getColumn('dateCreate').dbTypecast(new Date());        // the text the ser
 
 - Written: `dbTypecast(value)` wraps the value in a `JsonValue`, encoded when the SQL is built; `null` stays `NULL`.
 - Read: `phpTypecast(string)` is `JSON.parse()`; a string that is not a JSON → `InvalidArgumentError`.
-- To rewrite a stored JSON exactly as PHP would, use `phpJsonMembers()` / `phpJsonEncode()` of `@blackcube/nodejs-php-compat` on the raw string of the command.
+- To rewrite a stored JSON exactly as PHP would, use `phpJsonMembers()` / `phpJsonEncode()` of `@blackcube/php-compat` on the raw string of the command.
 
 ## Who converts
 
@@ -90,4 +90,4 @@ table.getColumn('dateCreate').dbTypecast(new Date());        // the text the ser
 | `Command.insert()`, `update()`, `upsert()`, `insertBatch()` | `dbTypecast()` by the column of each value: done by the package |
 | `Command.query*()`, `Query.all()`… | none: raw values of the driver |
 | a condition, a bound parameter | none: by JavaScript type (`conditions.md`) |
-| `@blackcube/nodejs-active-record` models | both ways, by the package above |
+| `@blackcube/active-record` models | both ways, by the package above |

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPlainObject, PHP_ASCII_SPACE, phpTrim } from '@blackcube/nodejs-php-compat';
+import { isPlainObject, PHP_ASCII_SPACE, phpTrim } from '@blackcube/php-compat';
 import type { AbstractColumn } from './column';
 import { isExpression } from './is-expression';
 import { isQuery } from './is-query';

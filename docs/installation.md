@@ -3,7 +3,7 @@
 ## npm
 
 ```bash
-npm install @blackcube/nodejs-query
+npm install @blackcube/query
 ```
 
 `mysql2`, the driver, comes with the package and stays inside it: the application never imports it.
@@ -11,10 +11,10 @@ npm install @blackcube/nodejs-query
 ## Import
 
 ```typescript
-import { Connection, Expression, Query, SortDirection } from '@blackcube/nodejs-query';
+import { Connection, Expression, Query, SortDirection } from '@blackcube/query';
 ```
 
-- One entry point, the package root: a deep import (`@blackcube/nodejs-query/dist/…`) does not resolve.
+- One entry point, the package root: a deep import (`@blackcube/query/dist/…`) does not resolve.
 - ES module (`dist/index.es.js`) and CommonJS (`dist/index.cjs`), with their declarations (`dist/types/`).
 
 ## The connection
