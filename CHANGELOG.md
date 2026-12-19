@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [1.0.0] - 2026-12-19
 
-Initial release, published as `@blackcube/nodejs-query`. It follows the beta named `@blackcube/query`.
+Initial release.
 
 - The port of what the PHP packages of Blackcube use of `yiisoft/db` and `yiisoft/db-mysql`, on MySQL and MariaDB:
   the same method names, the same format of conditions, the same SQL.
