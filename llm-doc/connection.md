@@ -13,18 +13,18 @@ const connection = new Connection({ url: 'mysql://login:password@127.0.0.1:3306/
 | Method | Returns |
 |---|---|
 | `createCommand(sql: string \| null = null, params: IParams = {})` | a `Command` |
-| `transaction<T>(callback: (connection) => Promise<T> \| T, isolationLevel: string \| null = null)` | `Promise<T>`: commit when the callback ends, rollback when it throws, the error goes on (`:318-336`) |
+| `transaction<T>(callback: (connection) => Promise<T> \| T, isolationLevel: string \| null = null)` | `Promise<T>`: commit when the callback ends, rollback when it throws, the error goes on (`:317-335`) |
 | `beginTransaction(isolationLevel: string \| null = null)` | `Promise<Transaction>` |
 | `getTransaction()` | the `Transaction` or `null` |
 | `getTableSchema(name: string, refresh = false)` | `Promise<TableSchema \| null>` |
 | `getSchema()`, `getQueryBuilder()`, `getQuoter()`, `getColumnFactory()`, `getServerInfo()` | the objects of the connection, one of each |
-| `getLastInsertId()` | `string`, `'0'` before any insert (`:85`, `:284`) |
+| `getLastInsertId()` | `string`, `'0'` before any insert (`:87`, `:283`) |
 | `getTablePrefix()`, `setTablePrefix(value)` | |
-| `open()`, `close()`, `isActive()`, `isInTransaction()` | `open()` throws `QueryError` when the server cannot be reached or does not know the `timezone`, the driver error as `cause` (`:251-259`) |
-| `isSavepointEnabled()`, `setEnableSavepoint(value)` | savepoints are used by default (`:81`) |
+| `open()`, `close()`, `isActive()`, `isInTransaction()` | `open()` throws `QueryError` when the server cannot be reached or does not know the `timezone`, the driver error as `cause` (`:253-258`) |
+| `isSavepointEnabled()`, `setEnableSavepoint(value)` | savepoints are used by default (`:83`) |
 | `send(sql: string, params: Record<string, Param> = {})` | `Promise<IStatementResult>`: the one place a statement goes to the driver |
 
-How a statement is sent (`send()`, `:276-293`; `interpolated()`, `:370-411`):
+How a statement is sent (`send()`, `:275-292`; `interpolated()`, `:384-425`):
 
 - The statement goes as **text**, its parameters written in the SQL by the package as SQL literals, as PDO does by default. Every `:name` found out of the quoted strings and of the comments is replaced; a list of parameters fills the `?` in order.
 - Parameters that do not match the placeholders → `QueryError: Invalid parameter number: number of bound variables does not match number of tokens`.

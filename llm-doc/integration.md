@@ -40,7 +40,7 @@ const connection = new Connection({ url: process.env.DB_URL as string, tablePref
 
 ## Tests
 
-- Real MySQL / MariaDB database, real rows, no mock (`jest.config.js`). 11 suites, 124 tests on 2026-12-24.
+- Real MySQL / MariaDB database, real rows, no mock (`jest.config.js`). 11 suites, 126 tests on 2026-12-24.
 - Copy `.env.example` to `.env` and set `DB_URL` and `DB_TABLE_PREFIX`. The suite creates and drops tables of its own in that database, named `nodeQuery…`: give it a database of its own.
 - Without `DB_URL` the cases that need a server are skipped (`dbDescribe`, `tests/support/database-helper.ts`); the cases that only build SQL still run.
 - `TestConnection` (same file) extends `Connection` and counts the statements sent: a case proves with it that a call sent nothing.

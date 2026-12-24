@@ -57,7 +57,7 @@ An operator without a class is not an error: it is written by `Simple` as `colum
 
 | Element | Reason |
 |---|---|
-| the driver | `mysql2` is created inside `Connection.createDriver()` (`src/connection.ts:350-363`) with fixed options (`DRIVER_OPTIONS`, `CLIENT_FLAGS`); no other driver, no pool, no prepared statement |
+| the driver | `mysql2` is created inside `Connection.createDriver()` (`src/connection.ts:349-362`) with fixed options (`DRIVER_OPTIONS`, `CLIENT_FLAGS`); no other driver, no pool, no prepared statement |
 | the server | MySQL and MariaDB only: the quoting, the `LIMIT` form, the upsert, the schema queries are theirs |
 | DDL | no `createTable`, no migration, no statement that changes a schema |
 | `Connection` private state | the driver, the transaction and the collaborators are `private`: a subclass reaches them through the public getters |

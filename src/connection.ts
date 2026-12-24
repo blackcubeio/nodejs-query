@@ -64,6 +64,8 @@ const PARAMETERS_MISMATCH = 'Invalid parameter number: number of bound variables
 export class Connection {
     private driver: DriverConnection | null = null;
 
+    private opening: Promise<void> | null = null;
+
     private currentTransaction: Transaction | null = null;
 
     private columnFactory: ColumnFactory | null = null;
@@ -250,11 +252,8 @@ export class Connection {
      */
     async open(): Promise<void> {
         if (this.driver === null) {
-            try {
-                this.driver = await this.createDriver();
-            } catch (error: unknown) {
-                throw new QueryError(error instanceof Error ? error.message : String(error), { cause: error });
-            }
+            this.opening ??= this.openDriver();
+            await this.opening;
         }
     }
 
@@ -360,6 +359,21 @@ export class Connection {
         }
 
         return driver;
+    }
+
+    /**
+     * Open the driver, once for all the statements that wait for it.
+     *
+     * @throws QueryError when the server cannot be reached
+     */
+    protected async openDriver(): Promise<void> {
+        try {
+            this.driver = await this.createDriver();
+        } catch (error: unknown) {
+            throw new QueryError(error instanceof Error ? error.message : String(error), { cause: error });
+        } finally {
+            this.opening = null;
+        }
     }
 
     /**
