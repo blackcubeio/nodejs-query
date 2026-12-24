@@ -23,7 +23,7 @@
 ## Rules
 
 - **Everything that reaches the server is asynchronous**: the reads of a `Query` and of a `Command`, `execute()`, the transactions, the schema — and also the `Command` methods that *build* an `INSERT`, an `UPDATE` or an upsert, because they read the schema of the table to convert the values (`src/command.ts:135`, `:268`, `:281`). `await` the builder, then `await` its `execute()`.
-- **One connection, one statement at a time.** A `Connection` is one connection to the server, as the PDO of PHP: statements run one after the other and a transaction holds for all of them (`src/connection.ts:51-63`). It opens at its first statement (`open()`, `:251-259`) and opens again after `close()`.
+- **One connection, one statement at a time.** A `Connection` is one connection to the server, as the PDO of PHP: statements run one after the other and a transaction holds for all of them (`src/connection.ts:51-63`). It opens at its first statement (`open()`, `:253-258`) and opens again after `close()`.
 - **Names are written in the Yii notation**: `{{%table}}` is the table with the prefix of the connection, `[[column]]` a column. `Command.setSql()` quotes them (`src/command.ts:254-259`); the SQL returned by `QueryBuilder.build()` still holds them.
 - **Conditions are in the Yii format**: a hash `{ column: value }`, an operator list `['like', 'name', 'x']`, a SQL string with its parameters, or an expression (`ICondition`, `src/query.interfaces.ts:51`).
 - **`where()` and `having()` are set once.** A second `where()` throws `LogicError` (`src/query.ts:676-678`): build with `andWhere()` / `orWhere()`, replace with `setWhere()`.
