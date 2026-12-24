@@ -20,7 +20,8 @@ const connection = new Connection({ url: process.env.DB_URL as string, tablePref
 
 - One entry point, the package root (`package.json:19-25`); ES module and CommonJS builds, with declarations.
 - Dependencies installed with it: `@blackcube/php-compat`, `mysql2` (`package.json:32-35`). `mysql2` is never imported by the caller: the driver stays in `Connection`.
-- The URL: `mysql://login:password@host:port/databaseName`; reserved characters of the login and of the password percent-encoded; driver options in the query string (`?charset=utf8mb4_general_ci`); utf8mb4 when no charset is given (`src/query.interfaces.ts:58-67`).
+- The URL: `mysql://login:password@host:port/databaseName`; reserved characters of the login and of the password percent-encoded; driver options in the query string (`?charset=utf8mb4_general_ci`); utf8mb4 when no charset is given (`src/query.interfaces.ts:58-72`).
+- `timezone`: the zone of the session, so of `NOW()` — an offset (`+00:00`) or a name the server knows (`Europe/Paris`), sent as `SET time_zone` each time the connection opens; the one of the server when absent. An unknown name → `QueryError` at the opening. `DATETIME` columns are not converted by it; `TIMESTAMP` columns are, by the server.
 
 ## Lifetime of a connection
 
@@ -39,7 +40,7 @@ const connection = new Connection({ url: process.env.DB_URL as string, tablePref
 
 ## Tests
 
-- Real MySQL / MariaDB database, real rows, no mock (`jest.config.js`). 10 suites, 118 tests on 2026-12-19.
+- Real MySQL / MariaDB database, real rows, no mock (`jest.config.js`). 11 suites, 126 tests on 2026-12-24.
 - Copy `.env.example` to `.env` and set `DB_URL` and `DB_TABLE_PREFIX`. The suite creates and drops tables of its own in that database, named `nodeQuery…`: give it a database of its own.
 - Without `DB_URL` the cases that need a server are skipped (`dbDescribe`, `tests/support/database-helper.ts`); the cases that only build SQL still run.
 - `TestConnection` (same file) extends `Connection` and counts the statements sent: a case proves with it that a call sent nothing.

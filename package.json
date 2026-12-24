@@ -1,6 +1,6 @@
 {
     "name": "@blackcube/query",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Blackcube query: connection, query builder, commands and transactions for MySQL and MariaDB, the conditions format and the SQL of yiisoft/db",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",

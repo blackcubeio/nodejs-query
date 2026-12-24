@@ -19,7 +19,7 @@ One per connection: `connection.getSchema()`. `connection.getTableSchema(name, r
 - `name` is written with or without the Yii notation: `'{{%contents}}'` and `'bc_contents'` are the same table.
 - What was read is kept **in the memory of this `Schema`**, for the cache duration; a table that does not exist is asked again at every call (`:60-64`). Two connections do not share it. After a `CREATE` / `ALTER TABLE` done outside, call `refreshTableSchema()` or pass `refresh = true`.
 - It reads `INFORMATION_SCHEMA.COLUMNS` and `information_schema.STATISTICS` of the current database, or of the schema named in `db.table`.
-- `IIndex`: `name`, `columnNames` (in order), `isUnique`, `isPrimaryKey` (`src/query.interfaces.ts:200-207`).
+- `IIndex`: `name`, `columnNames` (in order), `isUnique`, `isPrimaryKey` (`src/query.interfaces.ts:205-212`).
 
 ## `TableSchema`
 

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
+### Fixed
+
+- `Connection`: statements sent together before the connection is open wait for the same one. Each opened its own, and
+  only the last was ever closed.
+- `Connection`: the option `timezone`, the time zone of the session. Without it, the one of the server, as before.
+
 ## [1.0.0] - 2026-12-19
 
 Initial release.

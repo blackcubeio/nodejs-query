@@ -64,6 +64,11 @@ export interface IConnectionOptions {
     url: string;
     /** What `%` stands for in `{{%table}}`, empty when absent. */
     tablePrefix?: string;
+    /**
+     * The time zone of the session, the one `NOW()` is read in: an offset (`+00:00`), or a name the server knows
+     * (`Europe/Paris`). The one of the server when absent.
+     */
+    timezone?: string;
 }
 
 /**
