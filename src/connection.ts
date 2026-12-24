@@ -251,7 +251,7 @@ export class Connection {
     async open(): Promise<void> {
         if (this.driver === null) {
             try {
-                this.driver = await createConnection({ uri: this.options.url, flags: CLIENT_FLAGS, ...DRIVER_OPTIONS });
+                this.driver = await this.createDriver();
             } catch (error: unknown) {
                 throw new QueryError(error instanceof Error ? error.message : String(error), { cause: error });
             }
@@ -342,6 +342,24 @@ export class Connection {
         await this.open();
 
         return this.driver as DriverConnection;
+    }
+
+    /**
+     * A connection of the driver, its session in the time zone of the options.
+     */
+    protected async createDriver(): Promise<DriverConnection> {
+        const driver = await createConnection({ uri: this.options.url, flags: CLIENT_FLAGS, ...DRIVER_OPTIONS });
+
+        if (this.options.timezone !== undefined) {
+            try {
+                await driver.query('SET time_zone = ?', [this.options.timezone]);
+            } catch (error: unknown) {
+                driver.destroy();
+                throw error;
+            }
+        }
+
+        return driver;
     }
 
     /**

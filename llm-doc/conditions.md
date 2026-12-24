@@ -56,7 +56,7 @@ An empty condition (`{}`, `''`, `null`) writes nothing.
 
 ## `LIKE`
 
-`['like', column, value, options?]`; `options` is `ILikeOptions` (`src/query.interfaces.ts:173-182`) — the named keys of the PHP condition.
+`['like', column, value, options?]`; `options` is `ILikeOptions` (`src/query.interfaces.ts:178-187`) — the named keys of the PHP condition.
 
 | Condition | SQL | Bound |
 |---|---|---|

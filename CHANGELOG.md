@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `Connection`: the option `timezone`, the time zone of the session. Without it, the one of the server, as before.
+
 ## [1.0.0] - 2026-12-19
 
 Initial release.
