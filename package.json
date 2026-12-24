@@ -30,7 +30,7 @@
         "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/php-compat": "^1.0.0",
+        "@blackcube/php-compat": "^1.0",
         "mysql2": "^3.24.6"
     },
     "devDependencies": {
