@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
 ### Fixed
 
 - `Connection`: statements sent together before the connection is open wait for the same one. Each opened its own, and
