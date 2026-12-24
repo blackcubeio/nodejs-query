@@ -34,6 +34,8 @@ await connection.close();
   percent-encoded; the options of the driver go in the query string (`?charset=utf8mb4_general_ci`); the charset is
   utf8mb4 when absent.
 - `tablePrefix`: what `%` stands for in `{{%contents}}`, empty when absent.
+- `timezone`: the time zone of the session, the one `NOW()` is read in: an offset (`+00:00`), or a name the server
+  knows (`Europe/Paris`); the one of the server when absent. A `DATETIME` is never converted by it.
 - `new Connection()` opens nothing: the connection opens at its first statement, and again after `close()`.
 - One `Connection` is one connection to the server, and runs one statement at a time. A process that runs statements
   in parallel, or keeps a transaction apart from other work, builds several connections.
