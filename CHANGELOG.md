@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
 ### Fixed
 
 - `Connection`: a connection the server has closed — one that stayed idle past `wait_timeout`, a restart — opens
