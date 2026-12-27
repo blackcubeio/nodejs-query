@@ -44,3 +44,20 @@ export class TestConnection extends Connection {
 export function testConnection(): TestConnection {
     return new TestConnection({ url: process.env.DB_URL as string, tablePrefix: process.env.DB_TABLE_PREFIX ?? '' });
 }
+
+/**
+ * Have the server close a connection, as it does for one that stays idle: another connection kills it. It returns
+ * when the connection has learnt it, or after two seconds.
+ */
+export async function closeByServer(connection: Connection): Promise<void> {
+    const other = testConnection();
+    const id = Number(await connection.createCommand('SELECT CONNECTION_ID()').queryScalar());
+    const deadline = Date.now() + 2000;
+
+    await other.createCommand(`KILL ${id}`).execute();
+    await other.close();
+
+    while (connection.isActive() === true && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+}

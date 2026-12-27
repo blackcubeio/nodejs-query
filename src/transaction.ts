@@ -23,6 +23,8 @@ import { NotSupportedError, QueryError } from './query.errors';
 export class Transaction {
     private level = 0;
 
+    private isLost = false;
+
     constructor(protected readonly db: Connection) {
     }
 
@@ -58,6 +60,12 @@ export class Transaction {
      * @throws QueryError when no transaction is open
      */
     async commit(): Promise<void> {
+        if (this.isLost === true) {
+            this.closeLostLevel();
+
+            throw new QueryError('Failed to commit transaction: the connection was lost.');
+        }
+
         if (this.isActive() === false) {
             throw new QueryError('Failed to commit transaction: transaction was inactive.');
         }
@@ -69,6 +77,14 @@ export class Transaction {
         } else if (this.db.isSavepointEnabled() === true) {
             await this.releaseSavepoint(`LEVEL${this.level}`);
         }
+    }
+
+    /**
+     * The connection tells that the server has closed it while the transaction was open: the server has rolled the
+     * transaction back, and the connection refuses its statements until every level is rolled back.
+     */
+    connectionLost(): void {
+        this.isLost = true;
     }
 
     async createSavepoint(name: string): Promise<void> {
@@ -89,16 +105,27 @@ export class Transaction {
         return this.level > 0 && this.db.isActive() === true && this.db.isInTransaction() === true;
     }
 
+    /**
+     * Whether the server has closed the connection while the transaction was open, and a level is still to roll
+     * back.
+     */
+    isConnectionLost(): boolean {
+        return this.isLost;
+    }
+
     async releaseSavepoint(name: string): Promise<void> {
         await this.db.createCommand(`RELEASE SAVEPOINT ${name}`).execute();
     }
 
     /**
      * Roll the level back: the transaction of the server for the first one, back to its savepoint for the others.
-     * Without an open transaction it does nothing.
+     * Without an open transaction it does nothing. On a lost connection there is nothing left to roll back on the
+     * server: the level is closed.
      */
     async rollBack(): Promise<void> {
-        if (this.isActive() === true) {
+        if (this.isLost === true) {
+            this.closeLostLevel();
+        } else if (this.isActive() === true) {
             this.level -= 1;
 
             if (this.level === 0) {
@@ -124,6 +151,17 @@ export class Transaction {
         }
 
         await this.setTransactionIsolationLevel(level);
+    }
+
+    /**
+     * Close a level of a transaction whose connection was lost. With the last one the connection opens again.
+     */
+    protected closeLostLevel(): void {
+        this.level -= 1;
+
+        if (this.level === 0) {
+            this.isLost = false;
+        }
     }
 
     protected async setTransactionIsolationLevel(level: string): Promise<void> {
