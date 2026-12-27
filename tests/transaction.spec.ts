@@ -6,7 +6,7 @@
 
 import type { Connection } from '../src/connection';
 import { NotSupportedError, QueryError } from '../src/query.errors';
-import { dbDescribe, testConnection } from './support/database-helper';
+import { closeByServer, dbDescribe, testConnection } from './support/database-helper';
 
 const TABLE = '{{%nodeQueryEntries}}';
 
@@ -183,5 +183,69 @@ dbDescribe('transactions', () => {
 
         expect(transaction.isActive()).toBe(false);
         await expect(transaction.commit()).rejects.toThrow('Failed to commit transaction: transaction was inactive.');
+    });
+
+    it('refuses the statements of a transaction whose connection the server has closed, until it is rolled back', async () => {
+        const transaction = await connection.beginTransaction();
+
+        await connection.createCommand(INSERT, { ':name': 'a' }).execute();
+        await closeByServer(connection);
+
+        expect(transaction.isActive()).toBe(false);
+        expect(transaction.isConnectionLost()).toBe(true);
+        await expect(connection.createCommand(INSERT, { ':name': 'b' }).execute()).rejects.toThrow(QueryError);
+        await expect(connection.createCommand(INSERT, { ':name': 'b' }).execute()).rejects.toThrow('Connection lost: the server has rolled the transaction back.');
+        await expect(connection.beginTransaction()).rejects.toThrow('Connection lost: the server has rolled the transaction back.');
+
+        await transaction.rollBack();
+
+        expect(transaction.isConnectionLost()).toBe(false);
+        expect(transaction.getLevel()).toBe(0);
+        expect(await names()).toEqual([]);
+    });
+
+    it('refuses to commit a transaction whose connection the server has closed', async () => {
+        const transaction = await connection.beginTransaction();
+
+        await connection.createCommand(INSERT, { ':name': 'a' }).execute();
+        await closeByServer(connection);
+
+        await expect(transaction.commit()).rejects.toThrow('Failed to commit transaction: the connection was lost.');
+        expect(transaction.isConnectionLost()).toBe(false);
+        expect(await names()).toEqual([]);
+    });
+
+    it('keeps the statements refused until every level of a lost transaction is rolled back', async () => {
+        const transaction = await connection.beginTransaction();
+
+        await connection.beginTransaction();
+        await connection.createCommand(INSERT, { ':name': 'inner' }).execute();
+        await closeByServer(connection);
+        await transaction.rollBack();
+
+        expect(transaction.getLevel()).toBe(1);
+        await expect(connection.createCommand(INSERT, { ':name': 'outer' }).execute()).rejects.toThrow(QueryError);
+
+        await transaction.rollBack();
+
+        expect(await names()).toEqual([]);
+    });
+
+    it('lets the error go when the server closes the connection in a callback, and writes nothing', async () => {
+        const failing = connection.transaction(async (db) => {
+            await db.createCommand(INSERT, { ':name': 'a' }).execute();
+            await closeByServer(connection);
+            await db.createCommand(INSERT, { ':name': 'b' }).execute();
+        });
+
+        await expect(failing).rejects.toThrow('Connection lost: the server has rolled the transaction back.');
+        expect(connection.getTransaction()).toBeNull();
+        expect(await names()).toEqual([]);
+
+        await connection.transaction(async (db) => {
+            await db.createCommand(INSERT, { ':name': 'c' }).execute();
+        });
+
+        expect(await names()).toEqual(['c']);
     });
 });

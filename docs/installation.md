@@ -37,6 +37,7 @@ await connection.close();
 - `timezone`: the time zone of the session, the one `NOW()` is read in: an offset (`+00:00`), or a name the server
   knows (`Europe/Paris`); the one of the server when absent. A `DATETIME` is never converted by it.
 - `new Connection()` opens nothing: the connection opens at its first statement, and again after `close()`.
+- When the server closes the connection — one that stayed idle, a restart — it opens again at the next statement.
 - One `Connection` is one connection to the server, and runs one statement at a time. A process that runs statements
   in parallel, or keeps a transaction apart from other work, builds several connections.
 

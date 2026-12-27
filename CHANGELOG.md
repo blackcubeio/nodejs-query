@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
+### Fixed
+
+- `Connection`: a connection the server has closed — one that stayed idle past `wait_timeout`, a restart — opens
+  again at the next statement. It was kept, and every statement failed with `Can't add new command when connection is
+  in closed state` until the process was restarted.
+- `Transaction`: when the server closes the connection while a transaction is open, the statements that follow are
+  refused until the transaction is rolled back, and `commit()` throws.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed

@@ -48,6 +48,11 @@ const DRIVER_OPTIONS = {
 const PARAMETERS_MISMATCH = 'Invalid parameter number: number of bound variables does not match number of tokens';
 
 /**
+ * What a statement receives when the connection of its transaction was closed by the server.
+ */
+const TRANSACTION_LOST = 'Connection lost: the server has rolled the transaction back.';
+
+/**
  * A connection to a MySQL or MariaDB server — the port of `Yiisoft\Db\Mysql\Connection`. It opens at its first
  * statement, gives the commands, the query builder, the quoter and the schema of the server, and holds the
  * transaction.
@@ -57,9 +62,10 @@ const PARAMETERS_MISMATCH = 'Invalid parameter number: number of bound variables
  *     await connection.close();
  *
  * It is one connection to the server, as the PDO of the PHP: its statements run one after the other, and a
- * transaction holds for all of them. A statement is sent as a text, its parameters written in the SQL by the package,
- * as PDO does for the PHP: the server answers in text, and a `FLOAT` is read as it is written. The driver stays in
- * this class.
+ * transaction holds for all of them. When the server closes it — an idle connection, a restart — it opens again at
+ * the next statement; a transaction that was open is lost, and its statements are refused until it is rolled back.
+ * A statement is sent as a text, its parameters written in the SQL by the package, as PDO does for the PHP: the
+ * server answers in text, and a `FLOAT` is read as it is written. The driver stays in this class.
  */
 export class Connection {
     private driver: DriverConnection | null = null;
@@ -126,7 +132,9 @@ export class Connection {
      * Commit the transaction of the server. A `Transaction` calls it for its first level.
      */
     async commitTransaction(): Promise<void> {
-        await (await this.activeDriver()).commit();
+        const driver = await this.activeDriver();
+
+        await this.callDriver(driver, async () => await driver.commit());
         this.isTransactionOpen = false;
     }
 
@@ -248,10 +256,15 @@ export class Connection {
     /**
      * Open the connection. A statement opens it by itself.
      *
-     * @throws QueryError when the server cannot be reached
+     * @throws QueryError when the server cannot be reached, or when the transaction of a connection the server has
+     * closed is not rolled back yet
      */
     async open(): Promise<void> {
         if (this.driver === null) {
+            if (this.currentTransaction !== null && this.currentTransaction.isConnectionLost() === true) {
+                throw new QueryError(TRANSACTION_LOST);
+            }
+
             this.opening ??= this.openDriver();
             await this.opening;
         }
@@ -261,7 +274,9 @@ export class Connection {
      * Roll back the transaction of the server. A `Transaction` calls it for its first level.
      */
     async rollBackTransaction(): Promise<void> {
-        await (await this.activeDriver()).rollback();
+        const driver = await this.activeDriver();
+
+        await this.callDriver(driver, async () => await driver.rollback());
         this.isTransactionOpen = false;
     }
 
@@ -275,7 +290,7 @@ export class Connection {
     async send(sql: string, params: Record<string, Param> = {}): Promise<IStatementResult> {
         const statement = this.interpolated(sql, params);
         const driver = await this.activeDriver();
-        const [result, fields] = await driver.query(statement);
+        const [result, fields] = await this.callDriver(driver, async () => await driver.query(statement));
         const isRead = Array.isArray(result) === true;
         const header = isRead === true ? null : result as ResultSetHeader;
 
@@ -304,7 +319,9 @@ export class Connection {
      * Open the transaction of the server. A `Transaction` calls it for its first level.
      */
     async startTransaction(): Promise<void> {
-        await (await this.activeDriver()).beginTransaction();
+        const driver = await this.activeDriver();
+
+        await this.callDriver(driver, async () => await driver.beginTransaction());
         this.isTransactionOpen = true;
     }
 
@@ -344,6 +361,25 @@ export class Connection {
     }
 
     /**
+     * What the driver answers to a call. An error that closes the driver releases it, and goes on to the caller.
+     */
+    protected async callDriver<T>(driver: DriverConnection, call: () => Promise<T>): Promise<T> {
+        let answer: T;
+
+        try {
+            answer = await call();
+        } catch (error: unknown) {
+            if (error instanceof Error && 'fatal' in error && error.fatal === true) {
+                this.releaseDriver(driver);
+            }
+
+            throw error;
+        }
+
+        return answer;
+    }
+
+    /**
      * A connection of the driver, its session in the time zone of the options.
      */
     protected async createDriver(): Promise<DriverConnection> {
@@ -362,13 +398,18 @@ export class Connection {
     }
 
     /**
-     * Open the driver, once for all the statements that wait for it.
+     * Open the driver, once for all the statements that wait for it. The connection is told when the server closes
+     * it.
      *
      * @throws QueryError when the server cannot be reached
      */
     protected async openDriver(): Promise<void> {
         try {
-            this.driver = await this.createDriver();
+            const driver = await this.createDriver();
+
+            driver.on('error', () => this.releaseDriver(driver));
+            driver.on('end', () => this.releaseDriver(driver));
+            this.driver = driver;
         } catch (error: unknown) {
             throw new QueryError(error instanceof Error ? error.message : String(error), { cause: error });
         } finally {
@@ -435,11 +476,29 @@ export class Connection {
     }
 
     /**
+     * Forget a driver the server has closed: the next statement opens another one. The transaction that was open
+     * on it is told, the server has rolled it back.
+     */
+    protected releaseDriver(driver: DriverConnection): void {
+        if (this.driver === driver) {
+            if (this.currentTransaction !== null && this.currentTransaction.isActive() === true) {
+                this.currentTransaction.connectionLost();
+            }
+
+            this.driver = null;
+            this.isTransactionOpen = false;
+            driver.destroy();
+        }
+    }
+
+    /**
      * Roll a transaction back when it is still at the level a callback was given, and keep the error of the
      * callback: an error of the rollback is left aside.
      */
     protected async rollBackTransactionOnLevel(transaction: Transaction, level: number): Promise<void> {
-        if (transaction.isActive() === true && transaction.getLevel() === level) {
+        const isOpen = transaction.isActive() === true || transaction.isConnectionLost() === true;
+
+        if (isOpen === true && transaction.getLevel() === level) {
             try {
                 await transaction.rollBack();
             } catch (error: unknown) {

@@ -6,7 +6,7 @@
 
 import { Connection } from '../src/connection';
 import { QueryError } from '../src/query.errors';
-import { dbDescribe } from './support/database-helper';
+import { closeByServer, dbDescribe } from './support/database-helper';
 
 const SESSION = 'SELECT @@session.time_zone AS [[zone]], TIMESTAMPDIFF(MINUTE, UTC_TIMESTAMP(), NOW()) AS [[offset]]';
 
@@ -31,6 +31,70 @@ dbDescribe('the opening of the connection', () => {
 
         expect(given.map((result) => result.status === 'rejected' && result.reason instanceof QueryError)).toEqual([true, true]);
         await expect(connection.open()).rejects.toThrow(QueryError);
+    });
+});
+
+/**
+ * A connection the server has closed — an idle one, a restart: it opens again at the next statement.
+ */
+dbDescribe('a connection the server has closed', () => {
+    let connection: Connection;
+
+    async function connectionId(): Promise<unknown> {
+        return await connection.createCommand('SELECT CONNECTION_ID()').queryScalar();
+    }
+
+    beforeEach(() => {
+        connection = new Connection({ url: process.env.DB_URL as string, timezone: 'Asia/Tokyo' });
+    });
+
+    afterEach(async () => {
+        await connection.close();
+    });
+
+    it('opens again at the next statement', async () => {
+        const first = await connectionId();
+
+        await closeByServer(connection);
+
+        expect(connection.isActive()).toBe(false);
+        expect(await connectionId()).not.toBe(first);
+        expect(connection.isActive()).toBe(true);
+    });
+
+    it('opens again after the server has closed it for its inactivity', async () => {
+        const first = await connectionId();
+
+        await connection.createCommand('SET SESSION wait_timeout = 1').execute();
+        await new Promise((resolve) => setTimeout(resolve, 2500));
+
+        expect(await connectionId()).not.toBe(first);
+    });
+
+    it('opens again for the statements sent together', async () => {
+        await connectionId();
+        await closeByServer(connection);
+
+        expect(new Set(await Promise.all([connectionId(), connectionId(), connectionId()])).size).toBe(1);
+    });
+
+    it('has the time zone of the options again', async () => {
+        await connectionId();
+        await closeByServer(connection);
+
+        expect(await connection.createCommand(SESSION).queryOne()).toEqual({ zone: 'Asia/Tokyo', offset: 540 });
+    });
+
+    it('opens again more than once', async () => {
+        const first = await connectionId();
+
+        await closeByServer(connection);
+        const second = await connectionId();
+
+        await closeByServer(connection);
+        const third = await connectionId();
+
+        expect(new Set([first, second, third]).size).toBe(3);
     });
 });
 

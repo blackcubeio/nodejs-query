@@ -27,6 +27,7 @@ const connection = new Connection({ url: process.env.DB_URL as string, tablePref
 
 - `new Connection(options)` opens nothing: the connection opens at its first statement.
 - `await connection.close()` at the end of the process or of the unit of work; a statement after `close()` opens it again.
+- A process that lives long keeps its `Connection`: when the server closes it (an idle connection past `wait_timeout`, a restart), the next statement opens it again. No ping, no reconnection to write.
 - One `Connection` is one server connection and runs one statement at a time. There is no pool in the package: a process that must run statements in parallel, or keep a transaction apart from other work, builds several connections.
 
 ## Build
